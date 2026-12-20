@@ -30,6 +30,9 @@ jobs:
         run: |
           N=$(gh release list --limit 50 --json tagName,isDraft --jq '[.[] | select(.isDraft and (.tagName | startswith("asl-")))] | length')
           echo "Waiting: $N"
+          MADE=$(gh release list --limit 200 --json tagName --jq '[.[].tagName | select(startswith("asl-")) | split("-")[1]] | join(" ")')
+          echo "Already made: $MADE"
+          echo "MADE=$MADE" >> "$GITHUB_ENV"
           if [ "$N" -ge 3 ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then echo "full=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
         if: steps.queue.outputs.full != 'yes'

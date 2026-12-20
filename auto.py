@@ -46,8 +46,12 @@ def make(number, quality, silent):
     ch, cfg, known = read(os.path.join(CH, "channel.json")), P.load_config(), episodes()
     cfg.update({k: ch[k] for k in ("audience", "seconds", "voice") if k in ch})
     done = read(HISTORY) if os.path.exists(HISTORY) else []
-    again = number is not None
-    number = number or max(done, default=0) + 1
+    # MADE: episode numbers already in the queue or posted, so nothing is made twice
+    made = set(done) | {int(n) for n in os.environ.get("MADE", "").split() if n.isdigit()}
+    again = number is not None and number in made
+    number = number or min((n for n in sorted(known) if n not in made), default=None)
+    if number is None:
+        raise P.Problem("Every written episode is made already. Claude writes the next ones: ask it.")
     board = known.get(number)
     if not board:
         raise P.Problem("Episode %d is not written yet. Claude writes the episodes: ask it for the next ones." % number)
