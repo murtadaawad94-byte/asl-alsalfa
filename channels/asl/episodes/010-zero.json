@@ -1,0 +1,113 @@
+{
+ "number": 10,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "zero",
+ "topic": "How the Arabic word sifr (zero) became cipher and zero in Europe",
+ "title": "من صفر إلى Zero",
+ "tease": "كَيْفَ صَارَتْ كَلِمَةُ صِفْرٍ شِيفْرَة",
+ "theme": "night",
+ "music": "calm",
+ "scenes": [
+  {
+   "narration": "كَلِمَتَانِ إِنْجِلِيزِيَّتَان، أَصْلُهُمَا كَلِمَةٌ عَرَبِيَّةٌ وَاحِدَة: صِفْر.",
+   "headline": "صفر = Zero",
+   "keywords": [
+    "كلمة عربية"
+   ],
+   "template": "hero",
+   "objects": [
+    "number:0"
+   ],
+   "camera": "push_in",
+   "effect": "rings"
+  },
+  {
+   "narration": "فِي الْأَصْل، كَانَتْ كَلِمَةُ صِفْرٍ تَعْنِي: فَارِغ.",
+   "headline": "",
+   "keywords": [
+    "فارغ"
+   ],
+   "template": "hero",
+   "objects": [
+    "water"
+   ],
+   "camera": "orbit",
+   "effect": "bubbles"
+  },
+  {
+   "narration": "ثُمَّ صَارَتْ تَرْجَمَةً لِكَلِمَةٍ هِنْدِيَّةٍ تَعْنِي الْفَرَاغ، فَأَصْبَحَتِ اسْمَ الرَّقْمِ صِفْر.",
+   "headline": "",
+   "keywords": [
+    "كلمة هندية"
+   ],
+   "template": "versus",
+   "objects": [
+    "globe",
+    "number:0"
+   ],
+   "camera": "drift",
+   "effect": "none",
+   "winner": 1
+  },
+  {
+   "narration": "وَفِي سَنَةِ أَلْفٍ وَمِئَتَيْنِ وَاثْنَتَيْن، كَتَبَهَا الْإِيطَالِيُّ فِيبُونَاتْشِي بِاللَّاتِينِيَّة: زِيفِيرُومْ.",
+   "headline": "سنة 1202",
+   "keywords": [
+    "فيبوناتشي"
+   ],
+   "template": "hero",
+   "objects": [
+    "book"
+   ],
+   "camera": "crane_up",
+   "effect": "sparkles"
+  },
+  {
+   "narration": "ثُمَّ صَارَتْ فِي الْإِيطَالِيَّةِ زِيرُو، وَانْتَقَلَتْ إِلَى لُغَاتِ أُورُوبَّا.",
+   "headline": "Zero",
+   "keywords": [
+    "زيرو"
+   ],
+   "template": "swarm",
+   "objects": [
+    "globe",
+    "number:0"
+   ],
+   "camera": "pull_out",
+   "effect": "none"
+  },
+  {
+   "narration": "أَمَّا سَايْفَر، أَيِ الشِّيفْرَة، فَأَصْلُهَا صِفْرٌ أَيْضاً، رُبَّمَا لِأَنَّ الشِّيفْرَاتِ الْقَدِيمَةَ كَتَبَتِ الْحُرُوفَ أَرْقَاماً.",
+   "headline": "Cipher = شيفرة",
+   "keywords": [
+    "الشيفرة"
+   ],
+   "template": "hero",
+   "objects": [
+    "lock"
+   ],
+   "camera": "push_in",
+   "effect": "none"
+  }
+ ],
+ "post_text": "هل كنت تعرف أن كلمة Zero أصلها عربي؟ 👇",
+ "hashtags": [
+  "أصل_الكلمات",
+  "صفر",
+  "رياضيات",
+  "معلومة",
+  "العربية"
+ ],
+ "names": [
+  "سايفر",
+  "زيرو",
+  "زيفيروم",
+  "فيبوناتشي"
+ ],
+ "sources": [
+  "https://www.etymonline.com/word/cipher",
+  "https://mathshistory.st-andrews.ac.uk/Miller/mathword/z/",
+  "https://www.etymonline.com/index.php?term=zero"
+ ]
+}
