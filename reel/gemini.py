@@ -115,7 +115,8 @@ class Gemini:
         except ImportError:
             raise P.Problem("The Gemini library is missing. Run: pip install -r requirements.txt")
         base = os.environ.get("GEMINI_BASE_URL")
-        self.client = genai.Client(api_key=key, http_options={"base_url": base} if base else None)
+        # the voice models are only on v1beta; the library uses v1 unless told
+        self.client = genai.Client(api_key=key, http_options=dict({"api_version": "v1beta"}, **({"base_url": base} if base else {})))
         self.cfg = cfg
 
     def _try(self, models, call):
@@ -171,7 +172,7 @@ class Gemini:
                 model=model,
                 input=[{"type": "user_input", "content": [{"type": "text", "text": text, "annotations": [
                     {"type": "speech_metadata", "style": ACCENT.get(lang, "") + style}]}]}],
-                response_format={"type": "audio"},
+                response_format={"type": "audio"}, api_version="v1beta",
                 generation_config={"speech_config": [{"voice": self.cfg["voice"]}]})
             return base64.b64decode(r.output_audio.data)
         data = self._try(self.cfg["voice_models"], call)
