@@ -63,7 +63,7 @@ jobs:
         run: if [ -f output/posted.txt ]; then gh release edit "$TAG" --draft=false; else echo "Not posted, kept in the queue"; fi
       - name: Keep a copy of the video for YouTube
         # The branch "youtube" only ever holds the latest posted video, so the repository stays small
-        if: success() && hashFiles('output/posted.txt') != ''
+        if: always() && hashFiles('output/posted.txt') != ''
         run: |
           mkdir yt && cp output/video.mp4 output/post.txt output/info.json yt/
           cd yt

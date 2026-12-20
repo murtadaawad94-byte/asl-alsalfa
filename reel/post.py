@@ -29,7 +29,9 @@ def call(method, url, **kw):
         hint = {190: " The token is wrong or was cancelled: make a new one and replace META_TOKEN.",
                 200: " The token is missing a permission: see the list in the README.",
                 10: " The token is missing a permission: see the list in the README."}.get(e.get("code"), "")
-        raise P.Problem("Meta said no (%s): %s%s" % (r.status_code, e.get("error_user_msg") or e.get("message") or "no details", hint))
+        why = (e.get("error_user_msg") or e.get("message") or (data.get("debug_info") or {}).get("message")
+               or " ".join(r.text.split())[:300] or "no details")  # rupload answers with debug_info, not error
+        raise P.Problem("Meta said no (%s) at %s: %s%s" % (r.status_code, urlparse(url).path, why, hint))
     return data
 
 
