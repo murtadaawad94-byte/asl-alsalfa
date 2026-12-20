@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency: make-episode
 
@@ -51,10 +52,11 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          set -o pipefail
           case "$NUMBER" in
-            "") python auto.py make ;;
+            "") python auto.py make 2>&1 | tee make.log ;;
             *[!0-9]*) echo "The episode number must be a number"; exit 1 ;;
-            *) python auto.py make --number "$NUMBER" ;;
+            *) python auto.py make --number "$NUMBER" 2>&1 | tee make.log ;;
           esac
       - name: Put it in the queue
         if: steps.queue.outputs.full != 'yes'
@@ -66,3 +68,35 @@ jobs:
           git config user.email "asl-alsalfa@users.noreply.github.com"
           git add channels/asl
           git diff --cached --quiet || (git commit -q -m "Episode $NUM" && git pull -q --rebase && git push -q)
+      - name: Warn when few written episodes are left
+        if: steps.queue.outputs.full != 'yes'
+        run: |
+          LEFT=$(python -c "
+          import glob, json, os, re
+          made = set(json.load(open('channels/asl/done.json'))) if os.path.exists('channels/asl/done.json') else set()
+          made |= {int(n) for n in os.environ.get('MADE', '').split() if n.isdigit()}
+          if os.path.exists('output/info.json'): made.add(json.load(open('output/info.json', encoding='utf-8'))['number'])
+          known = {int(re.match(r'(\\d+)', os.path.basename(p)).group(1)) for p in glob.glob('channels/asl/episodes/*.json')}
+          print(len(known - made))")
+          echo "Written episodes not made yet: $LEFT"
+          if [ "$LEFT" -le 3 ]; then
+            T="Only $LEFT written episodes are left"
+            gh issue list --state open --search "in:title written episodes are left" --json number --jq length | grep -qx 0 && \
+              gh issue create --title "$T" --body "Ask Claude to write the next episodes. After the last one is made, nothing new is posted."
+          fi
+      - name: Tell the owner if something failed
+        # An issue in this repository sends the owner an email and a GitHub notification
+        if: failure()
+        run: |
+          {
+            echo "The daily episode could not be made."
+            echo
+            echo "Details: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo '```'
+            tail -n 12 make.log 2>/dev/null || echo "(no log)"
+            echo '```'
+            echo
+            echo "Show this page to Claude. Close the issue when it is fixed."
+          } > issue.md
+          gh issue create --title "Problem: today's episode was not made" --body-file issue.md
