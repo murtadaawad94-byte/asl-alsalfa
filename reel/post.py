@@ -105,10 +105,14 @@ def facebook(video, text, generated_voice=False):
 def instagram(video, text, generated_voice=False, wait=10):
     user, token = os.environ["IG_USER_ID"], os.environ["FB_PAGE_TOKEN"]
     auth = {"Authorization": "Bearer " + token}
-    box = call("POST", "%s/%s/media" % (API, user), headers=auth, json={
-        "media_type": "REELS", "upload_type": "resumable", "caption": text[:2200], "share_to_feed": True,
-        "thumb_offset": 1600, **({"is_ai_generated": True} if generated_voice else {})})
-    upload(box["uri"], token, video)
+    base = {"media_type": "REELS", "caption": text[:2200], "share_to_feed": True, "thumb_offset": 1600,
+            **({"is_ai_generated": True} if generated_voice else {})}
+    link = os.environ.get("VIDEO_URL", "").strip()
+    if link:  # Instagram fetches the video itself; sending the bytes to rupload failed with "Request processing failed"
+        box = call("POST", "%s/%s/media" % (API, user), headers=auth, json=dict(base, video_url=link))
+    else:
+        box = call("POST", "%s/%s/media" % (API, user), headers=auth, json=dict(base, upload_type="resumable"))
+        upload(box["uri"], token, video)
     for _ in range(60):  # Instagram needs a moment to process the video
         state = call("GET", "%s/%s" % (API, box["id"]), params={"fields": "status_code,status"}, headers=auth)
         if state.get("status_code") == "FINISHED":
