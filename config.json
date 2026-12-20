@@ -1,0 +1,28 @@
+{
+  "blender_path": "",
+  "engine": "auto",
+  "seconds": 32,
+  "audience": "People aged 16 to 35 in Iraq who scroll on their phones",
+  "voice": "Puck",
+  "text_models": [
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-flash-latest"
+  ],
+  "voice_models": [
+    "gemini-3.8-flash-tts",
+    "gemini-3.8-flash-lite-tts"
+  ],
+  "music_volume": 1.0,
+  "save_blend_files": true,
+  "transcribe_models": [
+    "gemini-3.5-transcribe",
+    "gemini-3.5-flash-lite"
+  ],
+  "check_models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-flash-latest"
+  ],
+  "voice_takes": 4
+}

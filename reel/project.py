@@ -1,0 +1,195 @@
+"""Settings, project folders and checks on the storyboard."""
+import glob
+import importlib.util
+import json
+import os
+import re
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_EXT = (".glb", ".gltf", ".obj", ".fbx", ".blend")
+
+OBJECTS = ("phone laptop coins coin clock bulb rocket book tea house heart star gear camera lock trophy battery "
+           "chat magnifier gift plant robot mic car bag pizza globe "
+           "tooth toothbrush stethoscope pills thermometer medkit clipboard water calendar "
+           "apple ball cat duck fish sun moon tree crayon "
+           "tablet arch malwiya ziggurat gate roundcity pencil plank jeans crown brick fire sand window coffee ship").split()
+TEMPLATES = ("hero", "versus", "swarm", "chart", "steps", "reveal", "count")
+CAMERAS = ("push_in", "pull_out", "orbit", "crane_up", "drift")
+EFFECTS = ("none", "confetti", "sparkles", "rings", "bubbles")
+THEMES = ("saffron", "night", "coral", "mint", "sky", "clinic", "playroom")
+MUSIC = ("calm", "upbeat", "tense")
+LANGUAGES = {"ar": "Arabic (Iraqi)", "msa": "Arabic (standard)", "ku": "Kurdish (Sorani)", "en": "English"}
+
+QUALITY = {
+    # samples are (eevee, cycles)
+    "draft": dict(width=540, height=960, fps=24, samples=(12, 6), raytracing=False, motion_blur=False),
+    "final": dict(width=1080, height=1920, fps=30, samples=(32, 48), raytracing=True, motion_blur=True),
+}
+
+
+SYMBOL = re.compile(r"^(letter:[^\W\d_]|number:\d{1,2})$")  # 3D letters and numbers, such as letter:ب and number:7
+
+
+class Problem(Exception):
+    """An error with a message the person can act on."""
+
+
+def load_config():
+    with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as f:
+        cfg = json.load(f)
+    load_env()
+    return cfg
+
+
+def load_env():
+    """Reads keys from .env on your computer. On GitHub they come from the repository secrets."""
+    env = os.path.join(ROOT, ".env")
+    if os.path.exists(env):
+        for line in open(env, encoding="utf-8-sig"):
+            m = re.match(r"\s*([A-Z_]+)\s*=\s*(.*?)\s*$", line)
+            if m and m.group(2):
+                os.environ.setdefault(m.group(1), m.group(2).strip("'\""))
+
+
+def custom_models():
+    found = {}
+    for path in sorted(glob.glob(os.path.join(ROOT, "assets", "models", "*"))):
+        name, ext = os.path.splitext(os.path.basename(path))
+        if ext.lower() in MODEL_EXT:
+            found[name.lower().replace(" ", "_")] = path
+    return found
+
+
+def find_blender(cfg):
+    """Returns the start of the command that runs a script inside Blender."""
+    flags = ["-b", "--factory-startup", "--python-exit-code", "1", "-P"]
+    wanted = cfg.get("blender_path", "").strip()
+    if wanted:
+        if not os.path.exists(wanted):
+            raise Problem("blender_path in config.json points to a file that does not exist:\n  " + wanted)
+        return [wanted] + flags
+    on_path = shutil.which("blender")
+    if on_path:
+        return [on_path] + flags
+    spots = []
+    for base in (os.environ.get("ProgramFiles", r"C:\Program Files"), os.environ.get("LOCALAPPDATA", "")):
+        spots += glob.glob(os.path.join(base, "Blender Foundation", "Blender*", "blender.exe"))
+    spots += glob.glob(r"C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe")
+    spots += glob.glob("/Applications/Blender*.app/Contents/MacOS/Blender") + glob.glob("/snap/bin/blender")
+
+    def version(p):
+        return [int(n) for n in re.findall(r"\d+", p)] or [0]
+    if spots:
+        return [max(spots, key=version)] + flags
+    if importlib.util.find_spec("bpy"):
+        return [sys.executable]  # Blender installed as a Python package
+    raise Problem("Blender was not found. Install it from blender.org (4.2 or newer), or put the full path of "
+                  "blender.exe into blender_path in config.json.")
+
+
+def find_ffmpeg():
+    """Prefers the copy that comes with imageio-ffmpeg because it has every filter we need."""
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        exe = shutil.which("ffmpeg")
+        if exe:
+            return exe
+    raise Problem("ffmpeg was not found. Run: pip install -r requirements.txt")
+
+
+def slug(text):
+    s = re.sub(r"[^\w]+", "-", text.lower()).strip("-")[:40].strip("-")
+    return s or "video"
+
+
+def new_folder(title):
+    base = os.path.join(ROOT, "projects", slug(title))
+    path, n = base, 2
+    while os.path.exists(path):
+        path, n = "%s-%d" % (base, n), n + 1
+    os.makedirs(os.path.join(path, "voice"))
+    return path
+
+
+def save_json(path, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def load_board(folder):
+    path = os.path.join(folder, "storyboard.json")
+    if not os.path.exists(path):
+        raise Problem("There is no storyboard.json in " + folder)
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            board = json.load(f)
+    except json.JSONDecodeError as e:
+        raise Problem("storyboard.json has a typing mistake on line %d: %s" % (e.lineno, e.msg))
+    return check(board)
+
+
+def plain(text):
+    """The same words without vowel marks, for the screen. Keeps the tanween that normal writing keeps: متراً، مساءً."""
+    text = re.sub("\u064b\u0627", "\u0627\u064b", text)
+    return re.sub("[\u064c-\u0652\u0670]|(?<![\u0627\u0621])\u064b", "", text)
+
+
+def check(board):
+    """Repairs small mistakes so that one wrong word never stops a render."""
+    known = set(OBJECTS) | set(custom_models())
+    notes = []
+
+    def pick(value, allowed, default, what):
+        if value in allowed:
+            return value
+        if value not in (None, ""):
+            notes.append("%s '%s' does not exist, using '%s'" % (what, value, default))
+        return default
+
+    if not board.get("scenes"):
+        raise Problem("The storyboard has no scenes.")
+    board["theme"] = pick(board.get("theme"), THEMES, "saffron", "theme")
+    board["music"] = pick(board.get("music"), MUSIC, "calm", "music")
+    for i, s in enumerate(board["scenes"]):
+        where = "scene %d: " % (i + 1)
+        s.pop("beats", None)
+        s["narration"] = " ".join(str(s.get("narration", "")).split())
+        if not s["narration"]:
+            raise Problem(where + "the narration is empty.")
+        if not s.get("speech") or s["narration"] != plain(s["speech"]):
+            s["speech"] = s["narration"]  # with vowel marks, for the voice
+        s["narration"] = plain(s["narration"])  # without them, for the captions
+        s["headline"] = plain(" ".join(str(s.get("headline") or "").split()))
+        s["keywords"] = [plain(str(k)) for k in s.get("keywords") or []]
+        s["template"] = pick(s.get("template"), TEMPLATES, "hero", where + "template")
+        s["camera"] = pick(s.get("camera"), CAMERAS, "push_in", where + "camera")
+        s["effect"] = pick(s.get("effect"), EFFECTS, "none", where + "effect")
+        objs = [str(o) if SYMBOL.match(str(o)) else str(o).lower().replace(" ", "_") for o in s.get("objects") or []]
+        objs = [o if SYMBOL.match(o) else pick(o, known, "star", where + "object") for o in objs]
+        need, most = {"versus": (2, 2), "steps": (2, 4), "chart": (0, 1), "swarm": (1, 2)}.get(s["template"], (1, 1))
+        while len(objs) < need:
+            objs.append("star")
+        s["objects"] = objs[:most]
+        if s["template"] == "chart":
+            try:
+                s["values"] = [max(float(v), 0) for v in s.get("values") or []][:5]
+            except (TypeError, ValueError):
+                s["values"] = []
+            labels = [str(x) for x in s.get("value_labels") or []]
+            if len(s["values"]) < 2 or max(s["values"]) == 0:
+                notes.append(where + "a chart needs at least two numbers, using 'hero' instead")
+                s["template"], s["objects"] = "hero", (s["objects"] or ["star"])[:1]
+            else:
+                s["value_labels"] = labels if len(labels) == len(s["values"]) else ["%g" % v for v in s["values"]]
+        if s["template"] == "count":
+            n = s.get("count")
+            s["count"] = min(max(n, 1), 10) if isinstance(n, int) else 3
+        w = s.get("winner", -1)
+        s["winner"] = w if w in (0, 1) else -1
+    for n in notes:
+        print("  note:", n)
+    return board

@@ -1,0 +1,98 @@
+{
+ "number": 1,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "istikan",
+ "title": "أصل كلمة استكان",
+ "tease": "مِنْ أَيْنَ جَاءَتْ كَلِمَةُ اسْتِكَانْ",
+ "theme": "saffron",
+ "music": "calm",
+ "scenes": [
+  {
+   "narration": "كُلَّ يَوْمٍ تَشْرَبُ فِيهِ الشَّايَ، فَهَلْ تَعْرِفُ مِنْ أَيْنَ جَاءَتْ كَلِمَةُ اسْتِكَانْ؟",
+   "headline": "من أين جاءت استكان؟",
+   "keywords": [
+    "كلمة استكان"
+   ],
+   "template": "hero",
+   "objects": [
+    "tea"
+   ],
+   "camera": "push_in",
+   "effect": "rings"
+  },
+  {
+   "narration": "هُنَاكَ قِصَّةٌ مَشْهُورَةٌ تَقُولُ إِنَّ أَصْلَهَا إِنْجِلِيزِيّ: إِيسْتْ، تِي، كَانْ.",
+   "headline": "East Tea Can",
+   "keywords": [],
+   "template": "steps",
+   "objects": [
+    "letter:E",
+    "letter:T",
+    "letter:C"
+   ],
+   "camera": "drift",
+   "effect": "none"
+  },
+  {
+   "narration": "أَيْ عُلْبَةُ الشَّايِ الشَّرْقِيّ. قِصَّةٌ جَمِيلَةٌ، لَكِنْ لَيْسَ عَلَيْهَا دَلِيلٌ قَوِيّ.",
+   "headline": "",
+   "keywords": [
+    "دليل قوي"
+   ],
+   "template": "hero",
+   "objects": [
+    "magnifier"
+   ],
+   "camera": "orbit",
+   "effect": "none"
+  },
+  {
+   "narration": "وَالْأَرْجَحُ أَنَّهَا جَاءَتْ مِنَ الرُّوسِيَّة: سْتَاكَانْ، وَمَعْنَاهَا كُوب.",
+   "headline": "ستاكان = كوب",
+   "keywords": [
+    "ستاكان"
+   ],
+   "template": "versus",
+   "objects": [
+    "water",
+    "tea"
+   ],
+   "camera": "push_in",
+   "effect": "none",
+   "winner": 1
+  },
+  {
+   "narration": "وَهَكَذَا سَافَرَتِ الْكَلِمَةُ مِنْ بَلَدٍ إِلَى بَلَد، حَتَّى اسْتَقَرَّتْ فِي يَدِك.",
+   "headline": "",
+   "keywords": [
+    "في يدك"
+   ],
+   "template": "swarm",
+   "objects": [
+    "globe",
+    "tea"
+   ],
+   "camera": "pull_out",
+   "effect": "none"
+  }
+ ],
+ "post_text": "ماذا تسميه أنت: استكان أم كوب؟ اكتبها في التعليقات 👇",
+ "hashtags": [
+  "العراق",
+  "شاي_عراقي",
+  "استكان",
+  "أصل_الكلمات",
+  "معلومة"
+ ],
+ "sources": [
+  "https://www.thenationalnews.com/weekend/2022/11/18/istikan-arabic-word-for-tea-cup-has-a-surprising-origin"
+ ],
+ "names": [
+  "استكان",
+  "إيست",
+  "تي",
+  "كان",
+  "ستاكان"
+ ]
+}

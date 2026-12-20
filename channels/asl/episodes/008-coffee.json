@@ -1,0 +1,105 @@
+{
+ "number": 8,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "coffee",
+ "title": "الكلمة العربية التي يشربها العالم",
+ "tease": "كَيْفَ طَافَتْ كَلِمَةُ قَهْوَةٍ الْعَالَمَ كُلَّه",
+ "theme": "coral",
+ "music": "upbeat",
+ "scenes": [
+  {
+   "narration": "كُوفِي، وَكَافِيه، وَكَاهْفِه. جَمِيعُهَا مِنْ كَلِمَةٍ عَرَبِيَّةٍ وَاحِدَة.",
+   "headline": "قهوة",
+   "keywords": [
+    "كلمة عربية"
+   ],
+   "template": "hero",
+   "objects": [
+    "coffee"
+   ],
+   "camera": "push_in",
+   "effect": "rings"
+  },
+  {
+   "narration": "فِي الْقَرْنِ الْخَامِسَ عَشَر، كَانَ أَهْلُ الْيَمَنِ مِنْ أَوَائِلِ مَنْ شَرِبَهَا كَمَا نَشْرَبُهَا الْيَوْم.",
+   "headline": "",
+   "keywords": [
+    "أهل اليمن"
+   ],
+   "template": "hero",
+   "objects": [
+    "moon"
+   ],
+   "camera": "orbit",
+   "effect": "sparkles"
+  },
+  {
+   "narration": "وَمِنْ مِينَاءٍ اسْمُهُ الْمَخَا، خَرَجَتِ السُّفُنُ مُحَمَّلَةً بِالْقَهْوَة.",
+   "headline": "",
+   "keywords": [
+    "المخا"
+   ],
+   "template": "swarm",
+   "objects": [
+    "ship",
+    "coffee"
+   ],
+   "camera": "drift",
+   "effect": "none"
+  },
+  {
+   "narration": "وَمِنِ اسْمِ هَذَا الْمِينَاء، جَاءَتْ كَلِمَةُ مُوكَا!",
+   "headline": "المخا = موكا",
+   "keywords": [
+    "كلمة موكا"
+   ],
+   "template": "versus",
+   "objects": [
+    "ship",
+    "coffee"
+   ],
+   "camera": "push_in",
+   "effect": "none",
+   "winner": 1
+  },
+  {
+   "narration": "الْأَتْرَاكُ سَمَّوْهَا كَاهْفِه، وَالْإِيطَالِيُّونَ كَافِيه، وَالْإِنْجِلِيزُ كُوفِي.",
+   "headline": "",
+   "keywords": [
+    "الأتراك",
+    "الإيطاليون",
+    "الإنجليز"
+   ],
+   "template": "steps",
+   "objects": [
+    "coffee",
+    "pizza",
+    "letter:C"
+   ],
+   "camera": "drift",
+   "effect": "none"
+  }
+ ],
+ "post_text": "كيف تحب قهوتك: سادة أم متوسطة أم حلوة؟ 👇",
+ "hashtags": [
+  "قهوة",
+  "أصل_الكلمات",
+  "اليمن",
+  "معلومة",
+  "العراق"
+ ],
+ "sources": [
+  "https://www.smithsonianmag.com/smart-news/your-mocha-named-after-birthplace-coffee-trade-180965016/",
+  "https://en.wikipedia.org/wiki/History_of_coffee"
+ ],
+ "names": [
+  "كوفي",
+  "كافيه",
+  "وكافيه",
+  "كاهفه",
+  "وكاهفه",
+  "المخا",
+  "موكا"
+ ]
+}

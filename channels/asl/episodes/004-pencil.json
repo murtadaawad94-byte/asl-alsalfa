@@ -1,0 +1,96 @@
+{
+ "number": 4,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "pencil",
+ "title": "قلم الرصاص بلا رصاص",
+ "tease": "كَيْفَ يُدْخِلُونَ الرَّصَاصَ فِي قَلْبِ الْقَلَم",
+ "theme": "mint",
+ "music": "upbeat",
+ "scenes": [
+  {
+   "narration": "كَيْفَ يُدْخِلُونَ الرَّصَاصَ فِي قَلْبِ الْخَشَب؟ وَالْمُفَاجَأَة: لَيْسَ رَصَاصاً أَصْلاً!",
+   "headline": "ليس رصاصاً!",
+   "keywords": [
+    "ليس رصاصاً"
+   ],
+   "template": "hero",
+   "objects": [
+    "pencil"
+   ],
+   "camera": "push_in",
+   "effect": "rings"
+  },
+  {
+   "narration": "مَا فِي دَاخِلِهِ جِرَافِيت، يُخْلَطُ بِالطِّينِ وَيُشْوَى فِي الْفُرْن.",
+   "headline": "جرافيت + طين",
+   "keywords": [
+    "جرافيت"
+   ],
+   "template": "hero",
+   "objects": [
+    "fire"
+   ],
+   "camera": "orbit",
+   "effect": "none"
+  },
+  {
+   "narration": "يَأْخُذُونَ لَوْحَ خَشَب، وَيَحْفِرُونَ فِيهِ خُطُوطاً، وَيَضَعُونَ الْجِرَافِيتَ فِيهَا.",
+   "headline": "",
+   "keywords": [
+    "الجرافيت"
+   ],
+   "template": "hero",
+   "objects": [
+    "plank"
+   ],
+   "camera": "crane_up",
+   "effect": "none"
+  },
+  {
+   "narration": "ثُمَّ يُغَطُّونَهُ بِلَوْحٍ ثَانٍ، كَأَنَّهُ شَطِيرَة، وَيَقُصُّونَهُ أَقْلَاماً.",
+   "headline": "",
+   "keywords": [
+    "كأنه شطيرة"
+   ],
+   "template": "swarm",
+   "objects": [
+    "plank",
+    "pencil"
+   ],
+   "camera": "drift",
+   "effect": "none"
+  },
+  {
+   "narration": "أَمَّا اسْمُهُ، فَسَبَبُهُ أَنَّهُمْ حِينَ وَجَدُوا الْجِرَافِيتَ ظَنُّوهُ نَوْعاً مِنَ الرَّصَاص!",
+   "headline": "",
+   "keywords": [
+    "الرصاص"
+   ],
+   "template": "versus",
+   "objects": [
+    "coin",
+    "pencil"
+   ],
+   "camera": "push_in",
+   "effect": "none",
+   "winner": 1
+  }
+ ],
+ "post_text": "في المدرسة، هل كنت تبري القلم أم تعضّه؟ 😅👇",
+ "hashtags": [
+  "كيف_يصنع",
+  "قلم_رصاص",
+  "معلومة",
+  "العراق",
+  "هل_تعلم"
+ ],
+ "sources": [
+  "https://science.howstuffworks.com/innovation/science-questions/question465.htm",
+  "https://www.npr.org/transcripts/492999969"
+ ],
+ "names": [
+  "جرافيت",
+  "الجرافيت"
+ ]
+}

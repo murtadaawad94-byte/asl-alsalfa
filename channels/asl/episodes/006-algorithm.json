@@ -1,0 +1,95 @@
+{
+ "number": 6,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "algorithm",
+ "title": "الكلمة التي تحكم هاتفك",
+ "tease": "اسْمُ عَالِمٍ عَاشَ فِي بَغْدَاد، وَصَارَ فِي كُلِّ هَاتِف",
+ "theme": "night",
+ "music": "upbeat",
+ "scenes": [
+  {
+   "narration": "كُلُّ فِيدْيُو يَظْهَرُ فِي هَاتِفِكَ، وَرَاءَهُ اسْمُ عَالِمٍ عَاشَ فِي بَغْدَاد!",
+   "headline": "من هو؟",
+   "keywords": [
+    "عاش في بغداد"
+   ],
+   "template": "hero",
+   "objects": [
+    "phone"
+   ],
+   "camera": "push_in",
+   "effect": "rings"
+  },
+  {
+   "narration": "الْكَلِمَةُ هِيَ: خَوَارِزْمِيَّة. وَبِالْإِنْجِلِيزِيَّة: أَلْغُورِيذَمْ.",
+   "headline": "Algorithm",
+   "keywords": [
+    "خوارزمية"
+   ],
+   "template": "hero",
+   "objects": [
+    "laptop"
+   ],
+   "camera": "orbit",
+   "effect": "sparkles"
+  },
+  {
+   "narration": "أَصْلُهَا اسْمُ الْخَوَارِزْمِيّ، الَّذِي عَمِلَ فِي بَيْتِ الْحِكْمَةِ قَبْلَ نَحْوِ أَلْفٍ وَمِئَتَيْ سَنَة.",
+   "headline": "",
+   "keywords": [
+    "الخوارزمي"
+   ],
+   "template": "hero",
+   "objects": [
+    "book"
+   ],
+   "camera": "crane_up",
+   "effect": "none"
+  },
+  {
+   "narration": "تُرْجِمَ كِتَابُهُ فِي الْحِسَابِ إِلَى اللَّاتِينِيَّة، فَصَارَ اسْمُهُ هُنَاكَ: أَلْغُورِيتْمِي.",
+   "headline": "",
+   "keywords": [
+    "ألغوريتمي"
+   ],
+   "template": "versus",
+   "objects": [
+    "book",
+    "letter:A"
+   ],
+   "camera": "drift",
+   "effect": "none"
+  },
+  {
+   "narration": "وَلَيْسَ هَذَا فَقَط، فَكَلِمَةُ الْجَبْرِ جَاءَتْ مِنْ عُنْوَانِ كِتَابٍ آخَرَ لَه.",
+   "headline": "الجبر = Algebra",
+   "keywords": [
+    "الجبر"
+   ],
+   "template": "swarm",
+   "objects": [
+    "book",
+    "letter:X"
+   ],
+   "camera": "pull_out",
+   "effect": "none"
+  }
+ ],
+ "post_text": "ما أكثر شيء تعرضه لك الخوارزمية؟ اعترف 😅👇",
+ "hashtags": [
+  "الخوارزمي",
+  "بغداد",
+  "بيت_الحكمة",
+  "أصل_الكلمات",
+  "معلومة"
+ ],
+ "sources": [
+  "https://findanexpert.unimelb.edu.au/news/81898-why-are-algorithms-called-algorithms",
+  "https://www.wikipedia.org/wiki/Kharazmi"
+ ],
+ "names": [
+  "ألغوريذم",
+  "ألغوريتمي"
+ ]
+}

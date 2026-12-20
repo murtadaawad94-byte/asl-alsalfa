@@ -1,0 +1,109 @@
+{
+ "name": "أصل السالفة",
+ "brand": "أصل السالفة",
+ "language": "msa",
+ "theme": "saffron",
+ "seconds": 32,
+ "voice": "Charon",
+ "audience": "Iraqi adults aged 18 to 45 who enjoy surprising true stories about things, places and words around them",
+ "calls": [
+  "إِذَا أَعْجَبَتْكَ الْقِصَّة، تَابِعْ أَصْلَ السَّالِفَة. وَغَداً: {next}.",
+  "كُلَّ يَوْمٍ فِي السَّابِعَةِ مَسَاءً، قِصَّةٌ جَدِيدَة. تَابِعْنَا، وَغَداً: {next}.",
+  "أَرْسِلْهَا إِلَى مَنْ يُحِبُّ الْقِصَص، وَتَابِعْنَا. وَغَداً: {next}.",
+  "احْفَظِ الْفِيدْيُو، وَادْعَمْنَا بِمُتَابَعَة. وَغَداً: {next}."
+ ],
+ "call_headline": "تابع أصل السالفة",
+ "rules": [
+  "Claude writes every episode. Gemini only reads it aloud.",
+  "Tell one true, surprising story about how a thing is made, or the history of a place, a thing or a word.",
+  "Use ONLY facts from sources that were opened and read, and list the links. If sources disagree, say so in a few words (الأرجح، هناك من يرى). Never state a legend as fact.",
+  "Simple Modern Standard Arabic (الفصحى). No dialect words at all, in the narration, headlines or post. Short sentences, warm and natural, never like a school book.",
+  "Write narration and tease with full vowel marks (تشكيل), and stop on a sukun before every comma and full stop. Headlines, keywords, titles and posts have no vowel marks.",
+  "Write numbers as words in the narration, in the correct grammar, and as digits in the headline.",
+  "names: list foreign names and words in the episode that can be spelled in more than one way, so the listener does not reject them.",
+  "Nothing about current politics, religious disputes, sects, wars or living people.",
+  "Do NOT write a call to follow: it is added automatically after the last scene."
+ ],
+ "topics": [
+  {
+   "topic": "How the Arabic word sifr (zero) became cipher and zero in Europe",
+   "tease": "كَيْفَ صَارَتْ كَلِمَةُ صِفْرٍ شِيفْرَة"
+  },
+  {
+   "topic": "How soap is made, and why it removes grease",
+   "tease": "كَيْفَ يَصِيرُ الزَّيْتُ صَابُوناً"
+  },
+  {
+   "topic": "The Ziggurat of Ur: who built it and why",
+   "tease": "مَنْ بَنَى زَقُّورَةَ أُور"
+  },
+  {
+   "topic": "Why keyboard letters are in QWERTY order",
+   "tease": "لِمَاذَا حُرُوفُ لَوْحَةِ الْمَفَاتِيحِ غَيْرُ مُرَتَّبَة"
+  },
+  {
+   "topic": "How paper reached Baghdad and changed books",
+   "tease": "كَيْفَ غَيَّرَ الْوَرَقُ بَغْدَاد"
+  },
+  {
+   "topic": "How a zipper works and who improved it",
+   "tease": "كَيْفَ يَعْمَلُ السَّحَّاب"
+  },
+  {
+   "topic": "The Erbil Citadel, one of the oldest continuously lived-in places",
+   "tease": "كَمْ عُمْرُ قَلْعَةِ أَرْبِيل"
+  },
+  {
+   "topic": "Why the word for orange in Arabic, burtuqal, comes from Portugal",
+   "tease": "مَا عَلَاقَةُ الْبُرْتُقَالِ بِالْبُرْتُغَال"
+  },
+  {
+   "topic": "How matches are made and why they light",
+   "tease": "كَيْفَ يَشْتَعِلُ عُودُ الثِّقَاب"
+  },
+  {
+   "topic": "The Code of Hammurabi stele: what it is and where it is today",
+   "tease": "أَيْنَ صَارَتْ مَسَلَّةُ حَمُورَابِي"
+  },
+  {
+   "topic": "How the word sugar travelled from Sanskrit through Arabic to Europe",
+   "tease": "كَيْفَ طَافَتْ كَلِمَةُ سُكَّرٍ الْعَالَم"
+  },
+  {
+   "topic": "How mirrors are made",
+   "tease": "مَا الَّذِي يَجْعَلُ الْمِرْآةَ تَعْكِس"
+  },
+  {
+   "topic": "Hatra, the ancient city in the Iraqi desert",
+   "tease": "مَدِينَةُ الْحَضْرِ فِي قَلْبِ الصَّحْرَاء"
+  },
+  {
+   "topic": "Why checkmate comes from the Persian and Arabic shah mat",
+   "tease": "مِنْ أَيْنَ جَاءَتْ عِبَارَةُ كِشْ مَاتْ"
+  },
+  {
+   "topic": "How ballpoint pens work",
+   "tease": "مَا السِّرُّ فِي رَأْسِ الْقَلَمِ الْجَافّ"
+  },
+  {
+   "topic": "The history of al-Mutanabbi Street in Baghdad as a book market",
+   "tease": "قِصَّةُ شَارِعِ الْمُتَنَبِّي"
+  },
+  {
+   "topic": "How coins get their ridged edges and why",
+   "tease": "لِمَاذَا حَافَةُ الْعُمْلَةِ مُسَنَّنَة"
+  },
+  {
+   "topic": "The Qishla clock tower in Baghdad",
+   "tease": "قِصَّةُ سَاعَةِ الْقِشْلَة"
+  },
+  {
+   "topic": "How chocolate is made from the cacao bean",
+   "tease": "كَيْفَ تَصِيرُ حَبَّةٌ مُرَّةٌ شُوكُولَاتَة"
+  },
+  {
+   "topic": "The marshes of southern Iraq and how reed houses are built",
+   "tease": "كَيْفَ يُبْنَى بَيْتٌ مِنْ قَصَب"
+  }
+ ]
+}

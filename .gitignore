@@ -1,0 +1,6 @@
+.env
+projects/
+output/
+ideas.txt
+__pycache__/
+.venv/

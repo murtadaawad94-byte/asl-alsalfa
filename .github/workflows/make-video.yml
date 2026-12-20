@@ -1,0 +1,65 @@
+name: 1. Make an episode
+
+# Runs every day and keeps up to 3 finished episodes waiting, so a bad day never leaves the channel empty.
+on:
+  schedule:
+    - cron: "23 7 * * *" # 10:23 in Baghdad
+  workflow_dispatch:
+    inputs:
+      number:
+        description: Episode number (leave empty for the next one)
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: make-episode
+
+jobs:
+  make:
+    if: github.event_name == 'workflow_dispatch' || vars.AUTOPILOT == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ inputs.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: How many episodes are waiting?
+        id: queue
+        run: |
+          N=$(gh release list --limit 50 --json tagName,isDraft --jq '[.[] | select(.isDraft and (.tagName | startswith("asl-")))] | length')
+          echo "Waiting: $N"
+          if [ "$N" -ge 3 ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then echo "full=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.queue.outputs.full != 'yes'
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install Blender and the libraries
+        if: steps.queue.outputs.full != 'yes'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3
+          pip install -q -r requirements.txt -r requirements-github.txt
+      - name: Write, speak, render and edit
+        if: steps.queue.outputs.full != 'yes'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          case "$NUMBER" in
+            "") python auto.py make ;;
+            *[!0-9]*) echo "The episode number must be a number"; exit 1 ;;
+            *) python auto.py make --number "$NUMBER" ;;
+          esac
+      - name: Put it in the queue
+        if: steps.queue.outputs.full != 'yes'
+        run: |
+          NUM=$(python -c "import json; print('%03d' % json.load(open('output/info.json', encoding='utf-8'))['number'])")
+          TITLE=$(python -c "import json; print(json.load(open('output/info.json', encoding='utf-8'))['title'])")
+          gh release create "asl-$NUM-$GITHUB_RUN_ID" --draft --title "$NUM. $TITLE" --notes-file output/post.txt output/video.mp4 output/info.json output/script.txt
+          git config user.name "asl-alsalfa"
+          git config user.email "asl-alsalfa@users.noreply.github.com"
+          git add channels/asl
+          git diff --cached --quiet || (git commit -q -m "Episode $NUM" && git pull -q --rebase && git push -q)

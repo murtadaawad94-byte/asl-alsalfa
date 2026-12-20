@@ -1,0 +1,106 @@
+{
+ "number": 7,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "glass",
+ "title": "الرمل الذي صار نافذة",
+ "tease": "كَيْفَ يَصِيرُ الرَّمْلُ نَافِذَة",
+ "theme": "mint",
+ "music": "calm",
+ "scenes": [
+  {
+   "narration": "هَذِهِ النَّافِذَةُ كَانَتْ رَمْلاً! فَكَيْفَ صَارَتْ شَفَّافَة؟",
+   "headline": "رمل يصير زجاجاً",
+   "keywords": [
+    "كانت رملاً"
+   ],
+   "template": "versus",
+   "objects": [
+    "sand",
+    "window"
+   ],
+   "camera": "push_in",
+   "effect": "none",
+   "winner": 1
+  },
+  {
+   "narration": "يُخْلَطُ الرَّمْلُ مَعَ الصُّودَا وَالْكِلْس.",
+   "headline": "",
+   "keywords": [
+    "الصودا والكلس"
+   ],
+   "template": "hero",
+   "objects": [
+    "sand"
+   ],
+   "camera": "orbit",
+   "effect": "none"
+  },
+  {
+   "narration": "ثُمَّ يُذَابُ فِي فُرْن، حَرَارَتُهُ نَحْوُ أَلْفٍ وَخَمْسِمِئَةِ دَرَجَة.",
+   "headline": "1500 درجة",
+   "keywords": [
+    "ألف وخمسمئة"
+   ],
+   "template": "hero",
+   "objects": [
+    "fire"
+   ],
+   "camera": "crane_up",
+   "effect": "none"
+  },
+  {
+   "narration": "وَهُنَا الْفِكْرَةُ الذَّكِيَّة: يُصَبُّ فَوْقَ قَصْدِيرٍ ذَائِب.",
+   "headline": "",
+   "keywords": [
+    "قصدير ذائب"
+   ],
+   "template": "swarm",
+   "objects": [
+    "window",
+    "coin"
+   ],
+   "camera": "drift",
+   "effect": "none"
+  },
+  {
+   "narration": "فَيَطْفُو كَمَا يَطْفُو الزَّيْتُ فَوْقَ الْمَاء، وَيَخْرُجُ مُسْتَوِياً وَمَصْقُولاً.",
+   "headline": "",
+   "keywords": [
+    "مستوياً ومصقولاً"
+   ],
+   "template": "hero",
+   "objects": [
+    "water"
+   ],
+   "camera": "orbit",
+   "effect": "bubbles"
+  },
+  {
+   "narration": "وَلِهَذَا اسْمُهُ الزُّجَاجُ الْعَائِم، وَمِنْهُ مُعْظَمُ نَوَافِذِ الْيَوْم.",
+   "headline": "الزجاج العائم",
+   "keywords": [
+    "الزجاج العائم"
+   ],
+   "template": "hero",
+   "objects": [
+    "window"
+   ],
+   "camera": "push_in",
+   "effect": "sparkles"
+  }
+ ],
+ "post_text": "هل كنت تعرف هذا أم تسمعه لأول مرة؟ 👇",
+ "hashtags": [
+  "كيف_يصنع",
+  "زجاج",
+  "معلومة",
+  "هل_تعلم",
+  "العراق"
+ ],
+ "sources": [
+  "https://www.guardianglass.com/us/en/why-glass/understand-glass/how-glass-is-made",
+  "https://technav.ieee.org/topic/glass-manufacturing/",
+  "https://en.wikipedia.org/wiki/Float_glass"
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "number": 10,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "malwiya",
+ "title": "ملوية سامراء",
+ "tease": "الْمِئْذَنَةُ الَّتِي يَلْتَفُّ دَرَجُهَا مِنَ الْخَارِج",
+ "theme": "saffron",
+ "music": "calm",
+ "scenes": [
+  {
+   "narration": "مِئْذَنَةٌ يَلْتَفُّ طَرِيقُهَا مِنَ الْخَارِج! هَلْ رَأَيْتَ مِثْلَهَا؟",
+   "headline": "ملوية سامراء",
+   "keywords": [
+    "من الخارج"
+   ],
+   "template": "hero",
+   "objects": [
+    "malwiya"
+   ],
+   "camera": "push_in",
+   "effect": "rings"
+  },
+  {
+   "narration": "هَذِهِ مَلْوِيَّةُ سَامَرَّاء، وَارْتِفَاعُهَا اثْنَانِ وَخَمْسُونَ مِتْراً.",
+   "headline": "52 متراً",
+   "keywords": [
+    "ملوية سامراء"
+   ],
+   "template": "versus",
+   "objects": [
+    "house",
+    "malwiya"
+   ],
+   "camera": "drift",
+   "effect": "none",
+   "winner": 1
+  },
+  {
+   "narration": "بُنِيَتْ قَبْلَ أَكْثَرَ مِنْ أَلْفٍ وَمِئَةٍ وَسَبْعِينَ سَنَة، فِي عَهْدِ الْخَلِيفَةِ الْمُتَوَكِّل.",
+   "headline": "",
+   "keywords": [
+    "المتوكل"
+   ],
+   "template": "hero",
+   "objects": [
+    "crown"
+   ],
+   "camera": "orbit",
+   "effect": "none"
+  },
+  {
+   "narration": "وَكَانَتْ تَابِعَةً لِجَامِعٍ كَانَ فِي زَمَانِهِ أَكْبَرَ جَامِعٍ فِي الْعَالَم.",
+   "headline": "",
+   "keywords": [
+    "أكبر جامع"
+   ],
+   "template": "hero",
+   "objects": [
+    "malwiya"
+   ],
+   "camera": "crane_up",
+   "effect": "sparkles"
+  },
+  {
+   "narration": "وَهُنَاكَ مَنْ يَرْبِطُ شَكْلَهَا بِالزَّقُّورَاتِ الْقَدِيمَةِ فِي الْعِرَاق.",
+   "headline": "",
+   "keywords": [
+    "بالزقورات"
+   ],
+   "template": "versus",
+   "objects": [
+    "ziggurat",
+    "malwiya"
+   ],
+   "camera": "push_in",
+   "effect": "none"
+  },
+  {
+   "narration": "وَالْيَوْم، مَدِينَةُ سَامَرَّاءَ الْأَثَرِيَّةُ مِنْ مَوَاقِعِ التُّرَاثِ الْعَالَمِيِّ فِي الْيُونِسْكُو.",
+   "headline": "تراث عالمي",
+   "keywords": [
+    "اليونسكو"
+   ],
+   "template": "hero",
+   "objects": [
+    "globe"
+   ],
+   "camera": "pull_out",
+   "effect": "sparkles"
+  }
+ ],
+ "post_text": "هل صعدت الملوية؟ حدّثنا كيف كان شعورك في الأعلى 👇",
+ "hashtags": [
+  "سامراء",
+  "الملوية",
+  "آثار_العراق",
+  "العراق",
+  "تاريخ"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Great_Mosque_of_Samarra"
+ ],
+ "names": [
+  "اليونسكو"
+ ]
+}

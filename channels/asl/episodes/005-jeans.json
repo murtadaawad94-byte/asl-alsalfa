@@ -1,0 +1,100 @@
+{
+ "number": 5,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "jeans",
+ "title": "سر مسامير الجينز",
+ "tease": "لِمَاذَا تُوجَدُ مَسَامِيرُ صَغِيرَةٌ قُرْبَ جُيُوبِ الْجِينْز",
+ "theme": "sky",
+ "music": "upbeat",
+ "scenes": [
+  {
+   "narration": "لِمَاذَا تُوجَدُ هَذِهِ الْمَسَامِيرُ الصَّغِيرَةُ قُرْبَ جُيُوبِ الْجِينْز؟",
+   "headline": "ما فائدتها؟",
+   "keywords": [
+    "المسامير الصغيرة"
+   ],
+   "template": "hero",
+   "objects": [
+    "jeans"
+   ],
+   "camera": "push_in",
+   "effect": "rings"
+  },
+  {
+   "narration": "قَدِيماً فِي أَمْرِيكَا، كَانَتْ جُيُوبُ سَرَاوِيلِ الْعُمَّالِ تَتَمَزَّقُ بِسُرْعَة.",
+   "headline": "",
+   "keywords": [
+    "تتمزق بسرعة"
+   ],
+   "template": "hero",
+   "objects": [
+    "gear"
+   ],
+   "camera": "orbit",
+   "effect": "none"
+  },
+  {
+   "narration": "فَجَاءَ خَيَّاطٌ اسْمُهُ جَاكُوبْ دِيفِيسْ، وَثَبَّتَ الْجُيُوبَ بِمَسَامِيرَ مِنْ نُحَاس.",
+   "headline": "",
+   "keywords": [
+    "من نحاس"
+   ],
+   "template": "swarm",
+   "objects": [
+    "jeans",
+    "coin"
+   ],
+   "camera": "drift",
+   "effect": "none"
+  },
+  {
+   "narration": "وَشَارَكَ تَاجِرَ الْقُمَاشِ لِيفَايْ سْتْرَاوْسْ، وَسَجَّلَا الِاخْتِرَاعَ مَعاً.",
+   "headline": "سنة 1873",
+   "keywords": [
+    "ليفاي ستراوس"
+   ],
+   "template": "hero",
+   "objects": [
+    "clipboard"
+   ],
+   "camera": "crane_up",
+   "effect": "none"
+  },
+  {
+   "narration": "أَمَّا كَلِمَةُ جِينْز، فَالْأَرْجَحُ أَنَّهَا مِنْ جَنَوَة، وَهِيَ مَدِينَةٌ فِي إِيطَالِيَا.",
+   "headline": "جينز = جنوة",
+   "keywords": [
+    "جنوة"
+   ],
+   "template": "versus",
+   "objects": [
+    "jeans",
+    "globe"
+   ],
+   "camera": "push_in",
+   "effect": "none"
+  }
+ ],
+ "post_text": "كم عمر أقدم بنطال جينز عندك؟ 👇",
+ "hashtags": [
+  "جينز",
+  "أصل_الكلمات",
+  "معلومة",
+  "العراق",
+  "هل_تعلم"
+ ],
+ "sources": [
+  "https://www.levistrauss.com/our-story/the-history-of-denim/",
+  "https://en.wikipedia.org/wiki/Jeans"
+ ],
+ "names": [
+  "جينز",
+  "الجينز",
+  "جاكوب",
+  "ديفيس",
+  "ليفاي",
+  "ستراوس",
+  "جنوة"
+ ]
+}

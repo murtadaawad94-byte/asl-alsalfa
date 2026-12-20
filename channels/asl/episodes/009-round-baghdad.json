@@ -1,0 +1,104 @@
+{
+ "number": 9,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "round-baghdad",
+ "title": "بغداد كانت دائرة",
+ "tease": "لِمَاذَا بُنِيَتْ بَغْدَادُ عَلَى شَكْلِ دَائِرَة",
+ "theme": "saffron",
+ "music": "calm",
+ "scenes": [
+  {
+   "narration": "حِينَ بُنِيَتْ بَغْدَادُ أَوَّلَ مَرَّة، كَانَتْ دَائِرَةً كَامِلَة!",
+   "headline": "بغداد المدورة",
+   "keywords": [
+    "دائرة كاملة"
+   ],
+   "template": "hero",
+   "objects": [
+    "roundcity"
+   ],
+   "camera": "crane_up",
+   "effect": "rings"
+  },
+  {
+   "narration": "بَدَأَ بِنَاءَهَا الْخَلِيفَةُ الْمَنْصُور، وَسَمَّاهَا مَدِينَةَ السَّلَام.",
+   "headline": "سنة 762",
+   "keywords": [
+    "مدينة السلام"
+   ],
+   "template": "hero",
+   "objects": [
+    "crown"
+   ],
+   "camera": "orbit",
+   "effect": "sparkles"
+  },
+  {
+   "narration": "وَرَسَمُوا مُخَطَّطَهَا عَلَى الْأَرْضِ بِالرَّمَاد، لِيَرَاهَا قَبْلَ أَنْ تُبْنَى.",
+   "headline": "",
+   "keywords": [
+    "بالرماد"
+   ],
+   "template": "hero",
+   "objects": [
+    "pencil"
+   ],
+   "camera": "push_in",
+   "effect": "none"
+  },
+  {
+   "narration": "كَانَ لَهَا أَرْبَعَةُ أَبْوَاب: بَابُ الشَّام، وَبَابُ الْكُوفَة، وَبَابُ الْبَصْرَة، وَبَابُ خُرَاسَان.",
+   "headline": "",
+   "keywords": [
+    "أربعة أبواب"
+   ],
+   "template": "count",
+   "objects": [
+    "gate"
+   ],
+   "camera": "drift",
+   "effect": "none",
+   "count": 4
+  },
+  {
+   "narration": "وَذَكَرَ الْمُؤَرِّخُونَ مِئَةَ أَلْفِ عَامِل، وَأَنَّ الْبِنَاءَ اكْتَمَلَ فِي نَحْوِ أَرْبَعِ سَنَوَات.",
+   "headline": "",
+   "keywords": [
+    "مئة ألف عامل"
+   ],
+   "template": "swarm",
+   "objects": [
+    "roundcity",
+    "brick"
+   ],
+   "camera": "pull_out",
+   "effect": "none"
+  },
+  {
+   "narration": "وَالْيَوْمَ لَمْ يَبْقَ مِنْهَا أَثَرٌ وَاضِح، لَكِنَّ اسْمَهَا مَا زَالَ حَيّاً.",
+   "headline": "",
+   "keywords": [
+    "ما زال حياً"
+   ],
+   "template": "hero",
+   "objects": [
+    "moon"
+   ],
+   "camera": "drift",
+   "effect": "sparkles"
+  }
+ ],
+ "post_text": "من أي مدينة تتابعنا؟ 👇",
+ "hashtags": [
+  "بغداد",
+  "المنصور",
+  "تاريخ_بغداد",
+  "العراق",
+  "معلومة"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Round_City_of_Baghdad",
+  "https://archnet.org/sites/3826"
+ ]
+}

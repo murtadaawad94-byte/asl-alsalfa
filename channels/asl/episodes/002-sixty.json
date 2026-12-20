@@ -1,0 +1,95 @@
+{
+ "number": 2,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "sixty",
+ "title": "لماذا الساعة 60 دقيقة",
+ "tease": "لِمَاذَا السَّاعَةُ سِتُّونَ دَقِيقَةً وَلَيْسَتْ مِئَة",
+ "theme": "night",
+ "music": "calm",
+ "scenes": [
+  {
+   "narration": "لِمَاذَا السَّاعَةُ سِتُّونَ دَقِيقَةً، وَلَيْسَتْ مِئَة؟ الْجَوَابُ مِنَ الْعِرَاق.",
+   "headline": "لماذا 60 وليس 100؟",
+   "keywords": [
+    "من العراق"
+   ],
+   "template": "hero",
+   "objects": [
+    "clock"
+   ],
+   "camera": "push_in",
+   "effect": "rings"
+  },
+  {
+   "narration": "قَبْلَ أَكْثَرَ مِنْ أَرْبَعَةِ آلَافِ سَنَة، كَانَ السُّومَرِيُّونَ يَعُدُّونَ بِالسِّتِّين.",
+   "headline": "",
+   "keywords": [
+    "السومريون",
+    "بالستين"
+   ],
+   "template": "hero",
+   "objects": [
+    "tablet"
+   ],
+   "camera": "orbit",
+   "effect": "sparkles"
+  },
+  {
+   "narration": "وَالسِّتُّونَ عَدَدٌ مُرِيح: يَقْبَلُ الْقِسْمَةَ عَلَى اثْنَيْنِ، وَثَلَاثَةٍ، وَأَرْبَعَةٍ، وَخَمْسَة، بِلَا كُسُور.",
+   "headline": "60 بلا كسور",
+   "keywords": [
+    "بلا كسور"
+   ],
+   "template": "steps",
+   "objects": [
+    "number:2",
+    "number:3",
+    "number:4",
+    "number:5"
+   ],
+   "camera": "drift",
+   "effect": "none"
+  },
+  {
+   "narration": "وَوَاصَلَ الْبَابِلِيُّونَ اسْتِخْدَامَهُ، وَحَسَبُوا بِهِ حَرَكَةَ النُّجُومِ وَالْكَوَاكِب.",
+   "headline": "",
+   "keywords": [
+    "البابليون"
+   ],
+   "template": "hero",
+   "objects": [
+    "moon"
+   ],
+   "camera": "crane_up",
+   "effect": "sparkles"
+  },
+  {
+   "narration": "وَمِنْهُمْ وَصَلَ إِلَى الْيُونَان، ثُمَّ إِلَى السَّاعَةِ الَّتِي فِي يَدِك.",
+   "headline": "",
+   "keywords": [
+    "في يدك"
+   ],
+   "template": "versus",
+   "objects": [
+    "tablet",
+    "clock"
+   ],
+   "camera": "push_in",
+   "effect": "none",
+   "winner": 1
+  }
+ ],
+ "post_text": "لو كان القرار لك: هل تبقي الساعة 60 دقيقة أم تجعلها 100؟ 👇",
+ "hashtags": [
+  "العراق",
+  "سومر",
+  "بابل",
+  "تاريخ",
+  "معلومة"
+ ],
+ "sources": [
+  "https://tf.nist.gov/general/pdf/2209.pdf",
+  "https://www.scientificamerican.com/article/experts-time-division-days-hours-minutes/"
+ ]
+}

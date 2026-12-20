@@ -1,0 +1,95 @@
+{
+ "number": 3,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "taq-kasra",
+ "title": "سر طاق كسرى",
+ "tease": "الْقَوْسُ الْقَائِمُ مُنْذُ أَكْثَرَ مِنْ أَلْفِ سَنَةٍ بِلَا حَدِيد",
+ "theme": "saffron",
+ "music": "tense",
+ "scenes": [
+  {
+   "narration": "هَذَا الْقَوْسُ كُلُّهُ مِنَ الطُّوب، بِلَا حَدِيد، وَهُوَ قَائِمٌ مُنْذُ أَكْثَرَ مِنْ أَلْفٍ وَأَرْبَعِمِئَةِ سَنَة!",
+   "headline": "بلا حديد!",
+   "keywords": [
+    "بلا حديد"
+   ],
+   "template": "hero",
+   "objects": [
+    "arch"
+   ],
+   "camera": "push_in",
+   "effect": "rings"
+  },
+  {
+   "narration": "إِنَّهُ طَاقُ كِسْرَى فِي الْمَدَائِن، قُرْبَ بَغْدَاد. ارْتِفَاعُهُ سَبْعَةٌ وَثَلَاثُونَ مِتْراً.",
+   "headline": "37 متراً",
+   "keywords": [
+    "طاق كسرى"
+   ],
+   "template": "versus",
+   "objects": [
+    "house",
+    "arch"
+   ],
+   "camera": "drift",
+   "effect": "none",
+   "winner": 1
+  },
+  {
+   "narration": "كَانَ جُزْءاً مِنْ قَصْرِ الْمُلُوكِ السَّاسَانِيِّين، فِي مَدِينَةٍ اسْمُهَا طَيْسَفُون.",
+   "headline": "",
+   "keywords": [
+    "طيسفون"
+   ],
+   "template": "hero",
+   "objects": [
+    "crown"
+   ],
+   "camera": "orbit",
+   "effect": "sparkles"
+  },
+  {
+   "narration": "وَالسِّرُّ فِي شَكْلِه: كَأَنَّهُ سِلْسِلَةٌ مُعَلَّقَةٌ وَلَكِنْ مَقْلُوبَة، فَيَنْزِلُ الْوَزْنُ إِلَى الْأَرْض.",
+   "headline": "السر في الشكل",
+   "keywords": [
+    "سلسلة معلقة"
+   ],
+   "template": "hero",
+   "objects": [
+    "arch"
+   ],
+   "camera": "crane_up",
+   "effect": "none"
+  },
+  {
+   "narration": "وَمَا زَالَ يُعَدُّ مِنْ أَكْبَرِ أَقْوَاسِ الطُّوبِ فِي الْعَالَم.",
+   "headline": "",
+   "keywords": [
+    "في العالم"
+   ],
+   "template": "swarm",
+   "objects": [
+    "arch",
+    "brick"
+   ],
+   "camera": "pull_out",
+   "effect": "none"
+  }
+ ],
+ "post_text": "هل زرت طاق كسرى؟ حدّثنا عن زيارتك 👇",
+ "hashtags": [
+  "العراق",
+  "طاق_كسرى",
+  "المدائن",
+  "آثار_العراق",
+  "تاريخ"
+ ],
+ "sources": [
+  "https://www.ancient-history-sites.com/?p=242535",
+  "https://en.wikipedia.org/wiki/Taq_Kasra"
+ ],
+ "names": [
+  "طيسفون"
+ ]
+}
