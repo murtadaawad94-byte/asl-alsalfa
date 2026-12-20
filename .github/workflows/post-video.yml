@@ -61,6 +61,16 @@ jobs:
         # Posted nowhere: it stays in the queue for the next try.
         if: always() && env.TAG != ''
         run: if [ -f output/posted.txt ]; then gh release edit "$TAG" --draft=false; else echo "Not posted, kept in the queue"; fi
+      - name: Keep a copy of the video for YouTube
+        # The branch "youtube" only ever holds the latest posted video, so the repository stays small
+        if: success() && hashFiles('output/posted.txt') != ''
+        run: |
+          mkdir yt && cp output/video.mp4 output/post.txt output/info.json yt/
+          cd yt
+          git init -q -b youtube
+          git add -A
+          git -c user.name=asl-alsalfa -c user.email=asl-alsalfa@users.noreply.github.com commit -q -m "Latest posted video ($TAG)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" youtube
       - name: Tell the owner if something failed
         # An issue in this repository sends the owner an email and a GitHub notification
         if: failure()
