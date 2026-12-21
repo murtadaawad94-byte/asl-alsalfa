@@ -1,0 +1,31 @@
+name: 0. Daily check
+
+# Posts today's video once 19:00 in Baghdad has come, and keeps 2 finished episodes waiting (see daily.py).
+# GitHub's hourly timer below often starts late or not at all, so this also runs whenever kick.txt
+# changes on main, and after every make and every post.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+    paths: [kick.txt]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency: daily-check
+
+jobs:
+  check:
+    if: vars.AUTOPILOT == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      POST_AT: "19:00"
+      KEEP: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - run: python daily.py check

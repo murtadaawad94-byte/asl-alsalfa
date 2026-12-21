@@ -1,29 +1,46 @@
 name: 2. Post today's episode
 
-# Starts a little early, waits, and posts at 19:00 in Baghdad. To change the time, change both the
-# cron line (UTC, 3 hours behind Baghdad) and POST_AT.
+# Started by "0. Daily check" when today's video is due (19:00 in Baghdad, POST_AT in daily.yml),
+# or by hand. Without a tag it posts nothing if a video went out in the last 12 hours.
 on:
-  schedule:
-    - cron: "48 15 * * *" # 18:48 in Baghdad
   workflow_dispatch:
     inputs:
       tag:
         description: Release tag (leave empty for the next one waiting)
         required: false
+      wait:
+        description: Wait until 19:00 in Baghdad if it is earlier
+        type: boolean
+        default: false
       to:
         description: Where to post
         type: choice
         options: [both, facebook, instagram]
 
 permissions:
+  actions: write
   contents: write
   issues: write
 
 concurrency: post-episode
 
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.guard.outputs.go }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Not twice in one day
+        id: guard
+        run: if [ -n "$TAG" ] || python daily.py recent 12; then echo "go=yes" >> "$GITHUB_OUTPUT"; fi
   post:
-    if: github.event_name == 'workflow_dispatch' || vars.AUTOPILOT == 'on'
+    needs: guard
+    if: needs.guard.outputs.go == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -45,7 +62,7 @@ jobs:
           echo "TAG=$TAG" >> "$GITHUB_ENV"
       - run: pip install -q requests numpy imageio-ffmpeg
       - name: Wait for the posting time
-        if: github.event_name == 'schedule'
+        if: inputs.wait
         run: python auto.py wait "$POST_AT"
       - name: Put the video online for Instagram and YouTube
         # The branch "youtube" only ever holds the latest video, so the repository stays small
@@ -74,6 +91,9 @@ jobs:
         # Posted nowhere: it stays in the queue for the next try.
         if: always() && env.TAG != ''
         run: if [ -f output/posted.txt ]; then gh release edit "$TAG" --draft=false; else echo "Not posted, kept in the queue"; fi
+      - name: Make the next one
+        if: success()
+        run: gh workflow run daily.yml
       - name: Tell the owner if something failed
         # An issue in this repository sends the owner an email and a GitHub notification
         if: failure()
@@ -89,4 +109,5 @@ jobs:
             echo
             echo "Show this page to Claude. Close the issue when it is fixed."
           } > issue.md
-          gh issue create --title "Problem: today's video was not posted everywhere" --body-file issue.md
+          T="Problem: today's video was not posted everywhere"
+          gh issue list --state open --search "in:title $T" --json number --jq length | grep -qx 0 && gh issue create --title "$T" --body-file issue.md || echo "Already reported"

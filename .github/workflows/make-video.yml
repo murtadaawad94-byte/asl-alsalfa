@@ -1,6 +1,7 @@
 name: 1. Make an episode
 
-# Runs every day and keeps up to 3 finished episodes waiting, so a bad day never leaves the channel empty.
+# Started by "0. Daily check" whenever fewer than 2 finished episodes are waiting, or by hand.
+# GitHub's timer below is only a backup: it is not reliable.
 on:
   schedule:
     - cron: "23 7 * * *" # 10:23 in Baghdad
@@ -11,6 +12,7 @@ on:
         required: false
 
 permissions:
+  actions: write
   contents: write
   issues: write
 
@@ -84,6 +86,9 @@ jobs:
             gh issue list --state open --search "in:title written episodes are left" --json number --jq length | grep -qx 0 && \
               gh issue create --title "$T" --body "Ask Claude to write the next episodes. After the last one is made, nothing new is posted."
           fi
+      - name: Post it if today's video is due, or make another
+        if: success()
+        run: gh workflow run daily.yml
       - name: Tell the owner if something failed
         # An issue in this repository sends the owner an email and a GitHub notification
         if: failure()
@@ -99,4 +104,5 @@ jobs:
             echo
             echo "Show this page to Claude. Close the issue when it is fixed."
           } > issue.md
-          gh issue create --title "Problem: today's episode was not made" --body-file issue.md
+          T="Problem: today's episode was not made"
+          gh issue list --state open --search "in:title $T" --json number --jq length | grep -qx 0 && gh issue create --title "$T" --body-file issue.md || echo "Already reported"
