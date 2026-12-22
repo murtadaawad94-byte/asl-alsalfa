@@ -51,8 +51,11 @@ jobs:
           pip install -q -r requirements.txt -r requirements-github.txt
       - name: Write, speak, render and edit
         if: steps.queue.outputs.full != 'yes'
+        # Shorter than the job's limit, so a stuck make counts as failed and the owner gets an issue
+        timeout-minutes: 130
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PYTHONUNBUFFERED: "1" # show each step in the log as it happens, not only at the end
         run: |
           set -o pipefail
           case "$NUMBER" in
@@ -90,8 +93,9 @@ jobs:
         if: success()
         run: gh workflow run daily.yml
       - name: Tell the owner if something failed
-        # An issue in this repository sends the owner an email and a GitHub notification
-        if: failure()
+        # An issue in this repository sends the owner an email and a GitHub notification.
+        # cancelled() too: when GitHub stops a run that took too long, failure() alone is false
+        if: failure() || cancelled()
         run: |
           {
             echo "The daily episode could not be made."

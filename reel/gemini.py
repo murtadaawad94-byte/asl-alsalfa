@@ -105,6 +105,14 @@ def different_words(script, heard, names=()):
     return out
 
 
+def no_answer(e):
+    """True for a timeout or a lost connection, which usually works on the next try."""
+    if isinstance(e, (TimeoutError, ConnectionError)):
+        return True
+    return any(w in c.__name__ for c in type(e).__mro__ for w in ("Timeout", "ConnectError", "ConnectionError",
+                                                                    "RemoteProtocolError", "ReadError"))
+
+
 class Gemini:
     def __init__(self, cfg):
         key = os.environ.get("GEMINI_API_KEY")
@@ -115,8 +123,13 @@ class Gemini:
         except ImportError:
             raise P.Problem("The Gemini library is missing. Run: pip install -r requirements.txt")
         base = os.environ.get("GEMINI_BASE_URL")
-        # the voice models are only on v1beta; the library uses v1 unless told
-        self.client = genai.Client(api_key=key, http_options=dict({"api_version": "v1beta"}, **({"base_url": base} if base else {})))
+        # the voice models are only on v1beta; the library uses v1 unless told.
+        # Without a timeout the library waits forever when Gemini never answers, and the whole make hangs
+        # until GitHub kills it. A normal call takes a few seconds.
+        options = {"api_version": "v1beta", "timeout": int(float(cfg.get("gemini_timeout", 120)) * 1000)}
+        if base:
+            options["base_url"] = base
+        self.client = genai.Client(api_key=key, http_options=options)
         self.cfg = cfg
 
     def _try(self, models, call):
@@ -132,6 +145,10 @@ class Gemini:
                         raise P.Problem("Gemini refused the key. Check GEMINI_API_KEY in .env.\n  " + str(e)[:300])
                     if code in (429, 500, 502, 503, 504) and wait:
                         print("  Gemini is busy or your limit is reached, trying again in %d seconds..." % wait)
+                        time.sleep(wait)
+                        continue
+                    if no_answer(e) and wait:
+                        print("  Gemini did not answer in time, trying again in %d seconds..." % wait)
                         time.sleep(wait)
                         continue
                     break
