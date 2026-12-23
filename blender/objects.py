@@ -950,6 +950,21 @@ def window(k):
     k.box((1.95, .4, .1), (0, -.08, -.02), g("white", "gloss"), .03)
 
 
+def orange(k):
+    """A whole orange with its leaf, and half of one turned to show its segments."""
+    g = k.m.get
+    peel = "#F28C1E"
+    k.ball(.78, (-.5, .15, .76), g(peel, "gloss"), (1, 1, .95))
+    k.cyl(.045, .16, (-.5, .15, 1.53), g("brown"), .01)
+    k.ball(.3, (-.24, .15, 1.6), g("green", "gloss"), (1, .25, .45)).rotation_euler = (0, -.5, 0)
+    x, z = .72, .6
+    k.cyl(.6, .3, (x, -.2, z), g(peel, "gloss"), .05, FRONT)
+    k.cyl(.53, .02, (x, -.36, z), g("#FFB547", "gloss"), 0, FRONT)
+    for i in range(5):
+        k.box((1.04, .02, .022), (x, -.375, z), g("#FFF1D6"), 0, (0, math.pi * i / 5, 0))
+    k.ball(.07, (x, -.38, z), g("#FFF1D6"), (1, .4, 1))
+
+
 def coffee(k):
     g = k.m.get
     k.lathe([(0, .03), (.45, .03), (.8, .1), (.95, .17), (.45, .08), (0, .08)], (0, 0, 0), g("white", "gloss"))
@@ -1005,7 +1020,7 @@ OBJECTS = {f.__name__: f for f in (
     trophy, battery, chat, magnifier, gift, plant, robot, mic, car, bag, pizza, globe,
     tooth, toothbrush, stethoscope, pills, thermometer, medkit, clipboard, water, calendar,
     apple, ball, cat, duck, fish, sun, moon, tree, crayon,
-    tablet, arch, malwiya, ziggurat, gate, roundcity, pencil, plank, jeans, crown, brick, fire, sand, window, coffee, ship)}
+    tablet, arch, malwiya, ziggurat, gate, roundcity, pencil, plank, jeans, crown, brick, fire, sand, window, coffee, orange, ship)}
 
 
 def _import_model(path):

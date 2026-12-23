@@ -14,7 +14,7 @@ OBJECTS = ("phone laptop coins coin clock bulb rocket book tea house heart star 
            "chat magnifier gift plant robot mic car bag pizza globe "
            "tooth toothbrush stethoscope pills thermometer medkit clipboard water calendar "
            "apple ball cat duck fish sun moon tree crayon "
-           "tablet arch malwiya ziggurat gate roundcity pencil plank jeans crown brick fire sand window coffee ship").split()
+           "tablet arch malwiya ziggurat gate roundcity pencil plank jeans crown brick fire sand window coffee orange ship").split()
 TEMPLATES = ("hero", "versus", "swarm", "chart", "steps", "reveal", "count")
 CAMERAS = ("push_in", "pull_out", "orbit", "crane_up", "drift")
 EFFECTS = ("none", "confetti", "sparkles", "rings", "bubbles")
