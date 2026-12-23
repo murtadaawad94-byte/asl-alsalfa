@@ -4,6 +4,7 @@ import difflib
 import json
 import os
 import re
+import threading
 import time
 
 from . import project as P
@@ -107,10 +108,36 @@ def different_words(script, heard, names=()):
 
 def no_answer(e):
     """True for a timeout or a lost connection, which usually works on the next try."""
-    if isinstance(e, (TimeoutError, ConnectionError)):
-        return True
-    return any(w in c.__name__ for c in type(e).__mro__ for w in ("Timeout", "ConnectError", "ConnectionError",
-                                                                    "RemoteProtocolError", "ReadError"))
+    while e is not None:
+        if isinstance(e, (TimeoutError, ConnectionError)):
+            return True
+        if any(w in c.__name__ for c in type(e).__mro__ for w in ("Timeout", "ConnectError", "ConnectionError",
+                                                                    "RemoteProtocolError", "ReadError")):
+            return True
+        e = e.__cause__
+    return False
+
+
+def limited(call, seconds):
+    """Runs call() but gives up after this many seconds, whatever the library does inside. The library's own
+    timeout covers one request only, and a voice call can go on with request after request ("continuation")
+    without ever ending: that is how a make hung for two hours. A call given up on is left in a background
+    thread that never keeps the program alive."""
+    box = {}
+
+    def run():
+        try:
+            box["value"] = call()
+        except BaseException as e:
+            box["error"] = e
+    t = threading.Thread(target=run, daemon=True)
+    t.start()
+    t.join(seconds)
+    if t.is_alive():
+        raise TimeoutError("no answer after %d seconds" % seconds)
+    if "error" in box:
+        raise box["error"]
+    return box["value"]
 
 
 class Gemini:
@@ -131,6 +158,8 @@ class Gemini:
             options["base_url"] = base
         self.client = genai.Client(api_key=key, http_options=options)
         self.cfg = cfg
+        self.timeout = float(cfg.get("gemini_timeout", 120))
+        self.limit = self.timeout + 60  # the hard limit for one call, with every retry the library makes inside it
 
     def _try(self, models, call):
         """Waits when the API is busy, and moves to the next model if one is not available."""
@@ -138,7 +167,7 @@ class Gemini:
         for model in models:
             for wait in (5, 20, 45, 0):
                 try:
-                    return call(model)
+                    return limited(lambda: call(model), self.limit)
                 except Exception as e:
                     last, code = e, getattr(e, "code", None) or getattr(e, "status_code", None)
                     if code in (401, 403) or "API key" in str(e):
@@ -190,7 +219,8 @@ class Gemini:
                 input=[{"type": "user_input", "content": [{"type": "text", "text": text, "annotations": [
                     {"type": "speech_metadata", "style": ACCENT.get(lang, "") + style}]}]}],
                 response_format={"type": "audio"}, api_version="v1beta",
-                generation_config={"speech_config": [{"voice": self.cfg["voice"]}]})
+                generation_config={"speech_config": [{"voice": self.cfg["voice"]}]},
+                timeout=self.timeout)  # a number here limits the whole call, continuations included
             return base64.b64decode(r.output_audio.data)
         data = self._try(self.cfg["voice_models"], call)
         with open(path, "wb") as f:
