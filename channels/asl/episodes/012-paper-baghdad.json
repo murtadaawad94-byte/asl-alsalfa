@@ -1,0 +1,110 @@
+{
+ "number": 12,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "paper-baghdad",
+ "topic": "How paper reached Baghdad and changed books",
+ "title": "كيف غير الورق بغداد؟",
+ "tease": "كَيْفَ غَيَّرَ الْوَرَقُ بَغْدَاد",
+ "theme": "night",
+ "music": "calm",
+ "scenes": [
+  {
+   "narration": "كَيْفَ وَصَلَ الْوَرَقُ إِلَى بَغْدَاد، وَمَاذَا غَيَّرَ فِيهَا؟",
+   "headline": "الورق في بغداد",
+   "keywords": [
+    "الورق"
+   ],
+   "template": "hero",
+   "objects": [
+    "book"
+   ],
+   "camera": "push_in",
+   "effect": "rings"
+  },
+  {
+   "narration": "تَقُولُ رِوَايَةٌ غَيْرُ مُؤَكَّدَةٍ إِنَّ أَسْرَى صِينِيِّينَ نَقَلُوا صِنَاعَتَهُ إِلَى سَمَرْقَنْد، سَنَةَ سَبْعِمِئَةٍ وَإِحْدَى وَخَمْسِين.",
+   "headline": "سمرقند 751",
+   "keywords": [
+    "رواية غير مؤكدة"
+   ],
+   "template": "versus",
+   "objects": [
+    "globe",
+    "book"
+   ],
+   "winner": 1,
+   "camera": "drift",
+   "effect": "none"
+  },
+  {
+   "narration": "وَفِي عَهْدِ هَارُونَ الرَّشِيد، صَارَتْ فِي بَغْدَادَ مَصَانِعُ لِلْوَرَق.",
+   "headline": "نحو سنة 794",
+   "keywords": [
+    "هارون الرشيد"
+   ],
+   "template": "hero",
+   "objects": [
+    "roundcity"
+   ],
+   "camera": "crane_up",
+   "effect": "sparkles"
+  },
+  {
+   "narration": "فَتَرَكَتْ دَوَاوِينُ الدَّوْلَةِ الْبَرْدِيَّ وَالرَّقّ، لِأَنَّ الْحِبْرَ عَلَى الْوَرَقِ لَا يُمْحَى بِسُهُولَة، فَيَصْعُبُ التَّزْوِير.",
+   "headline": "يصعب تزويره",
+   "keywords": [
+    "التزوير"
+   ],
+   "template": "hero",
+   "objects": [
+    "lock"
+   ],
+   "camera": "orbit",
+   "effect": "none"
+  },
+  {
+   "narration": "وَضَمَّ سُوقُ الْوَرَّاقِينَ أَكْثَرَ مِنْ مِئَةِ دُكَّانٍ لِلْوَرَقِ وَالْكُتُب.",
+   "headline": "أكثر من 100 دكان",
+   "keywords": [
+    "سوق الوراقين"
+   ],
+   "template": "swarm",
+   "objects": [
+    "roundcity",
+    "book"
+   ],
+   "camera": "pull_out",
+   "effect": "none"
+  },
+  {
+   "narration": "وَبِالْوَرَقِ كَثُرَتِ الْكُتُبُ وَالتَّرْجَمَات، ثُمَّ انْتَقَلَتْ صِنَاعَتُهُ غَرْباً، حَتَّى وَصَلَتْ إِلَى إِسْبَانِيَا وَإِيطَالِيَا.",
+   "headline": "",
+   "keywords": [
+    "الكتب"
+   ],
+   "template": "hero",
+   "objects": [
+    "book"
+   ],
+   "camera": "push_in",
+   "effect": "sparkles"
+  }
+ ],
+ "post_text": "لو عشت في بغداد العباسية، ماذا كنت ستشتري من سوق الوراقين؟ 👇",
+ "hashtags": [
+  "بغداد",
+  "الورق",
+  "سوق_الوراقين",
+  "تاريخ",
+  "هل_تعلم"
+ ],
+ "names": [
+  "سمرقند",
+  "الوراقين"
+ ],
+ "sources": [
+  "https://archive.aramcoworld.com/issue/199903/revolution.by.the.ream-a.history.of.paper.htm",
+  "https://craftsofiraq.uvic.ca/baghdad-paper-makers/"
+ ]
+}

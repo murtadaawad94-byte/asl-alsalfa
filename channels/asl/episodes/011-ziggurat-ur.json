@@ -1,0 +1,116 @@
+{
+ "number": 11,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "ziggurat-ur",
+ "topic": "The Ziggurat of Ur: who built it and why",
+ "title": "من بنى زقورة أور؟",
+ "tease": "مَنْ بَنَى زَقُّورَةَ أُور",
+ "theme": "saffron",
+ "music": "tense",
+ "scenes": [
+  {
+   "narration": "فِي جَنُوبِ الْعِرَاق، جَبَلٌ صَنَعَهُ الْإِنْسَانُ قَبْلَ أَكْثَرَ مِنْ أَرْبَعَةِ آلَافِ سَنَة.",
+   "headline": "أكثر من 4000 سنة",
+   "keywords": [
+    "جبل"
+   ],
+   "template": "hero",
+   "objects": [
+    "ziggurat"
+   ],
+   "camera": "push_in",
+   "effect": "rings"
+  },
+  {
+   "narration": "إِنَّهَا زَقُّورَةُ أُور، بَنَاهَا الْمَلِكُ أُورْنَمُّو، نَحْوَ سَنَةِ أَلْفَيْنِ وَمِئَةٍ قَبْلَ الْمِيلَاد.",
+   "headline": "نحو 2100 قبل الميلاد",
+   "keywords": [
+    "أورنمو"
+   ],
+   "template": "hero",
+   "objects": [
+    "crown"
+   ],
+   "camera": "orbit",
+   "effect": "none"
+  },
+  {
+   "narration": "كَانَتْ ثَلَاثَ طَبَقَات، وَفِي قِمَّتِهَا مَعْبَدٌ لِإِلَهِ الْقَمَرِ نَانَّا، حَامِي الْمَدِينَة.",
+   "headline": "معبد إله القمر",
+   "keywords": [
+    "إله القمر"
+   ],
+   "template": "versus",
+   "objects": [
+    "ziggurat",
+    "moon"
+   ],
+   "winner": 1,
+   "camera": "drift",
+   "effect": "sparkles"
+  },
+  {
+   "narration": "قَلْبُهَا مِنَ الطِّينِ الْمُجَفَّف، وَغِلَافُهَا مِنَ الْآجُرِّ الْمَشْوِيّ، مُثَبَّتاً بِالْقَار.",
+   "headline": "طين وآجر وقار",
+   "keywords": [
+    "بالقار"
+   ],
+   "template": "hero",
+   "objects": [
+    "brick"
+   ],
+   "camera": "crane_up",
+   "effect": "none"
+  },
+  {
+   "narration": "وَفِي جُزْئِهَا السُّفْلِيِّ وَحْدَهُ، نَحْوُ سَبْعِمِئَةٍ وَعِشْرِينَ أَلْفَ آجُرَّة.",
+   "headline": "720 ألف آجرة",
+   "keywords": [
+    "ألف آجرة"
+   ],
+   "template": "swarm",
+   "objects": [
+    "ziggurat",
+    "brick"
+   ],
+   "camera": "pull_out",
+   "effect": "none"
+  },
+  {
+   "narration": "وَفِي الْقَرْنِ الْعِشْرِين، أَزَالَ عَالِمُ الْآثَارِ لِيُونَارْد وُولِي الرُّكَامَ عَنْهَا، ثُمَّ رَمَّمَ الْعِرَاقِيُّونَ وَاجِهَتَهَا وَسَلَالِمَهَا الثَّلَاثَة.",
+   "headline": "",
+   "keywords": [
+    "ليونارد وولي"
+   ],
+   "template": "hero",
+   "objects": [
+    "magnifier"
+   ],
+   "camera": "orbit",
+   "effect": "none"
+  }
+ ],
+ "post_text": "هل زرت زقورة أور؟ 👇",
+ "hashtags": [
+  "زقورة_أور",
+  "العراق",
+  "سومر",
+  "تاريخ",
+  "هل_تعلم"
+ ],
+ "names": [
+  "زقورة",
+  "أور",
+  "أورنمو",
+  "أور نمو",
+  "نانا",
+  "ليونارد",
+  "وولي"
+ ],
+ "sources": [
+  "https://www.metmuseum.org/essays/ur-the-ziggurat",
+  "https://www.penn.museum/sites/expedition/city-of-the-moon/",
+  "https://courses.lumenlearning.com/suny-arthistory1/chapter/ziggurat-of-ur/"
+ ]
+}
