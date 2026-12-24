@@ -9,20 +9,20 @@
  "music": "calm",
  "scenes": [
   {
-   "narration": "حِينَ بُنِيَتْ بَغْدَادُ أَوَّلَ مَرَّة، كَانَتْ دَائِرَةً كَامِلَة!",
+   "narration": "قَبْلَ أَكْثَرَ مِنْ أَلْفٍ وَمِئَتَيْ سَنَة، بُنِيَتْ بَغْدَادُ عَلَى شَكْلِ دَائِرَة!",
    "headline": "بغداد المدورة",
    "keywords": [
-    "دائرة كاملة"
+    "شكل دائرة"
    ],
    "template": "hero",
    "objects": [
     "roundcity"
    ],
-   "camera": "crane_up",
+   "camera": "push_in",
    "effect": "rings"
   },
   {
-   "narration": "بَدَأَ بِنَاءَهَا الْخَلِيفَةُ الْمَنْصُور، وَسَمَّاهَا مَدِينَةَ السَّلَام.",
+   "narration": "بَدَأَ الْخَلِيفَةُ الْمَنْصُورُ بِنَاءَهَا سَنَةَ سَبْعِمِئَةٍ وَاثْنَتَيْنِ وَسِتِّين، وَسَمَّاهَا مَدِينَةَ السَّلَام.",
    "headline": "سنة 762",
    "keywords": [
     "مدينة السلام"
@@ -32,10 +32,10 @@
     "crown"
    ],
    "camera": "orbit",
-   "effect": "sparkles"
+   "effect": "none"
   },
   {
-   "narration": "وَرَسَمُوا مُخَطَّطَهَا عَلَى الْأَرْضِ بِالرَّمَاد، لِيَرَاهَا قَبْلَ أَنْ تُبْنَى.",
+   "narration": "وَيُرْوَى أَنَّ مُخَطَّطَهَا رُسِمَ بِالرَّمَادِ عَلَى الْأَرْضِ قَبْلَ بِنَائِهَا.",
    "headline": "",
    "keywords": [
     "بالرماد"
@@ -44,28 +44,14 @@
    "objects": [
     "pencil"
    ],
-   "camera": "push_in",
+   "camera": "drift",
    "effect": "none"
   },
   {
-   "narration": "كَانَ لَهَا أَرْبَعَةُ أَبْوَاب: بَابُ الشَّام، وَبَابُ الْكُوفَة، وَبَابُ الْبَصْرَة، وَبَابُ خُرَاسَان.",
-   "headline": "",
+   "narration": "أَحَاطَ بِهَا خَنْدَقٌ وَسُورَان، مِنَ الطُّوبِ اللَّبِنِ الْمُدَعَّمِ بِالْقَصَب.",
+   "headline": "خندق وسوران",
    "keywords": [
-    "أربعة أبواب"
-   ],
-   "template": "count",
-   "objects": [
-    "gate"
-   ],
-   "camera": "drift",
-   "effect": "none",
-   "count": 4
-  },
-  {
-   "narration": "وَذَكَرَ الْمُؤَرِّخُونَ مِئَةَ أَلْفِ عَامِل، وَأَنَّ الْبِنَاءَ اكْتَمَلَ فِي نَحْوِ أَرْبَعِ سَنَوَات.",
-   "headline": "",
-   "keywords": [
-    "مئة ألف عامل"
+    "خندق وسوران"
    ],
    "template": "swarm",
    "objects": [
@@ -76,17 +62,87 @@
    "effect": "none"
   },
   {
-   "narration": "وَالْيَوْمَ لَمْ يَبْقَ مِنْهَا أَثَرٌ وَاضِح، لَكِنَّ اسْمَهَا مَا زَالَ حَيّاً.",
+   "narration": "وَلَهَا أَرْبَعَةُ أَبْوَابٍ بِأَسْمَاءِ الْجِهَاتِ الَّتِي تُوَاجِهُهَا: الْكُوفَة، وَالْبَصْرَة، وَخُرَاسَان، وَالشَّام.",
+   "headline": "4 أبواب",
+   "keywords": [
+    "أربعة أبواب"
+   ],
+   "template": "count",
+   "objects": [
+    "gate"
+   ],
+   "camera": "crane_up",
+   "effect": "none",
+   "count": 4
+  },
+  {
+   "narration": "وَفِي الْمَرْكَزِ قَصْرُ الْخَلِيفَةِ بِقُبَّتِهِ الْخَضْرَاء، وَالْمَسْجِدُ الْجَامِع.",
+   "headline": "القبة الخضراء",
+   "keywords": [
+    "بقبته الخضراء"
+   ],
+   "template": "hero",
+   "objects": [
+    "house"
+   ],
+   "camera": "orbit",
+   "effect": "sparkles"
+  },
+  {
+   "narration": "لِمَاذَا دَائِرَة؟ لَا جَوَابَ مُؤَكَّداً، وَيَرَى بَعْضُهُمْ أَنَّ أَطْرَافَهَا كُلَّهَا عَلَى بُعْدٍ وَاحِدٍ مِنَ الْمَرْكَز.",
+   "headline": "لماذا دائرة؟",
+   "keywords": [
+    "بعد واحد"
+   ],
+   "template": "versus",
+   "objects": [
+    "roundcity",
+    "star"
+   ],
+   "camera": "push_in",
+   "effect": "none",
+   "winner": 0
+  },
+  {
+   "narration": "وَبَعْدَ نَحْوِ عَشْرِ سَنَوَات، انْتَقَلَ الْمَنْصُورُ إِلَى قَصْرِ الْخُلْدِ خَارِجَهَا.",
+   "headline": "قصر الخلد",
+   "keywords": [
+    "قصر الخلد"
+   ],
+   "template": "hero",
+   "objects": [
+    "water"
+   ],
+   "camera": "drift",
+   "effect": "none"
+  },
+  {
+   "narration": "وَالْيَوْمَ لَا يَظْهَرُ مِنْهَا أَثَرٌ فَوْقَ الْأَرْض، لَكِنَّ بَغْدَادَ مَا زَالَتْ حَيَّة.",
    "headline": "",
    "keywords": [
-    "ما زال حياً"
+    "ما زالت حية"
    ],
    "template": "hero",
    "objects": [
     "moon"
    ],
-   "camera": "drift",
-   "effect": "sparkles"
+   "camera": "crane_up",
+   "effect": "none"
+  },
+  {
+   "narration": "إِذَنْ: مَدِينَةٌ مُدَوَّرَة، فِي قَلْبِهَا قَصْرُ الْخِلَافَة.",
+   "headline": "مدينة مدورة",
+   "keywords": [
+    "مدينة مدورة"
+   ],
+   "template": "steps",
+   "objects": [
+    "pencil",
+    "roundcity",
+    "crown"
+   ],
+   "camera": "pull_out",
+   "effect": "none"
   }
  ],
  "post_text": "من أي مدينة تتابعنا؟ 👇",
@@ -98,7 +154,12 @@
   "معلومة"
  ],
  "sources": [
-  "https://en.wikipedia.org/wiki/Round_City_of_Baghdad",
-  "https://archnet.org/sites/3826"
+  "https://smarthistory.org/baghdad",
+  "https://archnet.org/sites/3826",
+  "https://sites.brown.edu/archaeology/2014/03/19/baghdad-iraq-by-aly-abouzeid/"
+ ],
+ "names": [
+  "خراسان",
+  "الخلد"
  ]
 }

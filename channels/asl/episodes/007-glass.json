@@ -9,10 +9,10 @@
  "music": "calm",
  "scenes": [
   {
-   "narration": "هَذِهِ النَّافِذَةُ كَانَتْ رَمْلاً! فَكَيْفَ صَارَتْ شَفَّافَة؟",
-   "headline": "رمل يصير زجاجاً",
+   "narration": "هَذِهِ النَّافِذَةُ كَانَتْ يَوْماً رَمْلاً! فَكَيْفَ صَارَتْ شَفَّافَةً وَمُسْتَوِيَة؟",
+   "headline": "رمل يصير نافذة",
    "keywords": [
-    "كانت رملاً"
+    "كانت يوماً رملاً"
    ],
    "template": "versus",
    "objects": [
@@ -20,54 +20,67 @@
     "window"
    ],
    "camera": "push_in",
-   "effect": "none",
+   "effect": "rings",
    "winner": 1
   },
   {
-   "narration": "يُخْلَطُ الرَّمْلُ مَعَ الصُّودَا وَالْكِلْس.",
-   "headline": "",
+   "narration": "الْأَرْجَحُ أَنَّ الزُّجَاجَ صُنِعَ أَوَّلاً فِي بِلَادِ الرَّافِدَيْن، قَبْلَ أَرْبَعَةِ آلَافِ سَنَةٍ عَلَى الْأَقَلّ.",
+   "headline": "بلاد الرافدين",
    "keywords": [
-    "الصودا والكلس"
+    "بلاد الرافدين"
    ],
    "template": "hero",
    "objects": [
-    "sand"
+    "ziggurat"
    ],
    "camera": "orbit",
    "effect": "none"
   },
   {
-   "narration": "ثُمَّ يُذَابُ فِي فُرْن، حَرَارَتُهُ نَحْوُ أَلْفٍ وَخَمْسِمِئَةِ دَرَجَة.",
-   "headline": "1500 درجة",
+   "narration": "وَكُتِبَتْ أَسْرَارُ صِنَاعَتِهِ عَلَى أَلْوَاحٍ مِسْمَارِيَّة، أَحَدُهَا مِنْ نِينَوَى.",
+   "headline": "ألواح نينوى",
    "keywords": [
-    "ألف وخمسمئة"
+    "ألواح مسمارية"
    ],
    "template": "hero",
    "objects": [
-    "fire"
+    "tablet"
    ],
    "camera": "crane_up",
-   "effect": "none"
+   "effect": "sparkles"
   },
   {
-   "narration": "وَهُنَا الْفِكْرَةُ الذَّكِيَّة: يُصَبُّ فَوْقَ قَصْدِيرٍ ذَائِب.",
-   "headline": "",
+   "narration": "وَالْيَوْمَ يُخْلَطُ الرَّمْلُ بِالصُّودَا، الَّتِي تُسَهِّلُ ذَوَبَانَه، وَبِالْحَجَرِ الْجِيرِيّ.",
+   "headline": "رمل + صودا + جير",
    "keywords": [
-    "قصدير ذائب"
+    "بالصودا"
    ],
-   "template": "swarm",
+   "template": "hero",
    "objects": [
-    "window",
-    "coin"
+    "sand"
    ],
    "camera": "drift",
    "effect": "none"
   },
   {
-   "narration": "فَيَطْفُو كَمَا يَطْفُو الزَّيْتُ فَوْقَ الْمَاء، وَيَخْرُجُ مُسْتَوِياً وَمَصْقُولاً.",
-   "headline": "",
+   "narration": "ثُمَّ يُذَابُ فِي فُرْنٍ حَرَارَتُهُ نَحْوُ أَلْفٍ وَخَمْسِمِئَةِ دَرَجَةٍ أَوْ أَكْثَر.",
+   "headline": "1500 درجة",
    "keywords": [
-    "مستوياً ومصقولاً"
+    "فرن"
+   ],
+   "template": "swarm",
+   "objects": [
+    "fire",
+    "sand"
+   ],
+   "camera": "pull_out",
+   "effect": "none"
+  },
+  {
+   "narration": "وَيُسْكَبُ فَوْقَ حَوْضٍ مِنَ الْقَصْدِيرِ الذَّائِب، فَيَطْفُو وَيَنْبَسِطُ مُسْتَوِياً تَمَاماً.",
+   "headline": "حوض القصدير",
+   "keywords": [
+    "القصدير الذائب"
    ],
    "template": "hero",
    "objects": [
@@ -77,17 +90,60 @@
    "effect": "bubbles"
   },
   {
-   "narration": "وَلِهَذَا اسْمُهُ الزُّجَاجُ الْعَائِم، وَمِنْهُ مُعْظَمُ نَوَافِذِ الْيَوْم.",
-   "headline": "الزجاج العائم",
+   "narration": "وَسُرْعَةُ سَحْبِهِ مِنَ الْحَوْضِ هِيَ الَّتِي تُحَدِّدُ سُمْكَه.",
+   "headline": "السرعة تحدد السمك",
    "keywords": [
-    "الزجاج العائم"
+    "سرعة سحبه"
    ],
    "template": "hero",
    "objects": [
-    "window"
+    "gear"
    ],
    "camera": "push_in",
-   "effect": "sparkles"
+   "effect": "none"
+  },
+  {
+   "narration": "ثُمَّ يُبَرَّدُ بِتَحَكُّم، وَإِلَّا تَكَسَّرَ عِنْدَ التَّقْطِيع.",
+   "headline": "تبريد بتحكم",
+   "keywords": [
+    "يبرد بتحكم"
+   ],
+   "template": "hero",
+   "objects": [
+    "thermometer"
+   ],
+   "camera": "drift",
+   "effect": "none"
+  },
+  {
+   "narration": "اخْتَرَعَ هَذِهِ الطَّرِيقَةَ أَلِسْتِير بِيلْكِينْغْتُون، سَنَةَ أَلْفٍ وَتِسْعِمِئَةٍ وَاثْنَتَيْنِ وَخَمْسِين.",
+   "headline": "1952",
+   "keywords": [
+    "بيلكينغتون"
+   ],
+   "template": "versus",
+   "objects": [
+    "window",
+    "gear"
+   ],
+   "camera": "crane_up",
+   "effect": "sparkles",
+   "winner": 0
+  },
+  {
+   "narration": "إِذَنْ: رَمْلٌ يَذُوبُ فِي النَّار، ثُمَّ يَطْفُو وَيَبْرُد، فَيَصِيرُ نَافِذَة.",
+   "headline": "رمل، نار، نافذة",
+   "keywords": [
+    "فيصير نافذة"
+   ],
+   "template": "steps",
+   "objects": [
+    "sand",
+    "fire",
+    "window"
+   ],
+   "camera": "pull_out",
+   "effect": "none"
   }
  ],
  "post_text": "هل كنت تعرف هذا أم تسمعه لأول مرة؟ 👇",
@@ -99,8 +155,18 @@
   "العراق"
  ],
  "sources": [
-  "https://www.guardianglass.com/us/en/why-glass/understand-glass/how-glass-is-made",
-  "https://technav.ieee.org/topic/glass-manufacturing/",
-  "https://en.wikipedia.org/wiki/Float_glass"
+  "https://www.pilkington.com/en/global/knowledge-base/glass-technology/the-float-process/the-float-process-step-by-step",
+  "https://www.pilkington.com/en-gb/united-kingdom/knowledge-hub-selection/architectural-and-technical-glass-knowledge-hub/learn-about-glass-technology/chemistry-of-glass",
+  "https://libanswers.cmog.org/faq/143701",
+  "https://www.getty.edu/publications/ancient-glass/intro/"
+ ],
+ "names": [
+  "ألستير",
+  "أليستر",
+  "بيلكينغتون",
+  "بيلكنغتون",
+  "بلكنجتون",
+  "نينوى",
+  "الصودا"
  ]
 }

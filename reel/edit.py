@@ -98,6 +98,30 @@ def choose_engine(cfg):
     return "cycles" if headless else "eevee"
 
 
+def length(voices):
+    """Seconds of video for these voices, the same way make() lays them out."""
+    return sum(max(0.22 + len(v) / audio.SR + (1.0 if i == len(voices) - 1 else 0.22), 2.0) for i, v in enumerate(voices))
+
+
+def fit(voices, limit, most=1.15):
+    """Facebook takes Reels of 90 seconds at most. A video that would be longer is read a little faster
+    (never more than 15%); if even that is not enough, nothing is rendered and the script must be shortened."""
+    total = length(voices)
+    if not limit or total <= limit:
+        if limit:
+            print("  %.0f seconds, the limit is %.0f" % (total, limit))
+        return voices
+    speech = sum(len(v) for v in voices) / audio.SR
+    factor = speech / max(speech - (total - limit) - 0.3, 1)
+    if factor > most:
+        raise P.Problem("The video would be %.0f seconds long, more than %.0f, even read %d%% faster. Shorten the script."
+                        % (total, limit, round((most - 1) * 100)))
+    voices = [audio.faster(v, factor) for v in voices]
+    print("  %.0f seconds is more than %.0f: the voice is read %.0f%% faster, now %.0f seconds"
+          % (total, limit, (factor - 1) * 100, length(voices)))
+    return voices
+
+
 def make(folder, quality="draft", cfg=None, only=None):
     """Builds the video. `only` renders a few still pictures instead."""
     cfg = cfg or P.load_config()
@@ -109,6 +133,7 @@ def make(folder, quality="draft", cfg=None, only=None):
 
     print("1/3  Voice")
     voices, generated = get_voices(folder, board, cfg)
+    voices = fit(voices, float(cfg.get("max_seconds") or 0))
     board["voice_generated"] = generated
     P.save_json(os.path.join(build, "result.json"), {"voice_generated": generated})
 

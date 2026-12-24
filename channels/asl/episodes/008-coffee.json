@@ -9,10 +9,10 @@
  "music": "upbeat",
  "scenes": [
   {
-   "narration": "كُوفِي، وَكَافِيه، وَكَاهْفِه. جَمِيعُهَا مِنْ كَلِمَةٍ عَرَبِيَّةٍ وَاحِدَة.",
+   "narration": "كُوفِي، وَكَافِيه، وَكَاهْفِه... كُلُّهَا تَعُودُ إِلَى كَلِمَةٍ عَرَبِيَّةٍ وَاحِدَة: قَهْوَة.",
    "headline": "قهوة",
    "keywords": [
-    "كلمة عربية"
+    "كلمة عربية واحدة"
    ],
    "template": "hero",
    "objects": [
@@ -22,21 +22,48 @@
    "effect": "rings"
   },
   {
-   "narration": "فِي الْقَرْنِ الْخَامِسَ عَشَر، كَانَ أَهْلُ الْيَمَنِ مِنْ أَوَائِلِ مَنْ شَرِبَهَا كَمَا نَشْرَبُهَا الْيَوْم.",
-   "headline": "",
+   "narration": "فِي الْقَرْنِ الْخَامِسَ عَشَر، شَرِبَهَا الصُّوفِيَّةُ فِي الْيَمَن، لِيَبْقَوْا مُسْتَيْقِظِينَ فِي لَيَالِي الذِّكْر.",
+   "headline": "اليمن، القرن 15",
    "keywords": [
-    "أهل اليمن"
+    "مستيقظين"
    ],
    "template": "hero",
    "objects": [
     "moon"
    ],
    "camera": "orbit",
-   "effect": "sparkles"
+   "effect": "none"
   },
   {
-   "narration": "وَمِنْ مِينَاءٍ اسْمُهُ الْمَخَا، خَرَجَتِ السُّفُنُ مُحَمَّلَةً بِالْقَهْوَة.",
+   "narration": "وَفِي الشِّعْرِ الْقَدِيم، كَانَتْ كَلِمَةُ قَهْوَةٍ تُطْلَقُ عَلَى الْخَمْرِ أَيْضاً.",
    "headline": "",
+   "keywords": [
+    "الشعر القديم"
+   ],
+   "template": "hero",
+   "objects": [
+    "book"
+   ],
+   "camera": "drift",
+   "effect": "none"
+  },
+  {
+   "narration": "ثُمَّ انْتَشَرَتِ الْمَقَاهِي فِي مَكَّةَ وَتُرْكِيَا، فِي الْقَرْنِ السَّادِسَ عَشَر.",
+   "headline": "القرن 16",
+   "keywords": [
+    "المقاهي"
+   ],
+   "template": "swarm",
+   "objects": [
+    "house",
+    "coffee"
+   ],
+   "camera": "pull_out",
+   "effect": "none"
+  },
+  {
+   "narration": "وَكَانَتِ السُّفُنُ تَحْمِلُ الْبُنَّ مِنْ مِينَاءِ الْمَخَا فِي الْيَمَن.",
+   "headline": "ميناء المخا",
    "keywords": [
     "المخا"
    ],
@@ -49,10 +76,10 @@
    "effect": "none"
   },
   {
-   "narration": "وَمِنِ اسْمِ هَذَا الْمِينَاء، جَاءَتْ كَلِمَةُ مُوكَا!",
+   "narration": "وَمِنِ اسْمِ الْمِينَاءِ جَاءَتْ كَلِمَةُ مُوكَا، أَيْ: قَهْوَةُ الْيَمَن.",
    "headline": "المخا = موكا",
    "keywords": [
-    "كلمة موكا"
+    "موكا"
    ],
    "template": "versus",
    "objects": [
@@ -60,24 +87,63 @@
     "coffee"
    ],
    "camera": "push_in",
-   "effect": "none",
+   "effect": "sparkles",
    "winner": 1
   },
   {
-   "narration": "الْأَتْرَاكُ سَمَّوْهَا كَاهْفِه، وَالْإِيطَالِيُّونَ كَافِيه، وَالْإِنْجِلِيزُ كُوفِي.",
-   "headline": "",
+   "narration": "فَصَارَتْ بِالتُّرْكِيَّةِ كَاهْفِه، وَأَخَذَهَا الْهُولَنْدِيُّونَ كُوفِي، وَعَنْهُمْ أَخَذَهَا الْإِنْجِلِيز.",
+   "headline": "Kahve / Koffie",
    "keywords": [
-    "الأتراك",
-    "الإيطاليون",
-    "الإنجليز"
+    "كاهفه",
+    "كوفي"
    ],
    "template": "steps",
    "objects": [
     "coffee",
-    "pizza",
+    "ship",
     "letter:C"
    ],
-   "camera": "drift",
+   "camera": "orbit",
+   "effect": "none"
+  },
+  {
+   "narration": "وَفِي إِيطَالِيَا صَارَتْ كَافِيه، وَمِنْهَا أَخَذَ الْفَرَنْسِيُّونَ وَالْأَلْمَانُ اسْمَهَا.",
+   "headline": "Caffè",
+   "keywords": [
+    "كافيه"
+   ],
+   "template": "hero",
+   "objects": [
+    "globe"
+   ],
+   "camera": "crane_up",
+   "effect": "none"
+  },
+  {
+   "narration": "وَبِحُلُولِ سَنَةِ أَلْفٍ وَسِتِّمِئَةٍ وَخَمْسٍ وَسَبْعِين، كَانَ فِي إِنْجِلْتِرَا أَكْثَرُ مِنْ ثَلَاثَةِ آلَافِ مَقْهًى.",
+   "headline": "أكثر من 3000 مقهى",
+   "keywords": [
+    "ثلاثة آلاف مقهى"
+   ],
+   "template": "swarm",
+   "objects": [
+    "house",
+    "coffee"
+   ],
+   "camera": "pull_out",
+   "effect": "confetti"
+  },
+  {
+   "narration": "إِذَنْ: كَلِمَةٌ خَرَجَتْ مِنَ الْيَمَن، وَدَارَتِ الْعَالَمَ كُلَّه.",
+   "headline": "من اليمن إلى العالم",
+   "keywords": [
+    "دارت العالم"
+   ],
+   "template": "hero",
+   "objects": [
+    "globe"
+   ],
+   "camera": "orbit",
    "effect": "none"
   }
  ],
@@ -90,8 +156,10 @@
   "العراق"
  ],
  "sources": [
-  "https://www.smithsonianmag.com/smart-news/your-mocha-named-after-birthplace-coffee-trade-180965016/",
-  "https://en.wikipedia.org/wiki/History_of_coffee"
+  "https://daily.jstor.org/why-coffee-is-sometimes-called-mocha/",
+  "https://www.folger.edu/blogs/shakespeare-and-beyond/islamic-history-of-coffee/",
+  "https://mei.nus.edu.sg/wp-content/uploads/2018/02/The-Story-of-Coffee-in-the-Middle-East2.pdf",
+  "https://www.etymonline.com/word/coffee"
  ],
  "names": [
   "كوفي",
@@ -100,6 +168,7 @@
   "كاهفه",
   "وكاهفه",
   "المخا",
-  "موكا"
+  "موكا",
+  "الهولنديون"
  ]
 }

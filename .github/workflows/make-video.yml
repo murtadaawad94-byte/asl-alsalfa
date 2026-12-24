@@ -22,7 +22,7 @@ jobs:
   make:
     if: github.event_name == 'workflow_dispatch' || vars.AUTOPILOT == 'on'
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 270 # an 80-second episode takes about 2 to 3 hours: voice checks and the Blender render
     env:
       GH_TOKEN: ${{ github.token }}
       NUMBER: ${{ inputs.number }}
@@ -52,7 +52,7 @@ jobs:
       - name: Write, speak, render and edit
         if: steps.queue.outputs.full != 'yes'
         # Shorter than the job's limit, so a stuck make counts as failed and the owner gets an issue
-        timeout-minutes: 130
+        timeout-minutes: 240
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PYTHONUNBUFFERED: "1" # show each step in the log as it happens, not only at the end

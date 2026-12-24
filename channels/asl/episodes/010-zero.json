@@ -10,10 +10,10 @@
  "music": "calm",
  "scenes": [
   {
-   "narration": "كَلِمَتَانِ إِنْجِلِيزِيَّتَان، أَصْلُهُمَا كَلِمَةٌ عَرَبِيَّةٌ وَاحِدَة: صِفْر.",
+   "narration": "زِيرُو وَسَايْفَر: كَلِمَتَانِ أَصْلُهُمَا كَلِمَةٌ عَرَبِيَّةٌ وَاحِدَة، صِفْر.",
    "headline": "صفر = Zero",
    "keywords": [
-    "كلمة عربية"
+    "كلمة عربية واحدة"
    ],
    "template": "hero",
    "objects": [
@@ -23,48 +23,75 @@
    "effect": "rings"
   },
   {
-   "narration": "فِي الْأَصْل، كَانَتْ كَلِمَةُ صِفْرٍ تَعْنِي: فَارِغ.",
-   "headline": "",
+   "narration": "وَمِنْ أَقْدَمِ مَا يُشْبِهُهُ، عَلَامَةٌ بَابِلِيَّةٌ فِي الْعِرَاقِ الْقَدِيم، تَمْلَأُ الْخَانَةَ الْفَارِغَةَ بَيْنَ الْأَرْقَام، لَكِنَّهَا لَمْ تَكُنْ عَدَداً.",
+   "headline": "علامة بابلية",
    "keywords": [
+    "علامة بابلية"
+   ],
+   "template": "hero",
+   "objects": [
+    "tablet"
+   ],
+   "camera": "orbit",
+   "effect": "none"
+  },
+  {
+   "narration": "أَمَّا الصِّفْرُ عَدَداً، فَظَهَرَ فِي الْهِنْد، وَوَضَعَ بْرَاهْمَاغُوبْتَا قَوَاعِدَهُ فِي الْقَرْنِ السَّابِعِ الْمِيلَادِيّ.",
+   "headline": "الهند، القرن 7",
+   "keywords": [
+    "براهماغوبتا"
+   ],
+   "template": "versus",
+   "objects": [
+    "tablet",
+    "number:0"
+   ],
+   "camera": "drift",
+   "effect": "sparkles",
+   "winner": 1
+  },
+  {
+   "narration": "وَاسْمُهُ بِالسَّنْسِكْرِيتِيَّة: شُونْيَا، أَيْ: فَارِغ. فَتَرْجَمَهُ الْعَرَبُ إِلَى: صِفْر.",
+   "headline": "شونيا = صفر",
+   "keywords": [
+    "شونيا",
     "فارغ"
    ],
    "template": "hero",
    "objects": [
     "water"
    ],
-   "camera": "orbit",
+   "camera": "crane_up",
    "effect": "bubbles"
   },
   {
-   "narration": "ثُمَّ صَارَتْ تَرْجَمَةً لِكَلِمَةٍ هِنْدِيَّةٍ تَعْنِي الْفَرَاغ، فَأَصْبَحَتِ اسْمَ الرَّقْمِ صِفْر.",
-   "headline": "",
+   "narration": "وَفِي الْعِرَاق، شَرَحَ الْخَوَارِزْمِيُّ هَذَا الْحِسَاب، وَاسْتَعْمَلَ الصِّفْرَ لِحِفْظِ الْخَانَةِ الْفَارِغَة.",
+   "headline": "الخوارزمي",
    "keywords": [
-    "كلمة هندية"
+    "الخوارزمي"
    ],
-   "template": "versus",
+   "template": "hero",
    "objects": [
-    "globe",
-    "number:0"
+    "book"
    ],
-   "camera": "drift",
-   "effect": "none",
-   "winner": 1
+   "camera": "orbit",
+   "effect": "none"
   },
   {
-   "narration": "وَفِي سَنَةِ أَلْفٍ وَمِئَتَيْنِ وَاثْنَتَيْن، كَتَبَهَا الْإِيطَالِيُّ فِيبُونَاتْشِي بِاللَّاتِينِيَّة: زِيفِيرُومْ.",
+   "narration": "وَفِي سَنَةِ أَلْفٍ وَمِئَتَيْنِ وَاثْنَتَيْن، كَتَبَهُ الْإِيطَالِيُّ فِيبُونَاتْشِي بِاللَّاتِينِيَّة: زِيفِيرُوم.",
    "headline": "سنة 1202",
    "keywords": [
     "فيبوناتشي"
    ],
    "template": "hero",
    "objects": [
-    "book"
+    "letter:Z"
    ],
-   "camera": "crane_up",
+   "camera": "push_in",
    "effect": "sparkles"
   },
   {
-   "narration": "ثُمَّ صَارَتْ فِي الْإِيطَالِيَّةِ زِيرُو، وَانْتَقَلَتْ إِلَى لُغَاتِ أُورُوبَّا.",
+   "narration": "ثُمَّ صَارَ فِي الْإِيطَالِيَّةِ زِيرُو، وَانْتَشَرَ فِي أُورُوبَّا.",
    "headline": "Zero",
    "keywords": [
     "زيرو"
@@ -78,7 +105,7 @@
    "effect": "none"
   },
   {
-   "narration": "أَمَّا سَايْفَر، أَيِ الشِّيفْرَة، فَأَصْلُهَا صِفْرٌ أَيْضاً، رُبَّمَا لِأَنَّ الشِّيفْرَاتِ الْقَدِيمَةَ كَتَبَتِ الْحُرُوفَ أَرْقَاماً.",
+   "narration": "أَمَّا سَايْفَر، فَعَنَتِ الصِّفْر، ثُمَّ أَيَّ رَقْم، ثُمَّ الشِّيفْرَة، لِأَنَّ الشِّيفْرَاتِ الْأُولَى وَضَعَتْ أَرْقَاماً مَكَانَ الْحُرُوف.",
    "headline": "Cipher = شيفرة",
    "keywords": [
     "الشيفرة"
@@ -87,7 +114,22 @@
    "objects": [
     "lock"
    ],
-   "camera": "push_in",
+   "camera": "drift",
+   "effect": "none"
+  },
+  {
+   "narration": "إِذَنْ: عَلَامَةٌ بَابِلِيَّة، وَعَدَدٌ هِنْدِيّ، وَاسْمٌ عَرَبِيٌّ طَافَ الْعَالَم.",
+   "headline": "بابل، الهند، العرب",
+   "keywords": [
+    "اسم عربي"
+   ],
+   "template": "steps",
+   "objects": [
+    "tablet",
+    "globe",
+    "book"
+   ],
+   "camera": "pull_out",
    "effect": "none"
   }
  ],
@@ -103,11 +145,17 @@
   "سايفر",
   "زيرو",
   "زيفيروم",
-  "فيبوناتشي"
+  "فيبوناتشي",
+  "براهماغوبتا",
+  "براهماجوبتا",
+  "شونيا",
+  "السنسكريتية"
  ],
  "sources": [
-  "https://www.etymonline.com/word/cipher",
+  "https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/",
   "https://mathshistory.st-andrews.ac.uk/Miller/mathword/z/",
-  "https://www.etymonline.com/index.php?term=zero"
+  "https://www.etymonline.com/word/cipher",
+  "https://www.etymonline.com/index.php?term=zero",
+  "https://www.livescience.com/27853-who-invented-zero.html"
  ]
 }

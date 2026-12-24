@@ -138,10 +138,27 @@ def plain(text):
     return re.sub("[\u064c-\u0652\u0670]|(?<![\u0627\u0621])\u064b", "", text)
 
 
-def check(board):
-    """Repairs small mistakes so that one wrong word never stops a render."""
+SECONDS_PER_WORD = 0.69  # the slowest reading measured on the first episodes; most read at 0.62 to 0.69
+
+
+def estimate(board, call=True):
+    """About how many seconds the video lasts, with the call to follow that is added at the end (12 words)."""
+    words = sum(len(str(s.get("narration", "")).split()) for s in board["scenes"]) + (12 if call else 0)
+    scenes = len(board["scenes"]) + (1 if call else 0)
+    return words * SECONDS_PER_WORD + scenes * 0.44 + 0.8
+
+
+def check(board, limit=None):
+    """Repairs small mistakes so that one wrong word never stops a render. With a limit in seconds, it also says
+    whether the written episode is likely to be too long."""
     known = set(OBJECTS) | set(custom_models())
     notes = []
+    if limit:
+        guess = estimate(board)
+        if guess > limit:
+            notes.append("about %.0f seconds with the call to follow, more than %d: shorten the narration" % (guess, limit))
+        else:
+            print("  length: about %.0f seconds with the call to follow" % guess)
 
     def pick(value, allowed, default, what):
         if value in allowed:

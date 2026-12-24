@@ -23,6 +23,19 @@ def load(path, channels=1):
     return a.reshape(-1, 2) if channels == 2 else a
 
 
+def faster(a, factor):
+    """The same speech, `factor` times faster, at the same pitch."""
+    if factor <= 1.001:
+        return a
+    raw = (np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes()
+    r = subprocess.run([P.find_ffmpeg(), "-v", "error", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-i", "-",
+                        "-filter:a", "atempo=%.4f" % factor, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+                       input=raw, capture_output=True)
+    if r.returncode or not r.stdout:
+        raise P.Problem("Could not speed up the voice\n  %s" % r.stderr.decode(errors="replace")[:300])
+    return np.frombuffer(r.stdout, np.int16).astype(np.float32) / 32768
+
+
 def save(path, a):
     a = np.clip(a, -1, 1)
     with wave.open(path, "wb") as w:
