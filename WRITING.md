@@ -33,7 +33,8 @@ Pictures come only from Wikimedia Commons, which allows reuse; the author and li
 screen and added to the post text automatically. Choose a picture that shows exactly what the narration says.
 Never a photo of a living person.
 
-Your own computer cannot reach Wikimedia, but GitHub can. On the branch `claude-preview`:
+Your own computer cannot reach Wikimedia, but GitHub can. On the branch `claude-preview` (create it from `main`
+if it does not exist, and never merge its `preview` folder into `main`):
 
 1. Write `preview/queries.json`, for example
    `{"011_zig": "en:Ziggurat of Ur", "011_cat": "cat:Ziggurat of Ur"}`.
