@@ -2,6 +2,8 @@
 
     python daily.py check        post today's video if its time has come, and keep finished episodes waiting
     python daily.py recent 12    exit code 1 if a video was posted in the last 12 hours
+    python daily.py next         the tag of the next episode to post (empty if none is waiting)
+    python daily.py waiting      how many finished episodes are waiting
 
 GitHub's own timer often starts late or not at all, so the "0. Daily check" workflow runs this every hour,
 whenever kick.txt changes, and after every make or post. Running it twice does no harm: it never starts a
@@ -33,6 +35,29 @@ def when(text):
 def releases():
     rows = json.loads(gh("release", "list", "--limit", "200", "--json", "tagName,isDraft,publishedAt"))
     return [r for r in rows if r["tagName"].startswith("asl-")]
+
+
+def number(tag):
+    parts = tag.split("-")
+    return int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else None
+
+
+def run_id(tag):
+    parts = tag.split("-")
+    return int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else 0
+
+
+def queue(rows):
+    """The finished episodes waiting to be posted, in order: one per episode number, the newest make of it
+    (an episode made again replaces the older copy), and never a number that was already posted."""
+    posted = {number(r["tagName"]) for r in rows if not r["isDraft"]}
+    best = {}
+    for r in rows:
+        n = number(r["tagName"])
+        if r["isDraft"] and n is not None and n not in posted:
+            if n not in best or run_id(r["tagName"]) > run_id(best[n]):
+                best[n] = r["tagName"]
+    return [best[n] for n in sorted(best)]
 
 
 def last_posted(rows):
@@ -74,7 +99,7 @@ def check():
     h, m = map(int, POST_AT.split(":"))
     slot = now.replace(hour=h, minute=m, second=0, microsecond=0) - timedelta(hours=1)
     rows = releases()
-    waiting = sorted(r["tagName"] for r in rows if r["isDraft"])
+    waiting = queue(rows)
     posted = last_posted(rows)
     post_runs, make_runs = runs("post-video.yml"), runs("make-video.yml")
     posting, making = busy(post_runs), busy(make_runs)
@@ -126,5 +151,9 @@ if __name__ == "__main__":
         check()
     elif command == "recent":
         sys.exit(recent(float(sys.argv[2]) if len(sys.argv) > 2 else 12))
+    elif command == "next":
+        print((queue(releases()) or [""])[0])
+    elif command == "waiting":
+        print(len(queue(releases())))
     else:
         sys.exit(__doc__)

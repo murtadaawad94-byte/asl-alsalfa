@@ -138,7 +138,7 @@ def plain(text):
     return re.sub("[\u064c-\u0652\u0670]|(?<![\u0627\u0621])\u064b", "", text)
 
 
-SECONDS_PER_WORD = 0.69  # the slowest reading measured on the first episodes; most read at 0.62 to 0.69
+SECONDS_PER_WORD = 0.72  # the documentary voice reads about 0.74 s a word; a little faster is fine (see edit.fit)
 MOVES = ("left", "right", "in", "out")
 MODES = ("auto", "fill", "frame")
 

@@ -31,7 +31,7 @@ jobs:
       - name: How many episodes are waiting?
         id: queue
         run: |
-          N=$(gh release list --limit 50 --json tagName,isDraft --jq '[.[] | select(.isDraft and (.tagName | startswith("asl-")))] | length')
+          N=$(python daily.py waiting)
           echo "Waiting: $N"
           MADE=$(gh release list --limit 200 --json tagName --jq '[.[].tagName | select(startswith("asl-")) | split("-")[1]] | join(" ")')
           echo "Already made: $MADE"

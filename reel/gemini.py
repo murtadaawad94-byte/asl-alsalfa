@@ -160,11 +160,14 @@ class Gemini:
         self.cfg = cfg
         self.timeout = float(cfg.get("gemini_timeout", 120))
         self.limit = self.timeout + 60  # the hard limit for one call, with every retry the library makes inside it
+        self.silent = set()  # models that stopped answering during this video: the next model is used instead
 
     def _try(self, models, call):
         """Waits when the API is busy, and moves to the next model if one is not available."""
         last = None
-        for model in models:
+        live = [m for m in models if m not in self.silent] or list(models)
+        for model in live:
+            quiet, spare = 0, model != live[-1]  # a spare model can wait while another one is tried
             for wait in (5, 20, 45, 0):
                 try:
                     return limited(lambda: call(model), self.limit)
@@ -177,6 +180,13 @@ class Gemini:
                         time.sleep(wait)
                         continue
                     if no_answer(e) and wait:
+                        quiet += 1
+                        if spare and quiet >= 2:
+                            # twice no answer: waiting longer cost about 13 minutes a scene, so move on and
+                            # leave this model alone for the rest of the video
+                            self.silent.add(model)
+                            print("  %s does not answer; the next model is used for the rest of this video." % model)
+                            break
                         print("  Gemini did not answer in time, trying again in %d seconds..." % wait)
                         time.sleep(wait)
                         continue

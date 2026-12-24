@@ -53,7 +53,7 @@ jobs:
       - name: Get the next episode
         run: |
           if [ -z "$TAG" ]; then
-            TAG=$(gh release list --limit 50 --json tagName,isDraft --jq '[.[] | select(.isDraft and (.tagName | startswith("asl-"))) | .tagName] | sort | first // ""')
+            TAG=$(python daily.py next)  # the oldest episode not posted yet, in its newest make
           fi
           if [ -z "$TAG" ]; then echo "::error::No episode is waiting. Run workflow 1 first."; exit 1; fi
           mkdir -p output

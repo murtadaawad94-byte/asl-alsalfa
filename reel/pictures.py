@@ -116,7 +116,7 @@ def download(f, folder):
 
 
 def credit(f):
-    who = f["author"] if f["author"] != "unknown" else ""
+    who = "" if "unknown" in f["author"].lower() else f["author"]
     lic = f["license"]
     return " · ".join(x for x in (who, lic, "Wikimedia Commons") if x)
 
