@@ -1,8 +1,9 @@
-"""Posts a finished video to a Facebook Page and an Instagram professional account.
+"""Posts a finished video to a Facebook Page, an Instagram professional account and YouTube.
 
 Uses Meta's official API. The keys are read from the environment:
     META_TOKEN    the system user token; the Page and Instagram are looked up with it
 or, instead of that one: FB_PAGE_ID, FB_PAGE_TOKEN, IG_USER_ID
+YouTube has its own keys: see youtube.py.
 """
 import os
 import time
@@ -11,6 +12,7 @@ from urllib.parse import urlparse
 import requests
 
 from . import project as P
+from . import youtube
 
 PERMISSIONS = ("pages_show_list", "pages_read_engagement", "pages_manage_posts",
                "instagram_basic", "instagram_content_publish",
@@ -123,19 +125,27 @@ def instagram(video, text, generated_voice=False, wait=10):
     raise P.Problem("Instagram is still processing the video after 10 minutes. Try again later.")
 
 
-def everywhere(video, text, to=("facebook", "instagram"), generated_voice=False):
-    """Posts to each place that has keys. One failing does not stop the other."""
+def everywhere(video, text, to=("facebook", "instagram", "youtube"), generated_voice=False, title=""):
+    """Posts to each place that has keys. One failing does not stop the others."""
     P.load_env()
-    look_up()
-    need = {"facebook": ("FB_PAGE_ID", "FB_PAGE_TOKEN"), "instagram": ("IG_USER_ID", "FB_PAGE_TOKEN")}
     done, bad = [], []
+    if "facebook" in to or "instagram" in to:
+        try:
+            look_up()
+        except (P.Problem, requests.RequestException) as e:  # Meta is down or the token is wrong: YouTube still goes
+            print("meta: FAILED. %s" % (e if isinstance(e, P.Problem) else type(e).__name__))
+            bad += [p for p in to if p in ("facebook", "instagram")]
+            to = [p for p in to if p not in ("facebook", "instagram")]
+    need = {"facebook": ("FB_PAGE_ID", "FB_PAGE_TOKEN"), "instagram": ("IG_USER_ID", "FB_PAGE_TOKEN"), "youtube": youtube.KEYS}
+    send = {"facebook": facebook, "instagram": instagram,
+            "youtube": lambda video, text, generated_voice: youtube.upload(video, text, title, generated_voice)}
     for place in to:
-        missing = [k for k in need[place] if not os.environ.get(k)]
+        missing = [k for k in need[place] if not os.environ.get(k, "").strip()]
         if missing:
             print("%s: skipped, no %s" % (place, " or ".join(missing)))
             continue
         try:
-            print("%s: posted, id %s" % (place, {"facebook": facebook, "instagram": instagram}[place](video, text, generated_voice)))
+            print("%s: posted, id %s" % (place, send[place](video, text, generated_voice)))
             done.append(place)
         except (P.Problem, requests.RequestException, KeyError) as e:
             bad.append(place)
@@ -148,4 +158,4 @@ def everywhere(video, text, to=("facebook", "instagram"), generated_voice=False)
         raise P.Problem("Not posted to: %s. Posted to: %s. To try again, post only to the one that failed."
                         % (", ".join(bad), ", ".join(done) or "nothing"))
     if not done:
-        raise P.Problem("Nothing was posted because META_TOKEN is not set up yet. See the README.")
+        raise P.Problem("Nothing was posted because no keys are set up yet (META_TOKEN, or the YT_ keys for YouTube). See the README.")

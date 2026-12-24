@@ -3,7 +3,9 @@
     python auto.py make                 make the next episode, in output/
     python auto.py make --number 3      make one episode again
     python auto.py make --silent        test the pictures without any voice key
-    python auto.py post                 post the video in output/
+    python auto.py post                 post the video in output/ to Facebook, Instagram and YouTube
+    python auto.py check                look at the keys without posting anything
+    python auto.py youtube-login        once, on your computer: sign in to YouTube and get YT_REFRESH_TOKEN
     python auto.py wait 19:00           wait until this time in Baghdad
 """
 import argparse
@@ -15,7 +17,7 @@ import shutil
 import sys
 import time
 
-from reel import edit, post
+from reel import edit, post, youtube
 from reel import project as P
 
 CH = os.path.join(P.ROOT, "channels", "asl")
@@ -44,7 +46,7 @@ def next_tease(number, ch, known):
 def make(number, quality, silent):
     P.load_env()
     ch, cfg, known = read(os.path.join(CH, "channel.json")), P.load_config(), episodes()
-    cfg.update({k: ch[k] for k in ("audience", "seconds", "voice") if k in ch})
+    cfg.update({k: ch[k] for k in ("audience", "seconds", "max_seconds", "voice") if k in ch})
     done = read(HISTORY) if os.path.exists(HISTORY) else []
     # MADE: episode numbers already in the queue or posted, so nothing is made twice
     made = set(done) | {int(n) for n in os.environ.get("MADE", "").split() if n.isdigit()}
@@ -108,9 +110,10 @@ def main():
     m.add_argument("--final", action="store_true")
     m.add_argument("--silent", action="store_true")
     p = sub.add_parser("post")
-    p.add_argument("--to", choices=("both", "facebook", "instagram"), default="both")
+    p.add_argument("--to", choices=("all", "both", "facebook", "instagram", "youtube"), default="all")
     sub.add_parser("wait").add_argument("clock")
-    sub.add_parser("check")
+    sub.add_parser("check").add_argument("--only", choices=("meta", "youtube"))
+    sub.add_parser("youtube-login")
     a = ap.parse_args()
     try:
         if a.command == "make":
@@ -118,15 +121,22 @@ def main():
         elif a.command == "wait":
             wait(a.clock)
         elif a.command == "check":
-            post.check()
+            P.load_env()
+            if a.only != "youtube":
+                post.check()
+            if a.only != "meta":
+                youtube.check()
+        elif a.command == "youtube-login":
+            youtube.login()
         else:
             files = [os.path.join(OUT, f) for f in ("video.mp4", "post.txt", "info.json")]
             for f in files:
                 if not os.path.exists(f):
                     raise P.Problem("File not found: " + f)
+            places = {"all": ("facebook", "instagram", "youtube"), "both": ("facebook", "instagram")}.get(a.to, (a.to,))
+            info = read(files[2])
             with open(files[1], encoding="utf-8") as f:
-                post.everywhere(files[0], f.read().strip(), ("facebook", "instagram") if a.to == "both" else (a.to,),
-                                read(files[2]).get("voice_generated", True))
+                post.everywhere(files[0], f.read().strip(), places, info.get("voice_generated", True), info.get("title", ""))
     except P.Problem as e:
         sys.exit("\nProblem: %s" % e)
 

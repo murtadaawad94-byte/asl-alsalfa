@@ -13,9 +13,9 @@ on:
         type: boolean
         default: false
       to:
-        description: Where to post
+        description: Where to post (all = Facebook, Instagram and YouTube)
         type: choice
-        options: [both, facebook, instagram]
+        options: [all, facebook, instagram, youtube]
 
 permissions:
   actions: write
@@ -42,12 +42,12 @@ jobs:
     needs: guard
     if: needs.guard.outputs.go == 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 100 # up to an hour of waiting for 19:00, then Facebook, Instagram and YouTube
     env:
       GH_TOKEN: ${{ github.token }}
       POST_AT: "19:00"
       TAG: ${{ inputs.tag }}
-      TO: ${{ inputs.to || 'both' }}
+      TO: ${{ inputs.to || 'all' }}
     steps:
       - uses: actions/checkout@v4
       - name: Get the next episode
@@ -64,8 +64,9 @@ jobs:
       - name: Wait for the posting time
         if: inputs.wait
         run: python auto.py wait "$POST_AT"
-      - name: Put the video online for Instagram and YouTube
-        # The branch "youtube" only ever holds the latest video, so the repository stays small
+      - name: Put the video online for Instagram
+        # Instagram fetches the video from this link. The branch "youtube" only ever holds the latest video,
+        # so the repository stays small; its name is from the days when YouTube was uploaded from the PC.
         run: |
           mkdir yt && cp output/video.mp4 "yt/$TAG.mp4" && cp output/post.txt output/info.json yt/
           cd yt
@@ -83,6 +84,10 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY }}
         run: |
           set -o pipefail
           python auto.py post --to "$TO" 2>&1 | tee post.log
@@ -106,6 +111,8 @@ jobs:
             echo '```'
             tail -n 12 post.log 2>/dev/null || echo "(no log)"
             echo '```'
+            echo
+            echo "To try one place again: Actions > 2. Post today's episode > Run workflow, give the tag $TAG and pick only the place that failed."
             echo
             echo "Show this page to Claude. Close the issue when it is fixed."
           } > issue.md

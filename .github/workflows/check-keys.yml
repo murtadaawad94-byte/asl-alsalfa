@@ -1,6 +1,6 @@
 name: 3. Check the keys
 
-# Looks at the Meta token, the Page and Instagram. It posts nothing.
+# Looks at the Meta token, the Page, Instagram and YouTube. It posts nothing.
 on: workflow_dispatch
 
 permissions:
@@ -19,10 +19,18 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-        run: python auto.py check
+        run: python auto.py check --only meta
+      - name: YouTube
+        if: always()
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python auto.py check --only youtube
       - name: Which keys are saved
         if: always()
         env:
           GEMINI: ${{ secrets.GEMINI_API_KEY != '' }}
           META: ${{ secrets.META_TOKEN != '' || secrets.FB_PAGE_TOKEN != '' }}
-        run: echo "Gemini $GEMINI, Meta $META"
+          YOUTUBE: ${{ secrets.YT_CLIENT_ID != '' && secrets.YT_CLIENT_SECRET != '' && secrets.YT_REFRESH_TOKEN != '' }}
+        run: echo "Gemini $GEMINI, Meta $META, YouTube $YOUTUBE"
