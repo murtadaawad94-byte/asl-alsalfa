@@ -14,14 +14,10 @@
    "keywords": [
     "كانت يوماً رملاً"
    ],
-   "template": "versus",
-   "objects": [
-    "sand",
-    "window"
-   ],
-   "camera": "push_in",
-   "effect": "rings",
-   "winner": 1
+   "image": {
+    "file": "File:Windowfloatnofloat.jpg",
+    "mode": "frame"
+   }
   },
   {
    "narration": "الْأَرْجَحُ أَنَّ الزُّجَاجَ صُنِعَ أَوَّلاً فِي بِلَادِ الرَّافِدَيْن، قَبْلَ أَرْبَعَةِ آلَافِ سَنَةٍ عَلَى الْأَقَلّ.",
@@ -29,12 +25,22 @@
    "keywords": [
     "بلاد الرافدين"
    ],
-   "template": "hero",
-   "objects": [
-    "ziggurat"
-   ],
-   "camera": "orbit",
-   "effect": "none"
+   "map": {
+    "places": [
+     {
+      "name": "نينوى",
+      "lat": 36.36,
+      "lon": 43.15
+     },
+     {
+      "name": "بابل",
+      "lat": 32.54,
+      "lon": 44.42
+     }
+    ],
+    "route": false,
+    "span": 7
+   }
   },
   {
    "narration": "وَكُتِبَتْ أَسْرَارُ صِنَاعَتِهِ عَلَى أَلْوَاحٍ مِسْمَارِيَّة، أَحَدُهَا مِنْ نِينَوَى.",
@@ -42,12 +48,10 @@
    "keywords": [
     "ألواح مسمارية"
    ],
-   "template": "hero",
-   "objects": [
-    "tablet"
-   ],
-   "camera": "crane_up",
-   "effect": "sparkles"
+   "image": {
+    "file": "File:Library of Ashurbanipal synonym list tablet.jpg",
+    "mode": "frame"
+   }
   },
   {
    "narration": "وَالْيَوْمَ يُخْلَطُ الرَّمْلُ بِالصُّودَا، الَّتِي تُسَهِّلُ ذَوَبَانَه، وَبِالْحَجَرِ الْجِيرِيّ.",
@@ -55,26 +59,29 @@
    "keywords": [
     "بالصودا"
    ],
-   "template": "hero",
-   "objects": [
-    "sand"
-   ],
-   "camera": "drift",
-   "effect": "none"
+   "image": {
+    "file": "File:Pitted sand grains Western Desert.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
   },
   {
-   "narration": "ثُمَّ يُذَابُ فِي فُرْنٍ حَرَارَتُهُ نَحْوُ أَلْفٍ وَخَمْسِمِئَةِ دَرَجَةٍ أَوْ أَكْثَر.",
+   "narration": "ثُمَّ يُذَابُ فِي فُرْنٍ حَرَارَتُهُ نَحْوُ أَلْفٍ وَخَمْسِمِئَةِ دَرَجَة، وَقَدْ يَدُومُ الصَّهْرُ خَمْسِينَ سَاعَة.",
    "headline": "1500 درجة",
    "keywords": [
     "فرن"
    ],
-   "template": "swarm",
-   "objects": [
-    "fire",
-    "sand"
-   ],
-   "camera": "pull_out",
-   "effect": "none"
+   "image": {
+    "file": "File:THE INTERIOR OF THE 2500 DEGREE F. FURNACE WHERE CRUSHED BOTTLES ARE MADE INTO MOLTEN GLASS. PART OF A NEW GLASS... - NARA - 543707.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
   },
   {
    "narration": "وَيُسْكَبُ فَوْقَ حَوْضٍ مِنَ الْقَصْدِيرِ الذَّائِب، فَيَطْفُو وَيَنْبَسِطُ مُسْتَوِياً تَمَاماً.",
@@ -82,25 +89,25 @@
    "keywords": [
     "القصدير الذائب"
    ],
-   "template": "hero",
-   "objects": [
-    "water"
-   ],
-   "camera": "orbit",
-   "effect": "bubbles"
+   "image": {
+    "file": "File:Floatglasanlage.jpg",
+    "mode": "frame"
+   }
   },
   {
-   "narration": "وَسُرْعَةُ سَحْبِهِ مِنَ الْحَوْضِ هِيَ الَّتِي تُحَدِّدُ سُمْكَه.",
-   "headline": "السرعة تحدد السمك",
+   "narration": "وَسُرْعَةُ سَحْبِهِ تُحَدِّدُ سُمْكَه، مِنْ أَقَلَّ مِنْ مِلِّيمِتْرٍ إِلَى خَمْسَةٍ وَعِشْرِينَ مِلِّيمِتْراً.",
+   "headline": "من أقل من 1 إلى 25 ملم",
    "keywords": [
     "سرعة سحبه"
    ],
-   "template": "hero",
-   "objects": [
-    "gear"
-   ],
-   "camera": "push_in",
-   "effect": "none"
+   "image": {
+    "file": "File:Fassade Wilhelmstrasse 65, Berlin-Mitte, 160417, ako.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "right"
+   }
   },
   {
    "narration": "ثُمَّ يُبَرَّدُ بِتَحَكُّم، وَإِلَّا تَكَسَّرَ عِنْدَ التَّقْطِيع.",
@@ -108,27 +115,25 @@
    "keywords": [
     "يبرد بتحكم"
    ],
-   "template": "hero",
-   "objects": [
-    "thermometer"
-   ],
-   "camera": "drift",
-   "effect": "none"
+   "image": {
+    "file": "File:Blenko glassware on cool end of lehr.jpg",
+    "mode": "frame"
+   }
   },
   {
-   "narration": "اخْتَرَعَ هَذِهِ الطَّرِيقَةَ أَلِسْتِير بِيلْكِينْغْتُون، سَنَةَ أَلْفٍ وَتِسْعِمِئَةٍ وَاثْنَتَيْنِ وَخَمْسِين.",
+   "narration": "بَدَأَ أَلِسْتِير بِيلْكِينْغْتُون تَجَارِبَهُ سَنَةَ أَلْفٍ وَتِسْعِمِئَةٍ وَاثْنَتَيْنِ وَخَمْسِين، وَأُعْلِنَتِ الطَّرِيقَةُ بَعْدَ سَبْعِ سَنَوَات.",
    "headline": "1952",
    "keywords": [
     "بيلكينغتون"
    ],
-   "template": "versus",
-   "objects": [
-    "window",
-    "gear"
-   ],
-   "camera": "crane_up",
-   "effect": "sparkles",
-   "winner": 0
+   "image": {
+    "file": "File:Pilkington Floatglas, Halmstad.jpg",
+    "focus": [
+     0.45,
+     0.5
+    ],
+    "move": "in"
+   }
   },
   {
    "narration": "إِذَنْ: رَمْلٌ يَذُوبُ فِي النَّار، ثُمَّ يَطْفُو وَيَبْرُد، فَيَصِيرُ نَافِذَة.",
@@ -136,14 +141,11 @@
    "keywords": [
     "فيصير نافذة"
    ],
-   "template": "steps",
-   "objects": [
-    "sand",
-    "fire",
-    "window"
-   ],
-   "camera": "pull_out",
-   "effect": "none"
+   "image": {
+    "file": "File:Windowfloatnofloat.jpg",
+    "mode": "frame",
+    "move": "out"
+   }
   }
  ],
  "post_text": "هل كنت تعرف هذا أم تسمعه لأول مرة؟ 👇",
@@ -158,7 +160,8 @@
   "https://www.pilkington.com/en/global/knowledge-base/glass-technology/the-float-process/the-float-process-step-by-step",
   "https://www.pilkington.com/en-gb/united-kingdom/knowledge-hub-selection/architectural-and-technical-glass-knowledge-hub/learn-about-glass-technology/chemistry-of-glass",
   "https://libanswers.cmog.org/faq/143701",
-  "https://www.getty.edu/publications/ancient-glass/intro/"
+  "https://www.getty.edu/publications/ancient-glass/intro/",
+  "https://www.pilkington.com/en/gbl/about-us/pilkington-history/invention-of-float-glass"
  ],
  "names": [
   "ألستير",
@@ -167,6 +170,8 @@
   "بيلكنغتون",
   "بلكنجتون",
   "نينوى",
-  "الصودا"
+  "الصودا",
+  "ملليمتر",
+  "مليمتر"
  ]
 }

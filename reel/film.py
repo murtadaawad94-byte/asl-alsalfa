@@ -1,0 +1,423 @@
+"""The documentary look: real photos with slow camera moves, animated maps, clean titles, photo credits,
+a progress line and an end card. Frames are drawn here and sent straight to ffmpeg."""
+import os
+import re
+import subprocess
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+
+from . import maps
+from . import project as P
+from . import text as T
+
+W, H, FPS = 1080, 1920, 30
+FADE = 0.5  # crossfade between scenes, seconds
+GOLD = (236, 186, 82)
+Image.MAX_IMAGE_PIXELS = 400_000_000  # some museum scans are huge; they come from Wikimedia, not from strangers
+
+
+def ease(x):
+    x = min(max(x, 0.0), 1.0)
+    return x * x * (3 - 2 * x)
+
+
+def rise(x):
+    x = min(max(x, 0.0), 1.0)
+    return 1 - (1 - x) ** 3
+
+
+def _cv2():
+    import cv2
+    return cv2
+
+
+# -- pictures ------------------------------------------------------------------
+def grade(img):
+    """One look for every photo: even contrast, slightly warm, a little less colour. Old photos stay old."""
+    a = np.asarray(img, np.float32) / 255
+    lum = a.mean(2)
+    lo, hi = np.percentile(lum[::4, ::4], (0.6, 99.6))
+    a = np.clip((a - lo) / max(hi - lo, 0.25), 0, 1)
+    a = (a * a * (3 - 2 * a)) * 0.3 + a * 0.7
+    g = a.mean(2, keepdims=True)
+    a = g + (a - g) * 0.9
+    a = a * np.array([1.03, 1.0, 0.955], np.float32)
+    return (np.clip(a, 0, 1) * 255).astype(np.uint8)
+
+
+def load(path, need_h):
+    img = ImageOps.exif_transpose(Image.open(path))
+    if img.mode in ("RGBA", "LA", "P"):
+        img = img.convert("RGBA")
+        bg = Image.new("RGBA", img.size, (24, 24, 24, 255))
+        bg.alpha_composite(img)
+        img = bg
+    img = img.convert("RGB")
+    if img.height != need_h:
+        img = img.resize((max(int(img.width * need_h / img.height), 2), need_h), Image.LANCZOS)
+    return img
+
+
+def blurred_cover(img, dark=0.42):
+    """The photo itself, blurred and darker, filling the whole frame."""
+    small = img.copy()
+    small.thumbnail((360, 640))
+    s = max(W * 1.15 / small.width, H * 1.15 / small.height)
+    small = small.resize((int(small.width * s / 4) + 1, int(small.height * s / 4) + 1), Image.BILINEAR)
+    small = small.filter(ImageFilter.GaussianBlur(9)).resize((int(small.width * 4), int(small.height * 4)), Image.BILINEAR)
+    a = np.asarray(small, np.float32) * dark
+    return a.astype(np.uint8)
+
+
+def fit_view(img_w, img_h, f, cx, cy):
+    hw, hh = W / 2 / f, H / 2 / f
+    cx = min(max(cx, hw), img_w - hw) if img_w > 2 * hw else img_w / 2
+    cy = min(max(cy, hh), img_h - hh) if img_h > 2 * hh else img_h / 2
+    return cx, cy
+
+
+class Scene:
+    """One scene: its picture, its title and its photo credit. u is seconds since the scene's slot began."""
+
+    def __init__(self, spec, seconds, index):
+        self.spec, self.seconds, self.index = spec, seconds, index
+        self.headline = Headline(spec.get("headline", ""), seconds) if spec.get("headline") else None
+        self.credit_img = None
+        self.flash = 0  # a sound cue for big numbers
+
+    def picture(self, u):
+        raise NotImplementedError
+
+    def frame(self, u):
+        img = np.array(self.picture(u), copy=True)
+        scrim(img)
+        if self.headline:
+            self.headline.draw(img, u)
+        if self.credit_img is not None:
+            paste(img, self.credit_img, 34, H - 34 - self.credit_img.shape[0], 0.75 * ease((u + 0.2) / 0.4))
+        return img
+
+
+class Photo(Scene):
+    def __init__(self, spec, seconds, index, path, credit):
+        super().__init__(spec, seconds, index)
+        pic = spec.get("image") if isinstance(spec.get("image"), dict) else {}
+        probe = Image.open(path)
+        w, h = ImageOps.exif_transpose(probe).size
+        mode = pic.get("mode", "auto")
+        if mode not in ("fill", "frame"):
+            mode = "frame" if h < 1050 or w / h > 2.6 else "fill"
+        self.mode = mode
+        fx, fy = (pic.get("focus") or [0.5, 0.45])[:2]
+        self.move = pic.get("move") or ("left", "right", "in", "left", "out", "right")[index % 6]
+        if mode == "fill":
+            self.keep = 1.22  # stored a little bigger than needed, for the camera to move in
+            img = load(path, int(max(H, W * h / w) * self.keep) + 2)
+            self.src = grade(img)
+            self.sh, self.sw = self.src.shape[:2]
+            self.focus = (fx * self.sw, fy * self.sh)
+        else:
+            img = load(path, min(h, 1500))
+            self.bg = blurred_cover(img)
+            g = Image.fromarray(grade(img))
+            g.thumbnail((930, 960), Image.LANCZOS)
+            self.card = card(g)
+        self.cover = blurred_cover(img) if mode == "fill" else self.bg  # for the end card
+        if credit:
+            self.credit_img = np.asarray(T.render(credit, "Medium", 25, shadow=(0, 0, 0, 200), blur=4, offset=(0, 2)))
+
+    def picture(self, u):
+        cv2 = _cv2()
+        x = ease((u + FADE / 2) / (self.seconds + FADE))
+        if self.mode == "fill":
+            base = max(W / self.sw, H / self.sh) * self.keep  # zoom 1.0 = the view just covers the frame
+            z = {"in": 1.0 + 0.13 * x, "out": 1.13 - 0.13 * x}.get(self.move, 1.02 + 0.05 * x)
+            f = z * base / self.keep
+            cx, cy = self.focus
+            if self.move in ("left", "right"):
+                slack = max(self.sw - W / f, 0)
+                swing = min(slack * 0.42, self.sw * 0.3)
+                d = (x - 0.5) * swing * (1 if self.move == "right" else -1)
+                cx += d
+            cx, cy = fit_view(self.sw, self.sh, f, cx, cy)
+            m = np.float32([[f, 0, W / 2 - cx * f], [0, f, H / 2 - cy * f]])
+            return cv2.warpAffine(self.src, m, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        # frame: the whole picture on a card, over a blurred copy of itself
+        bh, bw = self.bg.shape[:2]
+        zb = 1.0 + 0.05 * x
+        m = np.float32([[zb, 0, W / 2 - bw / 2 * zb], [0, zb, H / 2 - bh / 2 * zb]])
+        out = cv2.warpAffine(self.bg, m, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        zc = 0.97 + 0.06 * x
+        ch, cw = self.card.shape[:2]
+        cy = 935
+        y0, y1 = int(max(cy - ch / 2 * zc - 2, 0)), int(min(cy + ch / 2 * zc + 2, H))
+        x0, x1 = int(max(W / 2 - cw / 2 * zc - 2, 0)), int(min(W / 2 + cw / 2 * zc + 2, W))
+        mc = np.float32([[zc, 0, W / 2 - cw / 2 * zc - x0], [0, zc, cy - ch / 2 * zc - y0]])
+        layer = cv2.warpAffine(self.card, mc, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+        paste(out, layer, x0, y0)
+        return out
+
+
+class MapScene(Scene):
+    def __init__(self, spec, seconds, index):
+        super().__init__(spec, seconds, index)
+        self.map = maps.Map(spec["map"], (W, H), seconds)
+        self.credit_img = np.asarray(T.render("Map data: Natural Earth", "Medium", 25, shadow=(0, 0, 0, 200), blur=4, offset=(0, 2)))
+        self.cover = blurred_cover(Image.fromarray(self.map.base))
+
+    def picture(self, u):
+        return self.map.frame(max(u, 0))
+
+
+class Plain(Scene):
+    """When no picture could be found: a dark, quiet background, so the video still goes out."""
+
+    def __init__(self, spec, seconds, index, cover=None):
+        super().__init__(spec, seconds, index)
+        if cover is None:
+            yy = np.linspace(0, 1, H)[:, None, None]
+            cover = (np.array([14, 26, 34]) * (1 - yy) + np.array([30, 22, 18]) * yy).astype(np.uint8)
+            cover = np.repeat(cover, W, axis=1)
+        self.cover = cover
+
+    def picture(self, u):
+        cv2 = _cv2()
+        x = ease((u + FADE / 2) / (self.seconds + FADE))
+        ch, cw = self.cover.shape[:2]
+        z = max(W / cw, H / ch) * (1.02 + 0.05 * x)
+        m = np.float32([[z, 0, W / 2 - cw / 2 * z], [0, z, H / 2 - ch / 2 * z]])
+        return cv2.warpAffine(self.cover, m, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
+class End(Plain):
+    """The last scene: the name of the channel, the time of the daily story, tomorrow's story and a follow button."""
+
+    def __init__(self, spec, seconds, index, cover, brand, tease, when):
+        super().__init__(dict(spec, headline=""), seconds, index, cover)
+        self.parts = [
+            (np.asarray(T.render(brand, "Black", 124, shadow=(0, 0, 0, 200), blur=14)), 560),
+            (np.asarray(T.render(when, "Medium", 50, fill=(255, 255, 255, 225), shadow=(0, 0, 0, 200))), 760),
+            (np.asarray(T.render("غداً", "Bold", 54, fill=GOLD + (255,), shadow=(0, 0, 0, 200))), 960),
+            (np.asarray(T.render(tease, "Black", 74, most=900, shadow=(0, 0, 0, 220), blur=12)), 1040),
+        ]
+        self.button = button("تابعنا")
+
+    def frame(self, u):
+        img = np.array(self.picture(u), copy=True)
+        dim = 0.3 * ease((u + FADE / 2) / 0.6)
+        img = (img * (1 - dim)).astype(np.uint8)
+        line_w = int(160 * rise((u - 0.1) / 0.5))
+        if line_w > 2:
+            img[520:526, W // 2 - line_w // 2:W // 2 + line_w // 2] = GOLD
+        for k, (part, y) in enumerate(self.parts):
+            p = rise((u - 0.15 - 0.18 * k) / 0.5)
+            if p > 0:
+                paste(img, part, (W - part.shape[1]) // 2, int(y + 36 * (1 - p)), p)
+        p = rise((u - 0.95) / 0.45)
+        if p > 0:
+            beat = 1 + 0.045 * np.sin(max(u - 1.4, 0) * 5.0) * (u > 1.4)
+            b = self.button
+            if abs(beat - 1) > 0.002:
+                cv2 = _cv2()
+                b = cv2.resize(b, (int(b.shape[1] * beat), int(b.shape[0] * beat)), interpolation=cv2.INTER_LINEAR)
+            paste(img, b, (W - b.shape[1]) // 2, int(1330 - b.shape[0] / 2 + 30 * (1 - p)), p)
+        return img
+
+
+# -- titles ----------------------------------------------------------------------
+NUMBER = re.compile(r"(\d{3,4})")
+
+
+class Headline:
+    """The title of a scene. A year or a big number gets its own large style and counts up."""
+
+    def __init__(self, text, seconds):
+        self.text, self.seconds = text.strip(), seconds
+        m = NUMBER.search(self.text)
+        self.big = bool(m) and len(self.text.split()) <= 3
+        if self.big:
+            self.number = int(m.group(1))
+            self.rest = (self.text[:m.start()] + self.text[m.end():]).strip(" -،,")
+            self.start = self.number - 60 if 1000 <= self.number <= 2100 else 0
+            self.rest_img = np.asarray(T.render(self.rest, "Black", 70, shadow=(0, 0, 0, 210), blur=10)) if self.rest else None
+            self.cache = {}
+        else:
+            self.img = np.asarray(T.render(self.text, "Black", 80, most=880, align="right", shadow=(0, 0, 0, 210), blur=12))
+        self.hit_at = 0.25
+
+    def digits(self, n):
+        if n not in self.cache:
+            self.cache[n] = np.asarray(T.render(str(n), "Black", 230, fill=GOLD + (255,), shadow=(0, 0, 0, 220), blur=16, offset=(0, 8)))
+        return self.cache[n]
+
+    def draw(self, img, u):
+        show = ease((u - 0.12) / 0.35) * (1 - ease((u - (self.seconds - 0.3)) / 0.25))
+        if show <= 0:
+            return
+        if self.big:
+            c = rise((u - 0.2) / 1.0)
+            n = int(round(self.start + (self.number - self.start) * c))
+            d = self.digits(n)
+            y = int(250 + 30 * (1 - rise((u - 0.12) / 0.4)))
+            paste(img, d, (W - d.shape[1]) // 2, y, show)
+            if self.rest_img is not None:
+                paste(img, self.rest_img, (W - self.rest_img.shape[1]) // 2, y + d.shape[0] - 6, show)
+            return
+        p = rise((u - 0.18) / 0.45)
+        right = 1000
+        top = 250
+        bar_h = int(self.img.shape[0] * rise((u - 0.08) / 0.3))
+        if bar_h > 2:
+            img[top:top + bar_h, right + 12:right + 22] = (img[top:top + bar_h, right + 12:right + 22] * (1 - show) + np.array(GOLD) * show).astype(np.uint8)
+        paste(img, self.img, int(right - self.img.shape[1] + 40 * (1 - p)), top - 6, show * p)
+
+
+def card(pic):
+    """The picture with a thin light frame and a soft shadow."""
+    edge = 4
+    framed = ImageOps.expand(pic, border=edge, fill=(232, 218, 190))
+    pad = 60
+    canvas = Image.new("RGBA", (framed.width + 2 * pad, framed.height + 2 * pad), (0, 0, 0, 0))
+    shadow = Image.new("L", canvas.size, 0)
+    ImageDraw.Draw(shadow).rectangle((pad, pad + 14, pad + framed.width, pad + framed.height + 14), fill=200)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(24))
+    dark = Image.new("RGBA", canvas.size, (0, 0, 0, 255))
+    dark.putalpha(shadow)
+    canvas.alpha_composite(dark)
+    canvas.paste(framed, (pad, pad))
+    return np.asarray(canvas)
+
+
+def button(label):
+    t = T.render(label, "Black", 62, fill=(20, 22, 26, 255), shadow=None)
+    w, h = t.width + 120, t.height + 56
+    b = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0))
+    glow = Image.new("L", b.size, 0)
+    ImageDraw.Draw(glow).rounded_rectangle((20, 26, 20 + w, 26 + h), radius=h // 2, fill=150)
+    shade = Image.new("RGBA", b.size, (0, 0, 0, 255))
+    shade.putalpha(glow.filter(ImageFilter.GaussianBlur(12)))
+    b.alpha_composite(shade)
+    ImageDraw.Draw(b).rounded_rectangle((20, 20, 20 + w, 20 + h), radius=h // 2, fill=GOLD + (255,))
+    b.alpha_composite(t, (20 + (w - t.width) // 2, 20 + (h - t.height) // 2))
+    return np.asarray(b)
+
+
+# -- drawing helpers -------------------------------------------------------------
+_TOP = np.round(256 * (1 - 0.7 * (1 - np.linspace(0, 1, 600)) ** 1.6)).astype(np.uint16)[:, None, None]
+_BOT = np.round(256 * (1 - 0.74 * np.linspace(0, 1, 720) ** 1.35)).astype(np.uint16)[:, None, None]
+
+
+def scrim(img):
+    """Darker at the top and the bottom, so titles and captions are easy to read on any photo."""
+    img[:600] = (img[:600].astype(np.uint16) * _TOP >> 8).astype(np.uint8)
+    img[H - 720:] = (img[H - 720:].astype(np.uint16) * _BOT >> 8).astype(np.uint8)
+
+
+def paste(img, rgba, x, y, alpha=1.0):
+    if alpha <= 0.003:
+        return
+    h, w = rgba.shape[:2]
+    x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + w, W), min(y + h, H)
+    if x1 <= x0 or y1 <= y0:
+        return
+    part = rgba[y0 - y:y1 - y, x0 - x:x1 - x]
+    a = part[..., 3:4].astype(np.float32) * (alpha / 255)
+    region = img[y0:y1, x0:x1]
+    region[:] = (region * (1 - a) + part[..., :3] * a).astype(np.uint8)
+
+
+class Overlay:
+    """What stays on screen the whole time: the channel's name and a thin progress line."""
+
+    def __init__(self, brand, seconds, end_from):
+        self.seconds, self.end_from = seconds, end_from
+        name = T.render(brand, "Bold", 40, fill=(255, 255, 255, 235), shadow=(0, 0, 0, 200), blur=6, offset=(0, 2))
+        mark = Image.new("RGBA", (name.width + 34, max(name.height, 30)), (0, 0, 0, 0))
+        mark.alpha_composite(name, (0, (mark.height - name.height) // 2))
+        cy = mark.height // 2
+        ImageDraw.Draw(mark).polygon([(name.width + 22, cy - 9), (name.width + 31, cy), (name.width + 22, cy + 9), (name.width + 13, cy)], fill=GOLD + (255,))
+        self.mark = np.asarray(mark)
+
+    def draw(self, img, t):
+        fade = 1 - ease((t - self.end_from) / 0.5)
+        paste(img, self.mark, W - 46 - self.mark.shape[1], 64, fade)
+        done = int(W * min(t / self.seconds, 1))
+        img[0:6] = (img[0:6] * 0.6 + 40).astype(np.uint8)
+        if done:
+            img[0:6, W - done:] = GOLD  # fills from right to left, the way Arabic reads
+
+
+# -- putting it together ---------------------------------------------------------
+def build(board, slots, found, tease, when):
+    """slots: [(start, end)] per scene. found: per scene {"path", "credit"} or None."""
+    scenes, last_cover, hero = [], None, None
+    count = len(board["scenes"])
+    for i, (s, (a, b), got) in enumerate(zip(board["scenes"], slots, found)):
+        seconds = b - a
+        if i == count - 1 and s.get("end_card"):
+            scenes.append(End(s, seconds, i, hero if hero is not None else last_cover, board.get("brand", ""), tease, when))
+            continue
+        try:
+            if s.get("map"):
+                scene = MapScene(s, seconds, i)
+            elif got:
+                scene = Photo(s, seconds, i, got["path"], got.get("credit"))
+            else:
+                scene = Plain(s, seconds, i, last_cover)
+        except (P.Problem, OSError, ValueError) as e:
+            print("    scene %d: %s, using a plain background" % (i + 1, e))
+            scene = Plain(s, seconds, i, last_cover)
+        last_cover = scene.cover
+        if hero is None and isinstance(scene, Photo):
+            hero = scene.cover  # the first photo of the story is the background of the end card
+        scenes.append(scene)
+    return scenes
+
+
+def render(scenes, slots, seconds, sound, captions, fonts_dir, out, brand):
+    T.check()
+    cv2 = _cv2()
+    cv2.setNumThreads(2)
+    overlay = Overlay(brand, seconds, slots[-1][0] if isinstance(scenes[-1], End) else seconds + 1)
+    build_dir = os.path.dirname(os.path.abspath(captions))
+    # no film grain: it looks nice but makes the file several times bigger, and the video must stay well under
+    # 100 MB (GitHub refuses bigger files, and Instagram fetches the video from GitHub)
+    vf = ("[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,vignette=angle=PI/4.6,"
+          "ass=%s:fontsdir=%s[out]"
+          % (os.path.basename(captions), os.path.relpath(fonts_dir, build_dir).replace("\\", "/")))
+    cmd = [P.find_ffmpeg(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H),
+           "-r", str(FPS), "-i", "-", "-i", os.path.abspath(sound), "-filter_complex", vf, "-map", "[out]", "-map", "1:a",
+           "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "6M", "-bufsize", "12M", "-profile:v", "high",
+           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+           "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", "%.3f" % seconds, os.path.abspath(out)]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE, cwd=build_dir, stderr=subprocess.PIPE)
+    total = int(round(seconds * FPS))
+    try:
+        for n in range(total):
+            t = n / FPS
+            live = [i for i, (a, b) in enumerate(slots)
+                    if (a - FADE / 2 if i else -1) <= t < (b + FADE / 2 if i < len(slots) - 1 else seconds + 1)]
+            if len(live) == 1:
+                i = live[0]
+                frame = scenes[i].frame(t - slots[i][0])
+            else:
+                i, j = live[0], live[-1]
+                k = ease((t - (slots[j][0] - FADE / 2)) / FADE)
+                frame = cv2.addWeighted(scenes[i].frame(t - slots[i][0]), 1 - k, scenes[j].frame(t - slots[j][0]), k, 0)
+            overlay.draw(frame, t)
+            p.stdin.write(frame.tobytes())
+            if n % (FPS * 10) == 0:
+                print("    %d of %d seconds" % (t, seconds), flush=True)
+        p.stdin.close()
+    except BrokenPipeError:
+        pass
+    err = p.stderr.read().decode(errors="replace")
+    if p.wait():
+        raise P.Problem("ffmpeg stopped with an error:\n  " + err[-1200:])
+    size = os.path.getsize(out) / 1e6
+    print("    %.0f MB" % size)
+    if size > 95:
+        raise P.Problem("The video is %.0f MB, too big for GitHub and Instagram (95 MB at most)." % size)
+    return out

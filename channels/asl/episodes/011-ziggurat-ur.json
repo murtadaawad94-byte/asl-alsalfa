@@ -7,7 +7,7 @@
  "title": "من بنى زقورة أور؟",
  "tease": "مَنْ بَنَى زَقُّورَةَ أُور",
  "theme": "saffron",
- "music": "tense",
+ "music": "calm",
  "scenes": [
   {
    "narration": "فِي جَنُوبِ الْعِرَاق، جَبَلٌ صَنَعَهُ الْإِنْسَانُ قَبْلَ أَكْثَرَ مِنْ أَرْبَعَةِ آلَافِ سَنَة.",
@@ -15,12 +15,14 @@
    "keywords": [
     "جبل"
    ],
-   "template": "hero",
-   "objects": [
-    "ziggurat"
-   ],
-   "camera": "push_in",
-   "effect": "rings"
+   "image": {
+    "file": "File:Ziggarut of Ur - M.Lubinski.jpg",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "move": "in"
+   }
   },
   {
    "narration": "إِنَّهَا زَقُّورَةُ أُور، بَنَاهَا الْمَلِكُ أُورْنَمُّو، نَحْوَ سَنَةِ أَلْفَيْنِ وَمِئَةٍ قَبْلَ الْمِيلَاد.",
@@ -28,12 +30,14 @@
    "keywords": [
     "أورنمو"
    ],
-   "template": "hero",
-   "objects": [
-    "crown"
-   ],
-   "camera": "orbit",
-   "effect": "none"
+   "image": {
+    "file": "File:Ur Namma cone AN1925.633.jpg",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "move": "in"
+   }
   },
   {
    "narration": "قَاعِدَتُهَا نَحْوُ أَرْبَعَةٍ وَسِتِّينَ مِتْراً فِي سِتَّةٍ وَأَرْبَعِين، وَارْتِفَاعُهَا الْأَصْلِيُّ نَحْوُ عِشْرِينَ إِلَى ثَلَاثِينَ مِتْراً.",
@@ -41,22 +45,14 @@
    "keywords": [
     "قاعدتها"
    ],
-   "template": "chart",
-   "objects": [
-    "ziggurat"
-   ],
-   "camera": "drift",
-   "effect": "none",
-   "values": [
-    64,
-    46,
-    30
-   ],
-   "value_labels": [
-    "64m",
-    "46m",
-    "30m"
-   ]
+   "image": {
+    "file": "File:Zig from side.JPG",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "move": "left"
+   }
   },
   {
    "narration": "كَانَتْ ثَلَاثَ طَبَقَات، وَفِي قِمَّتِهَا مَعْبَدٌ لِإِلَهِ الْقَمَرِ نَانَّا، حَامِي الْمَدِينَة.",
@@ -64,14 +60,10 @@
    "keywords": [
     "إله القمر"
    ],
-   "template": "versus",
-   "objects": [
-    "ziggurat",
-    "moon"
-   ],
-   "camera": "crane_up",
-   "effect": "sparkles",
-   "winner": 1
+   "image": {
+    "file": "File:Kudurru Melishipak Louvre Sb23 n02.jpg",
+    "mode": "frame"
+   }
   },
   {
    "narration": "قَلْبُهَا مِنَ الطِّينِ الْمُجَفَّف، وَغِلَافُهَا مِنَ الْآجُرِّ الْمَشْوِيّ، مُثَبَّتاً بِالْقَار.",
@@ -79,12 +71,29 @@
    "keywords": [
     "بالقار"
    ],
-   "template": "hero",
-   "objects": [
-    "brick"
+   "image": {
+    "file": "File:Zig close.JPG",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "وَفِي غِلَافِهَا ثُقُوب، تَتَبَخَّرُ مِنْهَا رُطُوبَةُ قَلْبِهَا الطِّينِيّ.",
+   "headline": "ثقوب للرطوبة",
+   "keywords": [
+    "ثقوب"
    ],
-   "camera": "orbit",
-   "effect": "none"
+   "image": {
+    "file": "File:Zig front right side.JPG",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "right"
+   }
   },
   {
    "narration": "وَفِي جُزْئِهَا السُّفْلِيِّ وَحْدَهُ، نَحْوُ سَبْعِمِئَةٍ وَعِشْرِينَ أَلْفَ آجُرَّة.",
@@ -92,13 +101,14 @@
    "keywords": [
     "ألف آجرة"
    ],
-   "template": "swarm",
-   "objects": [
-    "ziggurat",
-    "brick"
-   ],
-   "camera": "pull_out",
-   "effect": "none"
+   "image": {
+    "file": "File:Ancient ziggurat at Ali Air Base Iraq 2005.jpg",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "move": "out"
+   }
   },
   {
    "narration": "وَيَبْدُو أَنَّ نَبُونِيدَ، آخِرَ مُلُوكِ بَابِل، أَعَادَ بِنَاءَ طَبَقَتَيْهَا الْعُلْوِيَّتَيْن.",
@@ -106,25 +116,21 @@
    "keywords": [
     "نبونيد"
    ],
-   "template": "hero",
-   "objects": [
-    "crown"
-   ],
-   "camera": "drift",
-   "effect": "none"
+   "image": {
+    "file": "File:Nabonidus's preoccupation with the moon god Sin led to building work outside Babylon. This clay cylinder records the restoration of Sin's ziggurat at Ur, and also asks him to protect Nabonidus and his son, Belshazzar. From Ur, Iraq.jpg",
+    "mode": "frame"
+   }
   },
   {
-   "narration": "وَفِي سَنَةِ أَلْفٍ وَتِسْعِمِئَةٍ وَاثْنَتَيْنِ وَعِشْرِين، بَدَأَ لِيُونَارْد وُولِي التَّنْقِيبَ فِي أُور، ثُمَّ رَمَّمَ الْعِرَاقِيُّونَ وَاجِهَتَهَا.",
+   "narration": "وَفِي سَنَةِ أَلْفٍ وَتِسْعِمِئَةٍ وَاثْنَتَيْنِ وَعِشْرِين، بَدَأَ لِيُونَارْد وُولِي التَّنْقِيبَ فِي أُور.",
    "headline": "1922",
    "keywords": [
     "ليونارد وولي"
    ],
-   "template": "hero",
-   "objects": [
-    "magnifier"
-   ],
-   "camera": "orbit",
-   "effect": "none"
+   "image": {
+    "file": "File:Leonard Woolley Getty.jpg",
+    "mode": "frame"
+   }
   },
   {
    "narration": "إِذَنْ: جَبَلٌ مِنْ طِينٍ وَآجُرّ، يَحْمِلُ مَعْبَدَ الْقَمَر.",
@@ -132,14 +138,14 @@
    "keywords": [
     "معبد القمر"
    ],
-   "template": "steps",
-   "objects": [
-    "brick",
-    "ziggurat",
-    "moon"
-   ],
-   "camera": "pull_out",
-   "effect": "none"
+   "image": {
+    "file": "File:Ziggarat of Ur 001.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
   }
  ],
  "post_text": "هل زرت زقورة أور؟ 👇",

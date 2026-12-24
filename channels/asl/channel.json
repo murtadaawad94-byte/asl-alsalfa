@@ -3,7 +3,7 @@
  "brand": "أصل السالفة",
  "language": "msa",
  "theme": "saffron",
- "seconds": 80,
+ "seconds": 86,
  "voice": "Charon",
  "audience": "Iraqi adults aged 18 to 45 who enjoy surprising true stories about things, places and words around them",
  "calls": [
@@ -17,7 +17,8 @@
   "Claude writes every episode. Gemini only reads it aloud.",
   "Tell one true, surprising story about how a thing is made, or the history of a place, a thing or a word.",
   "Teach, do not just tell. Scene 1 asks a question the viewer cannot answer yet. Then give the background, then explain how or why step by step, one step or one fact per scene, with concrete names, places, dates, numbers and materials. Say briefly what is disputed or what people get wrong. The last scene starts with إِذَنْ and sums up in one sentence what the viewer learned.",
-  "Length: about 80 seconds, because Facebook takes Reels of 90 seconds at most. Write 9 or 10 scenes and 95 to 105 words of narration in all, one or two short sentences per scene. Every scene adds something new: no filler and no repetition. Check it with P.check(board, 85): a note means it is too long.",
+  "Length: about 85 to 88 seconds, because Facebook takes Reels of 90 seconds at most. Write 10 or 11 scenes and 100 to 108 words of narration in all, one or two short sentences per scene. Every scene adds something new: no filler and no repetition. Check it with P.check(board, 90): a note means it is too long or a picture is missing.",
+  "Pictures: the video is a documentary made of real photos. Every scene has either an 'image' from Wikimedia Commons that shows exactly what the narration says ({\"file\": \"File:....jpg\", \"focus\": [x, y], \"mode\": \"fill\" or \"frame\", \"move\": \"left\", \"right\", \"in\" or \"out\"}) or a 'map' ({\"places\": [{\"name\": Arabic name, \"lat\", \"lon\"}], \"route\": true} for a journey, one place for a location). Use 'frame' for paintings, manuscripts, coins, objects and pictures smaller than 1100 pixels; 'fill' for wide photos of places. focus is the point of interest, from 0 to 1 across and down. No two scenes in a row with the same picture. Never a photo of a living person. See WRITING.md for how to find pictures.",
   "Use ONLY facts from sources that were opened and read, and list the links. If sources disagree, say so in a few words (الأرجح، هناك من يرى). Never state a legend as fact.",
   "Simple Modern Standard Arabic (الفصحى). No dialect words at all, in the narration, headlines or post. Short sentences, warm and natural, never like a school book.",
   "Write narration and tease with full vowel marks (تشكيل), and stop on a sukun before every comma and full stop. Headlines, keywords, titles and posts have no vowel marks.",
@@ -109,5 +110,5 @@
    "tease": "كَيْفَ يُبْنَى بَيْتٌ مِنْ قَصَب"
   }
  ],
- "max_seconds": 88
+ "max_seconds": 89
 }

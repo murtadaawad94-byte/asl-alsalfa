@@ -15,12 +15,14 @@
    "keywords": [
     "الورق"
    ],
-   "template": "hero",
-   "objects": [
-    "book"
-   ],
-   "camera": "push_in",
-   "effect": "rings"
+   "image": {
+    "file": "File:20230611 Boukhara370.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
   },
   {
    "narration": "تَقُولُ رِوَايَةٌ غَيْرُ مُؤَكَّدَةٍ إِنَّ أَسْرَى صِينِيِّينَ نَقَلُوا صِنَاعَتَهُ إِلَى سَمَرْقَنْد، سَنَةَ سَبْعِمِئَةٍ وَإِحْدَى وَخَمْسِين.",
@@ -28,14 +30,14 @@
    "keywords": [
     "رواية غير مؤكدة"
    ],
-   "template": "versus",
-   "objects": [
-    "globe",
-    "book"
-   ],
-   "camera": "drift",
-   "effect": "none",
-   "winner": 1
+   "image": {
+    "file": "File:084 Molí paperer Meros (Konigil, Samarcanda), pelant les escorces de morera.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
   },
   {
    "narration": "وَفِي عَهْدِ هَارُونَ الرَّشِيد، صَارَتْ فِي بَغْدَادَ مَصَانِعُ لِلْوَرَق.",
@@ -43,12 +45,21 @@
    "keywords": [
     "هارون الرشيد"
    ],
-   "template": "hero",
-   "objects": [
-    "roundcity"
-   ],
-   "camera": "crane_up",
-   "effect": "sparkles"
+   "map": {
+    "places": [
+     {
+      "name": "سمرقند",
+      "lat": 39.65,
+      "lon": 66.96
+     },
+     {
+      "name": "بغداد",
+      "lat": 33.31,
+      "lon": 44.36
+     }
+    ],
+    "route": true
+   }
   },
   {
    "narration": "وَكَانُوا يَصْنَعُونَهُ مِنَ الْخِرَقِ الْبَالِيَةِ وَالْحِبَالِ الْقَدِيمَة.",
@@ -56,13 +67,14 @@
    "keywords": [
     "الخرق البالية"
    ],
-   "template": "swarm",
-   "objects": [
-    "book",
-    "bag"
-   ],
-   "camera": "pull_out",
-   "effect": "none"
+   "image": {
+    "file": "File:Paper museum 20250309 144543.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
   },
   {
    "narration": "وَيَذْكُرُ ابْنُ خَلْدُونَ أَنَّ الْوَزِيرَ الْفَضْلَ بْنَ يَحْيَى أَدْخَلَهُ حِينَ قَلَّ الرَّقّ.",
@@ -70,12 +82,10 @@
    "keywords": [
     "الفضل بن يحيى"
    ],
-   "template": "hero",
-   "objects": [
-    "crown"
-   ],
-   "camera": "orbit",
-   "effect": "none"
+   "image": {
+    "file": "File:Materia Medica (Arabic translation, leaf).jpg",
+    "mode": "frame"
+   }
   },
   {
    "narration": "وَالْوَرَقُ يَمْتَصُّ الْحِبْر، فَلَا يُمْحَى بِسُهُولَة، وَيَصْعُبُ تَزْوِيرُ مَا كُتِبَ عَلَيْه.",
@@ -83,12 +93,14 @@
    "keywords": [
     "يصعب تزوير"
    ],
-   "template": "hero",
-   "objects": [
-    "lock"
-   ],
-   "camera": "drift",
-   "effect": "none"
+   "image": {
+    "file": "File:Maqamat al-Hariri, BNF Arabe 3924, first page. Dated 1188, by al-Qāsim ibn ʿAlī al- Ḥarīrī al-Baṣrī (1054-1122).jpg",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "move": "in"
+   }
   },
   {
    "narration": "وَمِنْ كَلِمَةِ وَرَقٍ جَاءَتْ كَلِمَةُ وَرَّاق: صَانِعُ الْوَرَقِ وَبَائِعُهُ وَنَاسِخُ الْكُتُب.",
@@ -96,14 +108,14 @@
    "keywords": [
     "وراق"
    ],
-   "template": "steps",
-   "objects": [
-    "book",
-    "coins",
-    "pencil"
-   ],
-   "camera": "push_in",
-   "effect": "none"
+   "image": {
+    "file": "File:Maqamat 6094, folio 167r (students detail).jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "right"
+   }
   },
   {
    "narration": "وَضَمَّ سُوقُ الْوَرَّاقِينَ أَكْثَرَ مِنْ مِئَةِ دُكَّان، وَيُقَالُ إِنَّ الْجَاحِظَ كَانَ يَسْتَأْجِرُهَا لِيَقْرَأَ كُتُبَهَا.",
@@ -111,26 +123,25 @@
    "keywords": [
     "الجاحظ"
    ],
-   "template": "swarm",
-   "objects": [
-    "roundcity",
-    "book"
-   ],
-   "camera": "pull_out",
-   "effect": "none"
+   "image": {
+    "file": "File:Syrischer Maler um 1335 001.jpg",
+    "mode": "frame"
+   }
   },
   {
-   "narration": "ثُمَّ انْتَقَلَتْ صِنَاعَتُهُ غَرْباً، حَتَّى إِسْبَانِيَا وَإِيطَالِيَا.",
-   "headline": "",
+   "narration": "ثُمَّ انْتَقَلَتْ صِنَاعَتُهُ غَرْباً، فَظَهَرَ أَوَّلُ مَصْنَعٍ لِلْوَرَقِ فِي إِسْبَانِيَا سَنَةَ أَلْفٍ وَسِتٍّ وَخَمْسِين.",
+   "headline": "إسبانيا 1056",
    "keywords": [
-    "غربا"
+    "إسبانيا"
    ],
-   "template": "hero",
-   "objects": [
-    "globe"
-   ],
-   "camera": "orbit",
-   "effect": "none"
+   "image": {
+    "file": "File:Xativa cityview-2 web.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
   },
   {
    "narration": "إِذَنْ: صِنَاعَةٌ جَاءَتْ مِنَ الشَّرْق، فَمَلَأَتْ بَغْدَادَ بِالْكُتُب.",
@@ -138,12 +149,14 @@
    "keywords": [
     "بالكتب"
    ],
-   "template": "hero",
-   "objects": [
-    "book"
-   ],
-   "camera": "push_in",
-   "effect": "sparkles"
+   "image": {
+    "file": "File:Papiermuseum Basel 2008 (38).jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "out"
+   }
   }
  ],
  "post_text": "لو عشت في بغداد العباسية، ماذا كنت ستشتري من سوق الوراقين؟ 👇",
@@ -157,7 +170,8 @@
  "names": [
   "سمرقند",
   "الوراقين",
-  "وراق"
+  "وراق",
+  "إسبانيا"
  ],
  "sources": [
   "https://archive.aramcoworld.com/issue/199903/revolution.by.the.ream-a.history.of.paper.htm",

@@ -2,7 +2,7 @@
 
     python auto.py make                 make the next episode, in output/
     python auto.py make --number 3      make one episode again
-    python auto.py make --silent        test the pictures without any voice key
+    python auto.py make --silent        test the pictures without any voice key (no voice, so no real timing)
     python auto.py post                 post the video in output/ to Facebook, Instagram and YouTube
     python auto.py check                look at the keys without posting anything
     python auto.py youtube-login        once, on your computer: sign in to YouTube and get YT_REFRESH_TOKEN
@@ -59,9 +59,10 @@ def make(number, quality, silent):
     if not board:
         raise P.Problem("Episode %d is not written yet. Claude writes the episodes: ask it for the next ones." % number)
     # the last scene asks people to follow, and promises the next story
-    call = ch["calls"][(number - 1) % len(ch["calls"])].format(next=next_tease(number, ch, episodes()))
-    board["scenes"].append(dict(narration=call, headline=ch["call_headline"], keywords=["تابع أصل السالفة", "تابعنا", "بمتابعة"],
-                                template="reveal", objects=["heart"], camera="push_in", effect="confetti"))
+    tease = next_tease(number, ch, episodes())
+    call = ch["calls"][(number - 1) % len(ch["calls"])].format(next=tease)
+    board["scenes"].append(dict(narration=call, headline="", keywords=[], end_card=True))
+    board["next_tease"] = P.plain(tease)
     board["brand"] = ch["brand"]
     board["post_text"] += "\n\n➕ تابع «%s»: قصة جديدة كل يوم، الساعة 7 مساءً." % ch["name"]
     board = P.check(board)

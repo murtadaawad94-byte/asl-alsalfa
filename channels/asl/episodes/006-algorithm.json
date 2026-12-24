@@ -6,90 +6,185 @@
  "title": "الكلمة التي تحكم هاتفك",
  "tease": "اسْمُ عَالِمٍ عَاشَ فِي بَغْدَاد، وَصَارَ فِي كُلِّ هَاتِف",
  "theme": "night",
- "music": "upbeat",
+ "music": "calm",
  "scenes": [
   {
-   "narration": "كُلُّ فِيدْيُو يَظْهَرُ فِي هَاتِفِكَ، وَرَاءَهُ اسْمُ عَالِمٍ عَاشَ فِي بَغْدَاد!",
-   "headline": "من هو؟",
-   "keywords": [
-    "عاش في بغداد"
-   ],
-   "template": "hero",
-   "objects": [
-    "phone"
-   ],
-   "camera": "push_in",
-   "effect": "rings"
-  },
-  {
-   "narration": "الْكَلِمَةُ هِيَ: خَوَارِزْمِيَّة. وَبِالْإِنْجِلِيزِيَّة: أَلْغُورِيذَمْ.",
-   "headline": "Algorithm",
+   "narration": "كَثِيرٌ مِمَّا تَرَاهُ فِي هَاتِفِكَ تَخْتَارُهُ خَوَارِزْمِيَّة. فَمِنْ أَيْنَ جَاءَتِ الْكَلِمَة؟",
+   "headline": "من أين جاءت كلمة خوارزمية؟",
    "keywords": [
     "خوارزمية"
    ],
-   "template": "hero",
-   "objects": [
-    "laptop"
-   ],
-   "camera": "orbit",
-   "effect": "sparkles"
+   "image": {
+    "file": "File:Livraria do Senado (22622160063).jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
   },
   {
-   "narration": "أَصْلُهَا اسْمُ الْخَوَارِزْمِيّ، الَّذِي عَمِلَ فِي بَيْتِ الْحِكْمَةِ قَبْلَ نَحْوِ أَلْفٍ وَمِئَتَيْ سَنَة.",
-   "headline": "",
+   "narration": "مِنِ اسْمِ مُحَمَّدِ بْنِ مُوسَى الْخَوَارِزْمِيّ، الَّذِي عَاشَ قَبْلَ نَحْوِ أَلْفٍ وَمِئَتَيْ سَنَة.",
+   "headline": "محمد بن موسى الخوارزمي",
    "keywords": [
     "الخوارزمي"
    ],
-   "template": "hero",
-   "objects": [
-    "book"
-   ],
-   "camera": "crane_up",
-   "effect": "none"
+   "image": {
+    "file": "File:1983 CPA 5426 (1).png",
+    "mode": "frame"
+   }
   },
   {
-   "narration": "تُرْجِمَ كِتَابُهُ فِي الْحِسَابِ إِلَى اللَّاتِينِيَّة، فَصَارَ اسْمُهُ هُنَاكَ: أَلْغُورِيتْمِي.",
-   "headline": "",
+   "narration": "وَالْخَوَارِزْمِيُّ نِسْبَةٌ إِلَى خُوَارِزْم، فِي أُوزْبَكِسْتَانَ الْيَوْم. وَقِيلَ: جَاءَ مِنْهَا أَجْدَادُه.",
+   "headline": "من خوارزم",
+   "keywords": [
+    "خوارزم"
+   ],
+   "map": {
+    "places": [
+     {
+      "name": "خوارزم",
+      "lat": 41.38,
+      "lon": 60.36
+     },
+     {
+      "name": "بغداد",
+      "lat": 33.31,
+      "lon": 44.36
+     }
+    ],
+    "route": true
+   }
+  },
+  {
+   "narration": "وَعَمِلَ فِي بَيْتِ الْحِكْمَةِ بِبَغْدَاد، أَيَّامَ الْخَلِيفَةِ الْمَأْمُون.",
+   "headline": "بيت الحكمة، بغداد",
+   "keywords": [
+    "بيت الحكمة"
+   ],
+   "image": {
+    "file": "File:Maqamat hariri.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَهُنَاكَ شَرَحَ الْأَرْقَامَ الْهِنْدِيَّة: تِسْعَةَ أَرْقَامٍ وَصِفْراً، لِكُلِّ خَانَةٍ قِيمَتُهَا.",
+   "headline": "9 أرقام وصفر",
+   "keywords": [
+    "تسعة أرقام وصفر"
+   ],
+   "image": {
+    "file": "File:EuropeanFormOfArabianDigits.png",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "ضَاعَ أَصْلُهُ الْعَرَبِيّ، وَبَقِيَتْ تَرْجَمَتُهُ اللَّاتِينِيَّة، مِنَ الْقَرْنِ الثَّانِيَ عَشَر.",
+   "headline": "ترجمة لاتينية، القرن 12",
+   "keywords": [
+    "ترجمته اللاتينية"
+   ],
+   "image": {
+    "file": "File:Dixit algorizmi.png",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَعُنْوَانُهَا يَبْدَأُ بِاسْمِهِ: أَلْغُورِيتْمِي، وَمِنْهُ أَلْغُورِيسْمُوس، أَيِ: الْحِسَابُ الْعَشْرِيّ.",
+   "headline": "Algoritmi",
    "keywords": [
     "ألغوريتمي"
    ],
-   "template": "versus",
-   "objects": [
-    "book",
-    "letter:A"
-   ],
-   "camera": "drift",
-   "effect": "none"
+   "image": {
+    "file": "File:Houghton Typ 520.03.736 - Margarita philosophica.jpg",
+    "mode": "fill",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "move": "in"
+   }
   },
   {
-   "narration": "وَلَيْسَ هَذَا فَقَط، فَكَلِمَةُ الْجَبْرِ جَاءَتْ مِنْ عُنْوَانِ كِتَابٍ آخَرَ لَه.",
+   "narration": "ثُمَّ تَغَيَّرَ شَكْلُهَا فِي الْقَرْنِ السَّابِعَ عَشَر، تَأَثُّراً بِأَرِيثْمُوس الْيُونَانِيَّة، أَيْ: عَدَد.",
+   "headline": "Arithmos = عدد",
+   "keywords": [
+    "أريثموس"
+   ],
+   "image": {
+    "file": "File:Adam riesen.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَصَارَتْ تَعْنِي: خُطُوَاتٍ مُحَدَّدَةً لِحَلِّ مَسْأَلَة.",
+   "headline": "Algorithm",
+   "keywords": [
+    "خطوات محددة"
+   ],
+   "image": {
+    "file": "File:Diagram for the computation of Bernoulli numbers.jpg",
+    "mode": "fill",
+    "focus": [
+     0.4,
+     0.5
+    ],
+    "move": "right"
+   }
+  },
+  {
+   "narration": "وَمِنْ عُنْوَانِ كِتَابِهِ الْجَبْرِ وَالْمُقَابَلَة، جَاءَتْ كَلِمَةُ أَلْجِبْرَا.",
    "headline": "الجبر = Algebra",
    "keywords": [
-    "الجبر"
+    "ألجبرا"
    ],
-   "template": "swarm",
-   "objects": [
-    "book",
-    "letter:X"
+   "image": {
+    "file": "File:Bodleian MS. Huntington 214 roll332 frame36.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "إِذَنْ: عَالِمٌ عَمِلَ فِي بَغْدَاد، صَارَ اسْمُهُ فِي كُلِّ هَاتِف.",
+   "headline": "من بغداد إلى هاتفك",
+   "keywords": [
+    "في كل هاتف"
    ],
-   "camera": "pull_out",
-   "effect": "none"
+   "image": {
+    "file": "File:Wikipedia homepage on a large Android phone, 2015-04-16.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "out"
+   }
   }
  ],
- "post_text": "ما أكثر شيء تعرضه لك الخوارزمية؟ اعترف 😅👇",
+ "post_text": "كلمة نسمعها كل يوم، وأصلها اسم عالم عمل في بغداد. هل كنت تعرف؟ 👇",
  "hashtags": [
   "الخوارزمي",
-  "بغداد",
+  "خوارزمية",
   "بيت_الحكمة",
-  "أصل_الكلمات",
-  "معلومة"
+  "بغداد",
+  "أصل_الكلمات"
  ],
  "sources": [
-  "https://findanexpert.unimelb.edu.au/news/81898-why-are-algorithms-called-algorithms",
-  "https://www.wikipedia.org/wiki/Kharazmi"
+  "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
+  "https://en.wikipedia.org/wiki/Algorism",
+  "https://www.npr.org/2026/06/11/nx-s1-5848013/algorithm-word-week-etymology"
  ],
  "names": [
-  "ألغوريذم",
-  "ألغوريتمي"
+  "الخوارزمي",
+  "خوارزم",
+  "خوارزمية",
+  "أوزبكستان",
+  "المأمون",
+  "ألغوريتمي",
+  "ألغوريسموس",
+  "أريثموس",
+  "ألجبرا",
+  "Algoritmi",
+  "Algorismus",
+  "Arithmos",
+  "Algebra"
  ]
 }

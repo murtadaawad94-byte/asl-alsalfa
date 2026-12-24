@@ -1,0 +1,47 @@
+name: Claude preview (work branch only, nothing is posted)
+
+# Runs only on the branch claude-preview, which Claude uses while preparing episodes and the look.
+# It makes contact sheets of photos and silent test videos, and keeps them for 3 days. It never posts.
+on:
+  push:
+    branches: [claude-preview]
+
+permissions:
+  contents: write # to push the results to the branch claude-preview-out
+
+concurrency: claude-preview
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          sudo apt-get install -y -qq libraqm0 libfribidi0 >/dev/null
+          pip install -q -r requirements.txt
+          mkdir -p preview-out
+      - name: Find pictures
+        if: hashFiles('preview/queries.json') != ''
+        timeout-minutes: 40
+        run: python tools/find_pictures.py preview/queries.json preview-out/pictures
+      - name: Silent test videos
+        if: hashFiles('preview/episodes.txt') != ''
+        run: |
+          for n in $(cat preview/episodes.txt); do
+            python auto.py make --number "$n" --silent 2>&1 | tee "preview-out/$n.log"
+            cp output/video.mp4 "preview-out/$n.mp4"; cp output/post.txt "preview-out/$n.txt"
+          done
+      - name: Keep the results on the branch claude-preview-out
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd preview-out
+          git init -q -b claude-preview-out
+          git add -A
+          git -c user.name=asl-alsalfa -c user.email=asl-alsalfa@users.noreply.github.com commit -q -m "Preview $GITHUB_RUN_ID"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" claude-preview-out

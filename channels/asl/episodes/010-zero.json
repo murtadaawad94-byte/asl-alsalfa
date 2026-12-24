@@ -15,25 +15,25 @@
    "keywords": [
     "كلمة عربية واحدة"
    ],
-   "template": "hero",
-   "objects": [
-    "number:0"
-   ],
-   "camera": "push_in",
-   "effect": "rings"
+   "image": {
+    "file": "File:EuropeanFormOfArabianDigits.png",
+    "mode": "frame"
+   }
   },
   {
-   "narration": "وَمِنْ أَقْدَمِ مَا يُشْبِهُهُ، عَلَامَةٌ بَابِلِيَّةٌ فِي الْعِرَاقِ الْقَدِيم، تَمْلَأُ الْخَانَةَ الْفَارِغَةَ بَيْنَ الْأَرْقَام، لَكِنَّهَا لَمْ تَكُنْ عَدَداً.",
+   "narration": "وَمِنْ أَقْدَمِ مَا يُشْبِهُه، عَلَامَةٌ بَابِلِيَّةٌ فِي الْعِرَاقِ الْقَدِيم، تَمْلَأُ الْخَانَةَ الْفَارِغَة، لَكِنَّهَا لَمْ تَكُنْ عَدَداً.",
    "headline": "علامة بابلية",
    "keywords": [
     "علامة بابلية"
    ],
-   "template": "hero",
-   "objects": [
-    "tablet"
-   ],
-   "camera": "orbit",
-   "effect": "none"
+   "image": {
+    "file": "File:Clay tablet, mathematical, geometric-algebraic, similar to the Pythagorean theorem. From Tell al-Dhabba'i, Iraq. 2003-1595 BCE. Iraq Museum.jpg",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "move": "in"
+   }
   },
   {
    "narration": "أَمَّا الصِّفْرُ عَدَداً، فَظَهَرَ فِي الْهِنْد، وَوَضَعَ بْرَاهْمَاغُوبْتَا قَوَاعِدَهُ فِي الْقَرْنِ السَّابِعِ الْمِيلَادِيّ.",
@@ -41,14 +41,29 @@
    "keywords": [
     "براهماغوبتا"
    ],
-   "template": "versus",
-   "objects": [
-    "tablet",
-    "number:0"
+   "image": {
+    "file": "File:876 CE monolithic rock Chaturbhuj Hindu Temple Gwalior Fort, Zero Inscription.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "وَمِنْهَا: أَنَّ الْعَدَدَ نَاقِصَ نَفْسِهِ يُسَاوِي صِفْراً.",
+   "headline": "عدد ناقص نفسه = 0",
+   "keywords": [
+    "ناقص نفسه"
    ],
-   "camera": "drift",
-   "effect": "sparkles",
-   "winner": 1
+   "image": {
+    "file": "File:876 CE monolithic rock Chaturbhuj Hindu Temple Gwalior Fort, Zero Inscription.jpg",
+    "focus": [
+     0.5,
+     0.62
+    ],
+    "move": "out"
+   }
   },
   {
    "narration": "وَاسْمُهُ بِالسَّنْسِكْرِيتِيَّة: شُونْيَا، أَيْ: فَارِغ. فَتَرْجَمَهُ الْعَرَبُ إِلَى: صِفْر.",
@@ -57,12 +72,21 @@
     "شونيا",
     "فارغ"
    ],
-   "template": "hero",
-   "objects": [
-    "water"
-   ],
-   "camera": "crane_up",
-   "effect": "bubbles"
+   "map": {
+    "places": [
+     {
+      "name": "الهند",
+      "lat": 25.0,
+      "lon": 72.25
+     },
+     {
+      "name": "بغداد",
+      "lat": 33.31,
+      "lon": 44.36
+     }
+    ],
+    "route": true
+   }
   },
   {
    "narration": "وَفِي الْعِرَاق، شَرَحَ الْخَوَارِزْمِيُّ هَذَا الْحِسَاب، وَاسْتَعْمَلَ الصِّفْرَ لِحِفْظِ الْخَانَةِ الْفَارِغَة.",
@@ -70,12 +94,10 @@
    "keywords": [
     "الخوارزمي"
    ],
-   "template": "hero",
-   "objects": [
-    "book"
-   ],
-   "camera": "orbit",
-   "effect": "none"
+   "image": {
+    "file": "File:1983 CPA 5426 (1).png",
+    "mode": "frame"
+   }
   },
   {
    "narration": "وَفِي سَنَةِ أَلْفٍ وَمِئَتَيْنِ وَاثْنَتَيْن، كَتَبَهُ الْإِيطَالِيُّ فِيبُونَاتْشِي بِاللَّاتِينِيَّة: زِيفِيرُوم.",
@@ -83,12 +105,10 @@
    "keywords": [
     "فيبوناتشي"
    ],
-   "template": "hero",
-   "objects": [
-    "letter:Z"
-   ],
-   "camera": "push_in",
-   "effect": "sparkles"
+   "image": {
+    "file": "File:Liber abbaci magliab f124r.jpg",
+    "mode": "frame"
+   }
   },
   {
    "narration": "ثُمَّ صَارَ فِي الْإِيطَالِيَّةِ زِيرُو، وَانْتَشَرَ فِي أُورُوبَّا.",
@@ -96,13 +116,10 @@
    "keywords": [
     "زيرو"
    ],
-   "template": "swarm",
-   "objects": [
-    "globe",
-    "number:0"
-   ],
-   "camera": "pull_out",
-   "effect": "none"
+   "image": {
+    "file": "File:Fibonacci5.jpg",
+    "mode": "frame"
+   }
   },
   {
    "narration": "أَمَّا سَايْفَر، فَعَنَتِ الصِّفْر، ثُمَّ أَيَّ رَقْم، ثُمَّ الشِّيفْرَة، لِأَنَّ الشِّيفْرَاتِ الْأُولَى وَضَعَتْ أَرْقَاماً مَكَانَ الْحُرُوف.",
@@ -110,12 +127,10 @@
    "keywords": [
     "الشيفرة"
    ],
-   "template": "hero",
-   "objects": [
-    "lock"
-   ],
-   "camera": "drift",
-   "effect": "none"
+   "image": {
+    "file": "File:Edward Larsson 1885 I.jpg",
+    "mode": "frame"
+   }
   },
   {
    "narration": "إِذَنْ: عَلَامَةٌ بَابِلِيَّة، وَعَدَدٌ هِنْدِيّ، وَاسْمٌ عَرَبِيٌّ طَافَ الْعَالَم.",
@@ -123,14 +138,31 @@
    "keywords": [
     "اسم عربي"
    ],
-   "template": "steps",
-   "objects": [
-    "tablet",
-    "globe",
-    "book"
-   ],
-   "camera": "pull_out",
-   "effect": "none"
+   "map": {
+    "places": [
+     {
+      "name": "بابل",
+      "lat": 32.54,
+      "lon": 44.42
+     },
+     {
+      "name": "الهند",
+      "lat": 25.0,
+      "lon": 72.25
+     },
+     {
+      "name": "بغداد",
+      "lat": 33.31,
+      "lon": 44.36
+     },
+     {
+      "name": "بيزا",
+      "lat": 43.72,
+      "lon": 10.4
+     }
+    ],
+    "route": true
+   }
   }
  ],
  "post_text": "هل كنت تعرف أن كلمة Zero أصلها عربي؟ 👇",

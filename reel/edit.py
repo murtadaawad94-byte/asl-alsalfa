@@ -1,20 +1,17 @@
-"""Puts everything together: voice, Blender render, effects, captions, sound."""
+"""Puts everything together: the checked voice, real photos and maps, captions, music and the film."""
 import hashlib
-import json
 import os
-import platform
 import shutil
-import subprocess
-import time
 
-from . import audio, captions, gemini, voice
+from . import audio, captions, film, gemini, pictures, voice
 from . import project as P
 
-CUT = 0.34  # length of a transition in seconds
-MOVES = ("smoothup", "smoothleft", "circleopen", "smoothright", "slideup", "circleclose")
-COLORS = {"saffron": ("#E2442F", "#1C2A33"), "night": ("#FF6B4A", "#0B171B"), "coral": ("#21406B", "#1B2440"),
-          "mint": ("#2B4C7E", "#1E2D2F"), "sky": ("#E83F60", "#1B2A41"),
-          "clinic": ("#1F6F8B", "#17323D"), "playroom": ("#3E7BD6", "#2A2550")}  # headline box, caption outline
+WHEN = "قصة حقيقية جديدة كل يوم، الساعة 7 مساءً"
+
+
+def slot(v, last=False):
+    """Seconds on screen for a scene with this voice: a breath before, the voice, a breath after."""
+    return max(0.22 + len(v) / audio.SR + (1.4 if last else 0.25), 2.0)
 
 
 def read_aloud(api, text, lang, style, path, cfg, names=()):
@@ -68,39 +65,9 @@ def get_voices(folder, board, cfg):
     return out, generated
 
 
-def run_blender(cfg, job, build):
-    path = os.path.join(build, "job.json")
-    P.save_json(path, job)
-    cmd = P.find_blender(cfg) + [os.path.join(P.ROOT, "blender", "render.py"), "--", path]
-    started, tail, first = time.time(), [], None
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
-    for line in p.stdout:
-        if line.startswith("REEL "):
-            done, total = map(int, line.split()[1:])
-            first = first or (time.time(), done)
-            if done > first[1]:
-                left = (time.time() - first[0]) / (done - first[1]) * (total - done)
-                print("\r  frame %d of %d, about %d min %02d s left   " % (done, total, left // 60, left % 60), end="", flush=True)
-        else:
-            tail = (tail + [line.rstrip()])[-25:]
-    p.wait()
-    print("\r  rendered in %d min %02d s%s" % (*divmod(int(time.time() - started), 60), " " * 30))
-    if p.returncode:
-        raise P.Problem("Blender stopped with an error:\n  " + "\n  ".join(tail))
-
-
-def choose_engine(cfg):
-    e = cfg.get("engine", "auto").lower()
-    if e in ("eevee", "cycles"):
-        return e
-    # Eevee needs a screen on Linux, Cycles does not
-    headless = platform.system() == "Linux" and not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
-    return "cycles" if headless else "eevee"
-
-
 def length(voices):
     """Seconds of video for these voices, the same way make() lays them out."""
-    return sum(max(0.22 + len(v) / audio.SR + (1.0 if i == len(voices) - 1 else 0.22), 2.0) for i, v in enumerate(voices))
+    return sum(slot(v, i == len(voices) - 1) for i, v in enumerate(voices))
 
 
 def fit(voices, limit, most=1.15):
@@ -122,108 +89,79 @@ def fit(voices, limit, most=1.15):
     return voices
 
 
-def make(folder, quality="draft", cfg=None, only=None):
-    """Builds the video. `only` renders a few still pictures instead."""
+def make(folder, quality="final", cfg=None):
+    """Builds the video in the documentary style and returns its path."""
     cfg = cfg or P.load_config()
     folder = os.path.abspath(folder)
     board = P.load_board(folder)
-    q, engine, build = P.QUALITY[quality], choose_engine(cfg), os.path.join(folder, "build")
+    build = os.path.join(folder, "build")
     os.makedirs(build, exist_ok=True)
-    fps, scenes = q["fps"], board["scenes"]
+    scenes = board["scenes"]
+    end_card = bool(scenes[-1].get("end_card"))
 
-    print("1/3  Voice")
+    print("1/4  Voice")
     voices, generated = get_voices(folder, board, cfg)
     voices = fit(voices, float(cfg.get("max_seconds") or 0))
     board["voice_generated"] = generated
-    P.save_json(os.path.join(build, "result.json"), {"voice_generated": generated})
 
-    # every scene lasts as long as its voice, plus a short breath
-    cut, clips, plan, at = round(CUT * fps), [], [], 0
+    plan, slots, at = [], [], 0.0
     for i, (s, v) in enumerate(zip(scenes, voices)):
-        last = i == len(scenes) - 1
-        slot = max(round((0.22 + len(v) / audio.SR + (1.0 if last else 0.22)) * fps), round(2.0 * fps))
-        frames = slot if last else slot + cut
-        plan.append((s, at / fps + 0.22, v, at / fps, (at + slot) / fps))
-        if s["template"] in ("chart", "count"):
-            s["beats"] = [round(b + 0.2, 2) for b in captions.beats(s, v, board.get("language", "en")) or []]
-        files = {n: os.path.getmtime(p) for n, p in P.custom_models().items() if n in s["objects"]}
-        mark = hashlib.sha1(json.dumps([s["template"], s["objects"], s.get("values"), s.get("value_labels"), s["winner"],
-                                        s["camera"], s["effect"], board["theme"], i % 2, frames, engine, q, files] + [s.get("count"), s.get("beats")],
-                                       sort_keys=True).encode()).hexdigest()[:10]
-        d = os.path.join(build, "frames", "%02d_%s" % (i + 1, mark))
-        clips.append(dict(index=i, scene=s, frames=frames, dir=d, blend=os.path.join(build, "scene_%02d.blend" % (i + 1))))
-        at += slot
-    seconds = at / fps
-    font = os.path.join(P.ROOT, "assets", "fonts", "Vazirmatn-ExtraBold.ttf")
+        d = slot(v, i == len(scenes) - 1)
+        plan.append((s, at + 0.22, v, at, at + d))
+        slots.append((at, at + d))
+        at += d
+    seconds = at
 
-    print("2/3  Blender (%s, %s, %.0f seconds of video)" % (engine, quality, seconds))
-    keep = {os.path.basename(c["dir"]) for c in clips}
-    root = os.path.join(build, "frames")
-    for old in os.listdir(root) if os.path.isdir(root) else []:
-        if old not in keep and not only:
-            shutil.rmtree(os.path.join(root, old), ignore_errors=True)
-    todo = []
-    for c in clips:
-        os.makedirs(c["dir"], exist_ok=True)
-        have = [f for f in os.listdir(c["dir"]) if f[0].isdigit()]
-        for f in have:  # a file cut off by a crash is empty
-            if os.path.getsize(os.path.join(c["dir"], f)) == 0:
-                os.remove(os.path.join(c["dir"], f))
-                have = []
-        if only or len(have) < c["frames"]:
-            todo.append(c)
-    if todo:
-        run_blender(cfg, dict(clips=todo, theme=board["theme"], fps=fps, width=q["width"], height=q["height"],
-                              engine=engine, samples=q["samples"][engine == "cycles"], raytracing=q["raytracing"],
-                              motion_blur=q["motion_blur"], models=P.custom_models(), font=font,
-                              save_blend=cfg.get("save_blend_files", True), only_frames=only), build)
-    else:
-        print("  nothing changed, using the frames from last time")
-    if only:
-        return [os.path.join(c["dir"], "still_%03d.jpg" % round(f * 100)) for c in clips for f in only]
+    print("2/4  Pictures")
+    found = []
+    for i, s in enumerate(scenes):
+        if s.get("map") or s.get("end_card") or not s.get("image"):
+            found.append(None)
+            continue
+        got = pictures.fetch(s["image"], os.path.join(build, "pictures"))
+        if got:
+            print("  scene %d: %s" % (i + 1, got["title"]))
+        found.append(got)
+    missing = [i + 1 for i, (s, g) in enumerate(zip(scenes, found)) if s.get("image") and not g]
+    if len(missing) > len(scenes) // 3:
+        raise P.Problem("Pictures could not be downloaded for scenes %s, so the video was not made. "
+                        "Wikimedia Commons may be down; the next try usually works." % ", ".join(map(str, missing)))
 
-    print("3/3  Effects, captions and sound")
+    print("3/4  Sound and captions")
     cues = []
-    for (s, say, v, a, b) in plan:
-        if a:
-            cues.append((a - 0.12, "whoosh"))
-        cues.append((a + (0.3 if a else 0.12), "pop"))
-        if s["template"] == "reveal":
-            cues.append((a + min(0.9, (b - a) * 0.28), "shimmer"))
-        elif s["template"] == "versus" and s["winner"] >= 0:
-            cues.append((a + (b - a + CUT) * 0.5, "pop"))
-    audio.mix([(p[1], p[2]) for p in plan], cues, seconds, board["music"], cfg.get("music_volume", 1.0),
+    for i, (s, say, v, a, b) in enumerate(plan):
+        if i:
+            cues.append((a - 0.3, "swish"))
+        head = s.get("headline") or ""
+        if film.NUMBER.search(head) and len(head.split()) <= 3 and not s.get("end_card"):
+            cues.append((a + 0.22, "hit"))
+    if end_card:
+        cues.append((plan[-1][3] - 1.25, "riser"))
+    audio.mix([(p[1], p[2]) for p in plan], cues, seconds, "documentary", cfg.get("music_volume", 1.0),
               os.path.join(build, "sound.wav"))
-    captions.write_ass(os.path.join(build, "captions.ass"), plan, *COLORS[board["theme"]], board.get("brand", ""))
-    os.makedirs(os.path.join(build, "fonts"), exist_ok=True)
-    shutil.copy(font, os.path.join(build, "fonts"))
+    ass = os.path.join(build, "captions.ass")
+    captions.write_ass(ass, plan, skip_last=end_card)
+    fonts = os.path.join(build, "fonts")
+    os.makedirs(fonts, exist_ok=True)
+    shutil.copy(os.path.join(P.ROOT, "assets", "fonts", "Vazirmatn-ExtraBold.ttf"), fonts)
 
-    cmd = [P.find_ffmpeg(), "-y", "-v", "error"]
-    for c in clips:
-        cmd += ["-framerate", str(fps), "-start_number", "1", "-i", os.path.relpath(c["dir"], build).replace("\\", "/") + "/%04d.jpg"]
-    cmd += ["-i", "sound.wav"]
-    g = ["[%d:v]format=gbrp,settb=1/%d,setpts=N[v%d]" % (i, fps, i) for i in range(len(clips))]
-    name = "v0"
-    for i in range(1, len(clips)):
-        g.append("[%s][v%d]xfade=transition=%s:duration=%.4f:offset=%.4f[x%d]"
-                 % (name, i, MOVES[(i - 1) % len(MOVES)], cut / fps, plan[i][3], i))
-        name = "x%d" % i
-    size = "scale=1080:1920:flags=lanczos," if q["width"] != 1080 else ""
-    g.append("[%s]%ssplit[a][b]" % (name, size))
-    # glow: the bright parts are blurred and added back
-    hot = "'clip((val-205)*3,0,255)'"
-    g.append("[b]scale=270:480,lutrgb=r=%s:g=%s:b=%s,gblur=sigma=9,scale=1080:1920:flags=bilinear,format=gbrp[glow]" % (hot, hot, hot))
-    g.append("[a][glow]blend=all_mode=screen:all_opacity=0.32,lutrgb=r='clip(val*1.06,0,255)':g='clip(val*1.06,0,255)':b='clip(val*1.06,0,255)',noise=alls=2:allf=t,"
-             "ass=captions.ass:fontsdir=fonts,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[out]")
-    out = os.path.join(folder, "video_%s.mp4" % quality)
-    cmd += ["-filter_complex", ";".join(g), "-map", "[out]", "-map", "%d:a" % len(clips),
-            "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:v", "libx264", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M", "-preset", "medium",
-            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", "%.3f" % seconds, os.path.abspath(out)]
-    r = subprocess.run(cmd, cwd=build, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if r.returncode:
-        raise P.Problem("ffmpeg stopped with an error:\n  " + r.stderr[-1200:])
+    print("4/4  Film (%.0f seconds)" % seconds)
+    parts = film.build(board, slots, found, board.get("next_tease", ""), WHEN)
+    out = os.path.join(folder, "video.mp4")
+    film.render(parts, slots, seconds, os.path.join(build, "sound.wav"), ass, fonts, out, board.get("brand", ""))
+
+    credits = []
+    for g in found:
+        if g and g["credit"] not in credits:
+            credits.append(g["credit"])
+    P.save_json(os.path.join(build, "result.json"), {"voice_generated": generated, "seconds": round(seconds, 1),
+                                                      "pictures": [g["page"] for g in found if g]})
     with open(os.path.join(folder, "post.txt"), "w", encoding="utf-8") as f:
         tags = " ".join("#" + t.lstrip("#").replace(" ", "_") for t in board.get("hashtags", []))
-        f.write(board.get("post_text", board.get("title", "")) + "\n\n" + tags + "\n")
+        text = board.get("post_text", board.get("title", "")) + "\n\n" + tags + "\n"
+        if credits:
+            text += "\n📷 الصور: " + "؛ ".join(credits)
+        if any(s.get("map") for s in scenes):
+            text += "\n🗺️ الخرائط: Natural Earth"
+        f.write(text.strip() + "\n")
     return out

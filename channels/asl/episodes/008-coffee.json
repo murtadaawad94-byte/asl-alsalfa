@@ -6,7 +6,7 @@
  "title": "الكلمة العربية التي يشربها العالم",
  "tease": "كَيْفَ طَافَتْ كَلِمَةُ قَهْوَةٍ الْعَالَمَ كُلَّه",
  "theme": "coral",
- "music": "upbeat",
+ "music": "calm",
  "scenes": [
   {
    "narration": "كُوفِي، وَكَافِيه، وَكَاهْفِه... كُلُّهَا تَعُودُ إِلَى كَلِمَةٍ عَرَبِيَّةٍ وَاحِدَة: قَهْوَة.",
@@ -14,12 +14,14 @@
    "keywords": [
     "كلمة عربية واحدة"
    ],
-   "template": "hero",
-   "objects": [
-    "coffee"
-   ],
-   "camera": "push_in",
-   "effect": "rings"
+   "image": {
+    "file": "File:Roasted arabica coffee beans Minca.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
   },
   {
    "narration": "فِي الْقَرْنِ الْخَامِسَ عَشَر، شَرِبَهَا الصُّوفِيَّةُ فِي الْيَمَن، لِيَبْقَوْا مُسْتَيْقِظِينَ فِي لَيَالِي الذِّكْر.",
@@ -27,12 +29,17 @@
    "keywords": [
     "مستيقظين"
    ],
-   "template": "hero",
-   "objects": [
-    "moon"
-   ],
-   "camera": "orbit",
-   "effect": "none"
+   "map": {
+    "places": [
+     {
+      "name": "اليمن",
+      "lat": 15.35,
+      "lon": 44.21
+     }
+    ],
+    "route": false,
+    "span": 10
+   }
   },
   {
    "narration": "وَفِي الشِّعْرِ الْقَدِيم، كَانَتْ كَلِمَةُ قَهْوَةٍ تُطْلَقُ عَلَى الْخَمْرِ أَيْضاً.",
@@ -40,12 +47,10 @@
    "keywords": [
     "الشعر القديم"
    ],
-   "template": "hero",
-   "objects": [
-    "book"
-   ],
-   "camera": "drift",
-   "effect": "none"
+   "image": {
+    "file": "File:Al-Mamun listens to a poet.jpg",
+    "mode": "frame"
+   }
   },
   {
    "narration": "ثُمَّ انْتَشَرَتِ الْمَقَاهِي فِي مَكَّةَ وَتُرْكِيَا، فِي الْقَرْنِ السَّادِسَ عَشَر.",
@@ -53,13 +58,14 @@
    "keywords": [
     "المقاهي"
    ],
-   "template": "swarm",
-   "objects": [
-    "house",
-    "coffee"
-   ],
-   "camera": "pull_out",
-   "effect": "none"
+   "image": {
+    "file": "File:V&A Turkish coffehouse.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
   },
   {
    "narration": "وَكَانَتِ السُّفُنُ تَحْمِلُ الْبُنَّ مِنْ مِينَاءِ الْمَخَا فِي الْيَمَن.",
@@ -67,13 +73,14 @@
    "keywords": [
     "المخا"
    ],
-   "template": "swarm",
-   "objects": [
-    "ship",
-    "coffee"
-   ],
-   "camera": "drift",
-   "effect": "none"
+   "image": {
+    "file": "File:Mocha1692.jpg",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "move": "right"
+   }
   },
   {
    "narration": "وَمِنِ اسْمِ الْمِينَاءِ جَاءَتْ كَلِمَةُ مُوكَا، أَيْ: قَهْوَةُ الْيَمَن.",
@@ -81,14 +88,10 @@
    "keywords": [
     "موكا"
    ],
-   "template": "versus",
-   "objects": [
-    "ship",
-    "coffee"
-   ],
-   "camera": "push_in",
-   "effect": "sparkles",
-   "winner": 1
+   "image": {
+    "file": "File:Bellin - Plan de la Ville de Moka.png",
+    "mode": "frame"
+   }
   },
   {
    "narration": "فَصَارَتْ بِالتُّرْكِيَّةِ كَاهْفِه، وَأَخَذَهَا الْهُولَنْدِيُّونَ كُوفِي، وَعَنْهُمْ أَخَذَهَا الْإِنْجِلِيز.",
@@ -97,27 +100,42 @@
     "كاهفه",
     "كوفي"
    ],
-   "template": "steps",
-   "objects": [
-    "coffee",
-    "ship",
-    "letter:C"
-   ],
-   "camera": "orbit",
-   "effect": "none"
+   "map": {
+    "places": [
+     {
+      "name": "المخا",
+      "lat": 13.32,
+      "lon": 43.25
+     },
+     {
+      "name": "إسطنبول",
+      "lat": 41.01,
+      "lon": 28.98
+     },
+     {
+      "name": "أمستردام",
+      "lat": 52.37,
+      "lon": 4.9
+     },
+     {
+      "name": "لندن",
+      "lat": 51.51,
+      "lon": -0.13
+     }
+    ],
+    "route": true
+   }
   },
   {
-   "narration": "وَفِي إِيطَالِيَا صَارَتْ كَافِيه، وَمِنْهَا أَخَذَ الْفَرَنْسِيُّونَ وَالْأَلْمَانُ اسْمَهَا.",
+   "narration": "وَفِي إِيطَالِيَا صَارَتْ كَافِيه، وَعَنْهَا أَخَذَهَا الْفَرَنْسِيُّون.",
    "headline": "Caffè",
    "keywords": [
     "كافيه"
    ],
-   "template": "hero",
-   "objects": [
-    "globe"
-   ],
-   "camera": "crane_up",
-   "effect": "none"
+   "image": {
+    "file": "File:Sala Stagioni Caffè Florian.jpg",
+    "mode": "frame"
+   }
   },
   {
    "narration": "وَبِحُلُولِ سَنَةِ أَلْفٍ وَسِتِّمِئَةٍ وَخَمْسٍ وَسَبْعِين، كَانَ فِي إِنْجِلْتِرَا أَكْثَرُ مِنْ ثَلَاثَةِ آلَافِ مَقْهًى.",
@@ -125,13 +143,25 @@
    "keywords": [
     "ثلاثة آلاف مقهى"
    ],
-   "template": "swarm",
-   "objects": [
-    "house",
-    "coffee"
+   "image": {
+    "file": "File:Interior of a London Coffee-house, 17th centuryFXD.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَسَبْعَةٌ وَثَلَاثُونَ مِنْهَا، فِي لَنْدَن، اسْمُهَا: رَأْسُ التُّرْكِيّ.",
+   "headline": "37 مقهى باسم رأس التركي",
+   "keywords": [
+    "رأس التركي"
    ],
-   "camera": "pull_out",
-   "effect": "confetti"
+   "image": {
+    "file": "File:Garraway's Coffee House.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
   },
   {
    "narration": "إِذَنْ: كَلِمَةٌ خَرَجَتْ مِنَ الْيَمَن، وَدَارَتِ الْعَالَمَ كُلَّه.",
@@ -139,12 +169,14 @@
    "keywords": [
     "دارت العالم"
    ],
-   "template": "hero",
-   "objects": [
-    "globe"
-   ],
-   "camera": "orbit",
-   "effect": "none"
+   "image": {
+    "file": "File:Dallahs.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "out"
+   }
   }
  ],
  "post_text": "كيف تحب قهوتك: سادة أم متوسطة أم حلوة؟ 👇",
@@ -159,7 +191,8 @@
   "https://daily.jstor.org/why-coffee-is-sometimes-called-mocha/",
   "https://www.folger.edu/blogs/shakespeare-and-beyond/islamic-history-of-coffee/",
   "https://mei.nus.edu.sg/wp-content/uploads/2018/02/The-Story-of-Coffee-in-the-Middle-East2.pdf",
-  "https://www.etymonline.com/word/coffee"
+  "https://www.etymonline.com/word/coffee",
+  "https://www.folger.edu/blogs/shakespeare-and-beyond/islamic-history-of-coffee/"
  ],
  "names": [
   "كوفي",
@@ -169,6 +202,8 @@
   "وكاهفه",
   "المخا",
   "موكا",
-  "الهولنديون"
+  "الهولنديون",
+  "لندن",
+  "رأس التركي"
  ]
 }

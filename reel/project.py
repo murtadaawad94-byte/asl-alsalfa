@@ -139,19 +139,20 @@ def plain(text):
 
 
 SECONDS_PER_WORD = 0.69  # the slowest reading measured on the first episodes; most read at 0.62 to 0.69
+MOVES = ("left", "right", "in", "out")
+MODES = ("auto", "fill", "frame")
 
 
 def estimate(board, call=True):
     """About how many seconds the video lasts, with the call to follow that is added at the end (12 words)."""
     words = sum(len(str(s.get("narration", "")).split()) for s in board["scenes"]) + (12 if call else 0)
     scenes = len(board["scenes"]) + (1 if call else 0)
-    return words * SECONDS_PER_WORD + scenes * 0.44 + 0.8
+    return words * SECONDS_PER_WORD + scenes * 0.47 + 1.2
 
 
 def check(board, limit=None):
     """Repairs small mistakes so that one wrong word never stops a render. With a limit in seconds, it also says
-    whether the written episode is likely to be too long."""
-    known = set(OBJECTS) | set(custom_models())
+    whether the written episode is likely to be too long, and whether every scene has a picture or a map."""
     notes = []
     if limit:
         guess = estimate(board)
@@ -159,21 +160,12 @@ def check(board, limit=None):
             notes.append("about %.0f seconds with the call to follow, more than %d: shorten the narration" % (guess, limit))
         else:
             print("  length: about %.0f seconds with the call to follow" % guess)
-
-    def pick(value, allowed, default, what):
-        if value in allowed:
-            return value
-        if value not in (None, ""):
-            notes.append("%s '%s' does not exist, using '%s'" % (what, value, default))
-        return default
-
     if not board.get("scenes"):
         raise Problem("The storyboard has no scenes.")
-    board["theme"] = pick(board.get("theme"), THEMES, "saffron", "theme")
-    board["music"] = pick(board.get("music"), MUSIC, "calm", "music")
+    board["theme"] = board.get("theme") if board.get("theme") in THEMES else "saffron"
+    board["music"] = board.get("music") if board.get("music") in MUSIC else "calm"
     for i, s in enumerate(board["scenes"]):
         where = "scene %d: " % (i + 1)
-        s.pop("beats", None)
         s["narration"] = " ".join(str(s.get("narration", "")).split())
         if not s["narration"]:
             raise Problem(where + "the narration is empty.")
@@ -182,31 +174,38 @@ def check(board, limit=None):
         s["narration"] = plain(s["narration"])  # without them, for the captions
         s["headline"] = plain(" ".join(str(s.get("headline") or "").split()))
         s["keywords"] = [plain(str(k)) for k in s.get("keywords") or []]
-        s["template"] = pick(s.get("template"), TEMPLATES, "hero", where + "template")
-        s["camera"] = pick(s.get("camera"), CAMERAS, "push_in", where + "camera")
-        s["effect"] = pick(s.get("effect"), EFFECTS, "none", where + "effect")
-        objs = [str(o) if SYMBOL.match(str(o)) else str(o).lower().replace(" ", "_") for o in s.get("objects") or []]
-        objs = [o if SYMBOL.match(o) else pick(o, known, "star", where + "object") for o in objs]
-        need, most = {"versus": (2, 2), "steps": (2, 4), "chart": (0, 1), "swarm": (1, 2)}.get(s["template"], (1, 1))
-        while len(objs) < need:
-            objs.append("star")
-        s["objects"] = objs[:most]
-        if s["template"] == "chart":
-            try:
-                s["values"] = [max(float(v), 0) for v in s.get("values") or []][:5]
-            except (TypeError, ValueError):
-                s["values"] = []
-            labels = [str(x) for x in s.get("value_labels") or []]
-            if len(s["values"]) < 2 or max(s["values"]) == 0:
-                notes.append(where + "a chart needs at least two numbers, using 'hero' instead")
-                s["template"], s["objects"] = "hero", (s["objects"] or ["star"])[:1]
+        for k in s["keywords"]:
+            if k and k not in s["narration"]:
+                notes.append(where + "keyword '%s' is not in the narration as written" % k)
+        if s.get("end_card"):
+            continue
+        img, m = s.get("image"), s.get("map")
+        if m:
+            places = m.get("places") if isinstance(m, dict) else None
+            ok = isinstance(places, list) and places and all(
+                isinstance(p, dict) and p.get("name") and isinstance(p.get("lat"), (int, float))
+                and isinstance(p.get("lon"), (int, float)) and -90 <= p["lat"] <= 90 and -180 <= p["lon"] <= 180 for p in places)
+            if not ok:
+                notes.append(where + "the map needs places, each with name, lat and lon")
+                s.pop("map")
+        elif img:
+            if isinstance(img, str):
+                img = s["image"] = {"file": img} if img.lower().startswith("file:") else {"search": img}
+            if not isinstance(img, dict) or not (img.get("file") or img.get("search")):
+                notes.append(where + "image needs a 'file' (File:....jpg on Wikimedia Commons) or a 'search'")
             else:
-                s["value_labels"] = labels if len(labels) == len(s["values"]) else ["%g" % v for v in s["values"]]
-        if s["template"] == "count":
-            n = s.get("count")
-            s["count"] = min(max(n, 1), 10) if isinstance(n, int) else 3
-        w = s.get("winner", -1)
-        s["winner"] = w if w in (0, 1) else -1
+                f = img.get("focus")
+                if f is not None and not (isinstance(f, list) and len(f) == 2 and all(isinstance(v, (int, float)) and 0 <= v <= 1 for v in f)):
+                    notes.append(where + "focus must be two numbers from 0 to 1, like [0.5, 0.4]")
+                    img.pop("focus")
+                if img.get("mode", "auto") not in MODES:
+                    notes.append(where + "mode '%s' does not exist (fill, frame)" % img["mode"])
+                    img.pop("mode")
+                if img.get("move") and img["move"] not in MOVES:
+                    notes.append(where + "move '%s' does not exist (left, right, in, out)" % img["move"])
+                    img.pop("move")
+        else:
+            notes.append(where + "no image and no map: give it a photo from Wikimedia Commons or a map")
     for n in notes:
         print("  note:", n)
     return board

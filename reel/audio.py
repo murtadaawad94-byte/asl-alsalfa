@@ -150,6 +150,87 @@ def make_music(seconds, mood, seed=3):
     return out[:int(SR * seconds)]
 
 
+def reverb(x, seconds=2.6, wet=0.32, seed=11):
+    """A large, soft room: the signal folded with a fading cloud of noise, a little different left and right."""
+    rng = np.random.default_rng(seed)
+    n = int(SR * seconds)
+    t = np.arange(n) / SR
+    out = np.zeros((len(x), 2), np.float32)
+    mono = x if x.ndim == 1 else x.mean(1)
+    size = 1 << int(np.ceil(np.log2(len(mono) + n)))
+    spec = np.fft.rfft(mono, size)
+    for ch in range(2):
+        ir = rng.normal(0, 1, n) * np.exp(-t * 6.9 / seconds)
+        ir = band(ir, 180, 7000)
+        ir /= np.sqrt((ir ** 2).sum())
+        out[:, ch] = np.fft.irfft(spec * np.fft.rfft(ir, size), size)[:len(mono)]
+    dry = x if x.ndim == 2 else np.stack([x, x], 1)
+    return dry * (1 - wet) + out * wet * 2.2
+
+
+def documentary_music(seconds, seed=5):
+    """Slow, warm and serious: a minor progression with an Iraqi colour (the C sharp of maqam Hijaz on A),
+    a low drone, soft strings and a few piano notes in a big room."""
+    rng = np.random.default_rng(seed)
+    n = int(SR * (seconds + 4))
+    out = np.zeros(n, np.float32)
+    beat = 60 / 66
+    chords = [(50, 57, 62, 65), (46, 58, 62, 65), (43, 55, 62, 67), (45, 57, 61, 64)]
+
+    def add(sound, at, gain):
+        i = int(at * SR)
+        part = sound[:max(n - i, 0)]
+        out[i:i + len(part)] += part * gain
+
+    def strings(note, dur):
+        t = np.arange(int(SR * dur)) / SR
+        s = np.zeros_like(t)
+        for h in range(1, 7):
+            for d in (0.996, 1.0, 1.004):
+                s += np.sin(2 * np.pi * hz(note) * h * d * t + rng.random() * 6.28) / h ** 1.6
+        swell = np.minimum(t / 1.8, 1) * np.minimum((dur - t) / 2.2, 1)
+        return s * swell * (1 + 0.06 * np.sin(2 * np.pi * 0.21 * t))
+
+    def piano(note):
+        t = np.arange(int(SR * 3.2)) / SR
+        f = hz(note)
+        s = sum(np.sin(2 * np.pi * f * h * t) * np.exp(-t * (1.4 + h * 0.9)) / h ** 1.3 for h in (1, 2, 3, 4))
+        return s * np.minimum(t / 0.004, 1)
+
+    t = np.arange(n) / SR
+    drone = (np.sin(2 * np.pi * hz(38) * t) + 0.4 * np.sin(2 * np.pi * hz(50) * t)) * (0.75 + 0.25 * np.sin(2 * np.pi * t / 17))
+    out += drone.astype(np.float32) * 0.22
+    at, k = 0.0, 0
+    bar = beat * 8
+    while at < seconds + 1:
+        chord = chords[k % 4]
+        for j, note in enumerate(chord):
+            add(strings(note, bar + 2.4), at, 0.05 if j else 0.07)
+        for e in range(8):
+            if rng.random() < (0.55 if k else 0.25):
+                note = chord[1 + (e + k) % 3] + 12 * (1 + (e % 3 == 0))
+                add(piano(note), at + e * beat + rng.normal(0, 0.012), 0.11)
+        at, k = at + bar, k + 1
+    out = band(out, 45, 9000)
+    return reverb(out[:int(SR * seconds)], 3.2, 0.38)
+
+
+def hit():
+    """A deep, soft boom under a big number."""
+    t = np.arange(int(SR * 1.8)) / SR
+    boom = np.sin(2 * np.pi * (38 * t + 30 * (1 - np.exp(-t * 9)) / 9)) * np.exp(-t * 3.2)
+    thump = band(np.random.default_rng(3).normal(0, 1, len(t)), 60, 400) * np.exp(-t * 18) * 0.5
+    return (boom + thump) * np.minimum(t / 0.003, 1)
+
+
+def riser(dur=1.4):
+    t = np.linspace(0, 1, int(SR * dur))
+    noise = np.random.default_rng(4).normal(0, 1, len(t))
+    s = band(noise, 900, 9000) * t ** 2.2 * 0.6
+    s += np.sin(2 * np.pi * np.cumsum(220 + 660 * t ** 2) / SR) * t ** 3 * 0.25
+    return s / np.abs(s).max()
+
+
 def whoosh(dur=0.55):
     n = int(SR * dur)
     noise, t = np.random.default_rng(1).normal(0, 1, n), np.linspace(0, 1, n)
@@ -183,7 +264,8 @@ def mix(voices, cues, seconds, mood, volume, path):
 
     for at, s in voices:
         lay(voice, s, at)
-    bank = {"whoosh": (whoosh(), .13), "pop": (pop(), .12), "shimmer": (shimmer(), .11)}
+    bank = {"whoosh": (whoosh(), .13), "pop": (pop(), .12), "shimmer": (shimmer(), .11),
+            "swish": (whoosh(0.7), .06), "hit": (hit(), .2), "riser": (riser(), .07)}
     for at, name in cues:
         lay(fx, bank[name][0], at, bank[name][1])
     own = [p for p in glob.glob(os.path.join(P.ROOT, "assets", "music", "music.*"))
@@ -193,7 +275,7 @@ def mix(voices, cues, seconds, mood, volume, path):
         song = np.tile(song, (n // len(song) + 1, 1))[:n]
         song = song * (0.11 / max(np.sqrt((song ** 2).mean()), 1e-4))
     else:
-        song = make_music(seconds, mood)
+        song = documentary_music(seconds) if mood == "documentary" else make_music(seconds, mood)
         song = song * (0.11 / np.sqrt((song ** 2).mean()))
     # music steps back while someone is speaking
     env = (loudness(voice, 0.02) > 0.012).astype(np.float32)

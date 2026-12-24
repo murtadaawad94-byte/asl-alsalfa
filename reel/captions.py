@@ -109,11 +109,9 @@ def clean(p):
     return re.sub(r"[،؛.,;:…]+$", "", p).replace("{", "(").replace("}", ")").replace("\\", "/")
 
 
-def write_ass(path, scenes, accent, dark, brand=""):
-    """scenes: [(scene, voice start, voice samples, scene start, scene end)]"""
-    def color(h):
-        h = h.lstrip("#")
-        return "&H00%s%s%s" % (h[4:6], h[2:4], h[0:2])
+def write_ass(path, scenes, skip_last=False):
+    """Captions that follow the voice, in the documentary style: white, with the key words in gold.
+    scenes: [(scene, voice start, voice samples, scene start, scene end)]. Titles are drawn by film.py."""
     head = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -123,29 +121,25 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Say,Vazirmatn ExtraBold,126,&H00FFFFFF,&H00FFFFFF,%(dark)s,&H96000000,0,0,0,0,100,100,0,0,1,9,3,5,110,110,0,-1
-Style: Key,Vazirmatn ExtraBold,140,&H0040CCFF,&H00FFFFFF,%(dark)s,&H96000000,0,0,0,0,100,100,0,0,1,9,3,5,110,110,0,-1
-Style: Head,Vazirmatn ExtraBold,112,&H00FFFFFF,&H00FFFFFF,%(accent)s,&H00000000,0,0,0,0,100,100,0,0,3,26,0,5,100,100,0,-1
-Style: Brand,Vazirmatn ExtraBold,70,&H00FFFFFF,&H00FFFFFF,%(dark)s,&H96000000,0,0,0,0,100,100,0,0,1,5,0,5,100,100,0,-1
+Style: Say,Vazirmatn ExtraBold,82,&H00FFFFFF,&H00FFFFFF,&H50101010,&H8C000000,0,0,0,0,100,100,0,0,1,3.5,4,5,90,90,0,-1
+Style: Key,Vazirmatn ExtraBold,86,&H0052BAEC,&H00FFFFFF,&H50101010,&H8C000000,0,0,0,0,100,100,0,0,1,3.5,4,5,90,90,0,-1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-""" % dict(accent=color(accent), dark=color(dark))
+"""
     rows = []
 
     def line(a, b, style, effect, text):
         rows.append("Dialogue: 0,%s,%s,%s,,0,0,0,,{%s}%s" % (stamp(a), stamp(b), style, effect, text))
 
-    if brand:
-        line(0, scenes[-1][4], "Brand", r"\pos(540,140)", clean(brand))
-    for scene, at, voice, start, end in scenes:
+    for n, (scene, at, voice, start, end) in enumerate(scenes):
+        if skip_last and n == len(scenes) - 1:
+            break
         items = timing(scene, voice)
         for i, (a, b, p) in enumerate(items):
             b = items[i + 1][0] if i + 1 < len(items) else min(b + 0.3, end - at)
             hot = any(k and k.strip(BREAK) in p for k in scene["keywords"]) or bool(re.search(r"\d", p))
             line(at + a, at + b, "Key" if hot else "Say",
-                 r"\pos(540,1450)\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)", clean(p))
-        if scene["headline"]:
-            line(start + 0.12, end - 0.1, "Head", r"\fad(120,120)\move(540,200,540,265,0,180)", clean(scene["headline"]).replace("\u064b", ""))  # this mark breaks the coloured box
+                 r"\pos(540,1470)\fad(70,40)\fscx96\fscy96\t(0,140,\fscx100\fscy100)", clean(p))
     with open(path, "w", encoding="utf-8") as f:
         f.write(head + "\n".join(rows) + "\n")

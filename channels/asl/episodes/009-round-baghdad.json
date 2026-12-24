@@ -9,17 +9,19 @@
  "music": "calm",
  "scenes": [
   {
-   "narration": "قَبْلَ أَكْثَرَ مِنْ أَلْفٍ وَمِئَتَيْ سَنَة، بُنِيَتْ بَغْدَادُ عَلَى شَكْلِ دَائِرَة!",
+   "narration": "هَلْ تَعْلَمُ أَنَّ بَغْدَادَ بُنِيَتْ أَوَّلَ مَرَّةٍ عَلَى شَكْلِ دَائِرَة؟",
    "headline": "بغداد المدورة",
    "keywords": [
     "شكل دائرة"
    ],
-   "template": "hero",
-   "objects": [
-    "roundcity"
-   ],
-   "camera": "push_in",
-   "effect": "rings"
+   "image": {
+    "file": "File:Round City in the Time of Mansur (Le Strange).png",
+    "focus": [
+     0.64,
+     0.52
+    ],
+    "move": "in"
+   }
   },
   {
    "narration": "بَدَأَ الْخَلِيفَةُ الْمَنْصُورُ بِنَاءَهَا سَنَةَ سَبْعِمِئَةٍ وَاثْنَتَيْنِ وَسِتِّين، وَسَمَّاهَا مَدِينَةَ السَّلَام.",
@@ -27,12 +29,21 @@
    "keywords": [
     "مدينة السلام"
    ],
-   "template": "hero",
-   "objects": [
-    "crown"
+   "image": {
+    "file": "File:Abbāsid Caliph al-Manṣūr from the genealogy (silsilanāma), Cream of Histories (Zübdet-üt Tevarih, 1598).jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَاكْتَمَلَتْ سَنَةَ سَبْعِمِئَةٍ وَسِتٍّ وَسِتِّين، وَيُقَدَّرُ قُطْرُهَا بِنَحْوِ كِيلُومِتْرَيْن.",
+   "headline": "766، قطرها نحو 2 كم",
+   "keywords": [
+    "كيلومترين"
    ],
-   "camera": "orbit",
-   "effect": "none"
+   "image": {
+    "file": "File:Baghdad 150 to 300 AH.png",
+    "mode": "frame"
+   }
   },
   {
    "narration": "وَيُرْوَى أَنَّ مُخَطَّطَهَا رُسِمَ بِالرَّمَادِ عَلَى الْأَرْضِ قَبْلَ بِنَائِهَا.",
@@ -40,12 +51,17 @@
    "keywords": [
     "بالرماد"
    ],
-   "template": "hero",
-   "objects": [
-    "pencil"
-   ],
-   "camera": "drift",
-   "effect": "none"
+   "map": {
+    "places": [
+     {
+      "name": "بغداد",
+      "lat": 33.34,
+      "lon": 44.38
+     }
+    ],
+    "route": false,
+    "span": 5
+   }
   },
   {
    "narration": "أَحَاطَ بِهَا خَنْدَقٌ وَسُورَان، مِنَ الطُّوبِ اللَّبِنِ الْمُدَعَّمِ بِالْقَصَب.",
@@ -53,27 +69,29 @@
    "keywords": [
     "خندق وسوران"
    ],
-   "template": "swarm",
-   "objects": [
-    "roundcity",
-    "brick"
-   ],
-   "camera": "pull_out",
-   "effect": "none"
+   "image": {
+    "file": "File:Mudbricks in Palestine 2011.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
   },
   {
-   "narration": "وَلَهَا أَرْبَعَةُ أَبْوَابٍ بِأَسْمَاءِ الْجِهَاتِ الَّتِي تُوَاجِهُهَا: الْكُوفَة، وَالْبَصْرَة، وَخُرَاسَان، وَالشَّام.",
+   "narration": "وَأَبْوَابُهَا أَرْبَعَة، بِأَسْمَاءِ الْبُلْدَانِ الَّتِي تَتَّجِهُ إِلَيْهَا: الْكُوفَة، وَالْبَصْرَة، وَخُرَاسَان، وَالشَّام.",
    "headline": "4 أبواب",
    "keywords": [
-    "أربعة أبواب"
+    "الكوفة"
    ],
-   "template": "count",
-   "objects": [
-    "gate"
-   ],
-   "camera": "crane_up",
-   "effect": "none",
-   "count": 4
+   "image": {
+    "file": "File:Round City in the Time of Mansur (Le Strange).png",
+    "focus": [
+     0.64,
+     0.3
+    ],
+    "move": "right"
+   }
   },
   {
    "narration": "وَفِي الْمَرْكَزِ قَصْرُ الْخَلِيفَةِ بِقُبَّتِهِ الْخَضْرَاء، وَالْمَسْجِدُ الْجَامِع.",
@@ -81,27 +99,22 @@
    "keywords": [
     "بقبته الخضراء"
    ],
-   "template": "hero",
-   "objects": [
-    "house"
-   ],
-   "camera": "orbit",
-   "effect": "sparkles"
+   "image": {
+    "file": "File:Baghdad 150 to 300 AH.png",
+    "mode": "frame",
+    "move": "in"
+   }
   },
   {
-   "narration": "لِمَاذَا دَائِرَة؟ لَا جَوَابَ مُؤَكَّداً، وَيَرَى بَعْضُهُمْ أَنَّ أَطْرَافَهَا كُلَّهَا عَلَى بُعْدٍ وَاحِدٍ مِنَ الْمَرْكَز.",
+   "narration": "لِمَاذَا دَائِرَة؟ لَا جَوَابَ مُؤَكَّداً، وَقِيلَ: لِتَتَسَاوَى الْمَسَافَةُ مِنْ أَطْرَافِهَا إِلَى الْمَرْكَز.",
    "headline": "لماذا دائرة؟",
    "keywords": [
-    "بعد واحد"
+    "لا جواب مؤكداً"
    ],
-   "template": "versus",
-   "objects": [
-    "roundcity",
-    "star"
-   ],
-   "camera": "push_in",
-   "effect": "none",
-   "winner": 0
+   "image": {
+    "file": "File:Dirham of Abbasid caliph al-Mansur, AH 150.jpg",
+    "mode": "frame"
+   }
   },
   {
    "narration": "وَبَعْدَ نَحْوِ عَشْرِ سَنَوَات، انْتَقَلَ الْمَنْصُورُ إِلَى قَصْرِ الْخُلْدِ خَارِجَهَا.",
@@ -109,25 +122,25 @@
    "keywords": [
     "قصر الخلد"
    ],
-   "template": "hero",
-   "objects": [
-    "water"
-   ],
-   "camera": "drift",
-   "effect": "none"
+   "image": {
+    "file": "File:Le Tour du monde-04-p065.jpg",
+    "mode": "frame"
+   }
   },
   {
-   "narration": "وَالْيَوْمَ لَا يَظْهَرُ مِنْهَا أَثَرٌ فَوْقَ الْأَرْض، لَكِنَّ بَغْدَادَ مَا زَالَتْ حَيَّة.",
+   "narration": "وَالْيَوْمَ لَمْ يَبْقَ مِنْهَا أَثَر، لَكِنَّ بَغْدَادَ مَا زَالَتْ حَيَّة.",
    "headline": "",
    "keywords": [
     "ما زالت حية"
    ],
-   "template": "hero",
-   "objects": [
-    "moon"
-   ],
-   "camera": "crane_up",
-   "effect": "none"
+   "image": {
+    "file": "File:Haifa street, as seen from the medical city hospital across the tigres.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
   },
   {
    "narration": "إِذَنْ: مَدِينَةٌ مُدَوَّرَة، فِي قَلْبِهَا قَصْرُ الْخِلَافَة.",
@@ -135,14 +148,14 @@
    "keywords": [
     "مدينة مدورة"
    ],
-   "template": "steps",
-   "objects": [
-    "pencil",
-    "roundcity",
-    "crown"
-   ],
-   "camera": "pull_out",
-   "effect": "none"
+   "image": {
+    "file": "File:Round City in the Time of Mansur (Le Strange).png",
+    "focus": [
+     0.64,
+     0.52
+    ],
+    "move": "out"
+   }
   }
  ],
  "post_text": "من أي مدينة تتابعنا؟ 👇",
@@ -160,6 +173,7 @@
  ],
  "names": [
   "خراسان",
-  "الخلد"
+  "الخلد",
+  "كيلومترين"
  ]
 }
