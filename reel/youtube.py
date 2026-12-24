@@ -1,8 +1,11 @@
 """Uploads a finished video to YouTube with the official YouTube Data API.
 
 The keys are read from the environment (on GitHub: Settings > Secrets and variables > Actions):
-    YT_CLIENT_ID, YT_CLIENT_SECRET   the OAuth client ("Desktop app") from console.cloud.google.com
-    YT_REFRESH_TOKEN                 made once on your computer with:  python auto.py youtube-login
+    YT_CLIENT_ID, YT_CLIENT_SECRET   the OAuth client from console.cloud.google.com
+and the permission to upload, in one of two ways:
+    the "4. Connect YouTube" workflow, done from a phone: Google's device sign-in. It keeps the permission
+        encrypted with YT_CLIENT_SECRET in a draft release that only the owner can see (YT_CONNECTION_FILE)
+    or YT_REFRESH_TOKEN, made on a computer with:  python auto.py youtube-login
 Optional: YT_PRIVACY (public, unlisted or private; public if not set).
 """
 import base64
@@ -23,18 +26,78 @@ from . import project as P
 
 KEYS = ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")
 SCOPES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"
+DEVICE_SCOPE = "https://www.googleapis.com/auth/youtube"  # the device sign-in allows only this one; it includes uploading
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
+DEVICE_URL = "https://oauth2.googleapis.com/device/code"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
+STORE_TAG, STORE_FILE = "youtube-connection", "youtube-connection.json"  # a draft release: hidden from the public
 API = "https://www.googleapis.com/youtube/v3"
 UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos"
 EDUCATION = "27"  # YouTube's category id for Education
-EXPIRED = ("YouTube refused the refresh token: it was cancelled or it expired. If your Google Cloud app is still in "
-           "'Testing', Google ends its tokens after 7 days: open Google Auth Platform > Audience and press 'Publish app'. "
-           "Then run 'python auto.py youtube-login' on your computer and replace YT_REFRESH_TOKEN on GitHub.")
+EXPIRED = ("YouTube refused the saved permission: it was cancelled or it expired. If your Google Cloud app is still in "
+           "'Testing', Google ends it after 7 days: open Google Auth Platform > Audience and press 'Publish app'. "
+           "Then run Actions > 4. Connect YouTube again (or replace YT_REFRESH_TOKEN if you use the computer way).")
+NOT_CONNECTED = ("YouTube is not connected yet. Follow the YouTube steps in the README (section يوتيوب): save YT_CLIENT_ID "
+                 "and YT_CLIENT_SECRET, then run Actions > 4. Connect YouTube from your phone.")
+
+
+def connection_file():
+    path = os.environ.get("YT_CONNECTION_FILE", "").strip()
+    return path if path and os.path.exists(path) else ""
+
+
+def missing():
+    """What is still needed before YouTube can be used, in words. Empty when everything is there."""
+    need = [k for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET") if not os.environ.get(k, "").strip()]
+    if not os.environ.get("YT_REFRESH_TOKEN", "").strip() and not connection_file():
+        need.append("the connection (Actions > 4. Connect YouTube)")
+    return need
 
 
 def ready():
-    return all(os.environ.get(k, "").strip() for k in KEYS)
+    return not missing()
+
+
+def _box():
+    """The lock for the saved permission. Its key comes from YT_CLIENT_SECRET, which only GitHub's secrets hold."""
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+    key = HKDF(algorithm=hashes.SHA256(), length=32, salt=b"asl-alsalfa youtube connection v1",
+               info=b"refresh token").derive(os.environ["YT_CLIENT_SECRET"].strip().encode())
+    return AESGCM(key), os.environ["YT_CLIENT_ID"].strip().encode()
+
+
+def seal(token, channel, path):
+    box, client = _box()
+    nonce = secrets.token_bytes(12)
+    data = {"version": 1, "channel": channel, "saved": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
+            "nonce": base64.b64encode(nonce).decode(), "data": base64.b64encode(box.encrypt(nonce, token.encode(), client)).decode()}
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False)
+
+
+def unseal(path):
+    from cryptography.exceptions import InvalidTag
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    box, client = _box()
+    try:
+        token = box.decrypt(base64.b64decode(data["nonce"]), base64.b64decode(data["data"]), client).decode()
+    except (InvalidTag, KeyError, ValueError):
+        raise P.Problem("The saved YouTube connection does not match YT_CLIENT_ID and YT_CLIENT_SECRET (were they changed?). "
+                        "Run Actions > 4. Connect YouTube again.")
+    return secret(token)
+
+
+def refresh_token():
+    """The phone connection wins: it is the newer way, and running it again is how a broken permission is replaced."""
+    if connection_file():
+        return unseal(connection_file())
+    own = os.environ.get("YT_REFRESH_TOKEN", "").strip()
+    if own:
+        return own
+    raise P.Problem(NOT_CONNECTED)
 
 
 def secret(value):
@@ -47,7 +110,7 @@ def secret(value):
 def access_token():
     r = requests.post(TOKEN_URL, timeout=60, data={
         "client_id": os.environ["YT_CLIENT_ID"].strip(), "client_secret": os.environ["YT_CLIENT_SECRET"].strip(),
-        "refresh_token": os.environ["YT_REFRESH_TOKEN"].strip(), "grant_type": "refresh_token"})
+        "refresh_token": refresh_token(), "grant_type": "refresh_token"})
     data = r.json() if r.content else {}
     if data.get("error") == "invalid_grant":
         raise P.Problem(EXPIRED)
@@ -122,6 +185,10 @@ def upload(video, text, title="", generated_voice=False):
     state = data.get("status", {})
     if state.get("uploadStatus") in ("failed", "rejected"):
         raise P.Problem("YouTube did not accept the video: %s" % (state.get("failureReason") or state.get("rejectionReason")))
+    wanted = os.environ.get("YT_PRIVACY", "").strip() or "public"
+    if state.get("privacyStatus") and state["privacyStatus"] != wanted:
+        raise P.Problem("YouTube uploaded the video (id %s) but made it %s instead of %s. Open YouTube Studio to see why."
+                        % (data.get("id"), state["privacyStatus"], wanted))
     return data.get("id")
 
 
@@ -139,7 +206,7 @@ def progress(session, token, size):
 def check():
     """Looks at the YouTube keys without uploading anything."""
     if not ready():
-        print("YouTube: not set up (no %s)" % " or ".join(k for k in KEYS if not os.environ.get(k, "").strip()))
+        print("YouTube: NOT CONNECTED. Missing: %s. See the README, section يوتيوب." % ", ".join(missing()))
         return False
     token = access_token()
     info = requests.get("https://oauth2.googleapis.com/tokeninfo", params={"access_token": token}, timeout=60).json()
@@ -200,3 +267,83 @@ def login():
           "Name: YT_REFRESH_TOKEN\nSecret: the line below. Do not send it to anyone, and do not paste it in a chat.\n")
     print(data["refresh_token"])
     print("\nAlso save YT_CLIENT_ID and YT_CLIENT_SECRET there if you have not yet.")
+
+
+def connect_start(state_path):
+    """Step 1 of the phone sign-in: asks Google for a code and shows it. Nothing secret is shown."""
+    P.load_env()
+    cid, csecret = os.environ.get("YT_CLIENT_ID", "").strip(), os.environ.get("YT_CLIENT_SECRET", "").strip()
+    if not cid or not csecret:
+        raise P.Problem("Save YT_CLIENT_ID and YT_CLIENT_SECRET in GitHub first (README, section يوتيوب, steps 1 to 5).")
+    r = requests.post(DEVICE_URL, timeout=60, data={"client_id": cid, "scope": DEVICE_SCOPE})
+    data = r.json() if r.content else {}
+    if data.get("error") == "invalid_client" or r.status_code == 401:
+        raise P.Problem("Google does not accept this client here. In Google Cloud, Clients > Create client, the type must be "
+                        "'TVs and Limited Input devices'. Put its Client ID and secret in YT_CLIENT_ID and YT_CLIENT_SECRET.")
+    if not r.ok or "device_code" not in data:
+        raise P.Problem("Google gave no sign-in code (%s): %s. Is YouTube Data API v3 enabled in the project?"
+                        % (r.status_code, data.get("error_description") or data.get("error") or "no details"))
+    secret(data["device_code"])
+    with open(state_path, "w", encoding="utf-8") as f:
+        json.dump(data, f)
+    minutes = int(data.get("expires_in", 1800)) // 60
+    lines = ["## Your YouTube code: `%s`" % data["user_code"], "",
+             "1. On your phone open **%s**" % data["verification_url"],
+             "2. Type the code **%s** exactly (capital letters and the dash)." % data["user_code"],
+             "3. Choose the Google account of the channel, then the channel «أصل السالفة» if it asks.",
+             "4. If you see *Google hasn't verified this app*: press **Advanced**, then **Go to ...**. Press **Allow** / **Continue**.",
+             "", "Do it within %d minutes. This run waits and finishes by itself with the name of the channel." % minutes]
+    print("\n" + "=" * 50 + "\n  YOUR CODE: %s\n  open %s on your phone and type it\n" % (data["user_code"], data["verification_url"]) + "=" * 50 + "\n")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+    print("::notice title=Your YouTube code::%s at %s" % (data["user_code"], data["verification_url"]))
+
+
+def connect_finish(state_path, out_path):
+    """Step 2: waits until the owner has allowed access, then saves the permission, encrypted."""
+    P.load_env()
+    with open(state_path, encoding="utf-8") as f:
+        start = json.load(f)
+    secret(start["device_code"])
+    cid, csecret = os.environ["YT_CLIENT_ID"].strip(), os.environ["YT_CLIENT_SECRET"].strip()
+    wait, until = int(start.get("interval", 5)), time.time() + int(start.get("expires_in", 1800))
+    print("Waiting for you to allow access on google.com/device ...", flush=True)
+    while True:
+        if time.time() > until:
+            raise P.Problem("The code expired before access was allowed. Run 4. Connect YouTube again.")
+        time.sleep(wait)
+        try:
+            r = requests.post(TOKEN_URL, timeout=60, data={"client_id": cid, "client_secret": csecret, "device_code": start["device_code"],
+                                                           "grant_type": "urn:ietf:params:oauth:grant-type:device_code"})
+        except requests.RequestException:
+            continue
+        data = r.json() if r.content else {}
+        if "refresh_token" in data:
+            break
+        err = data.get("error")
+        if err == "authorization_pending":
+            continue
+        if err == "slow_down":
+            wait += 5
+            continue
+        if err == "access_denied":
+            raise P.Problem("Access was refused on the Google page. Run 4. Connect YouTube again and press Allow.")
+        if err == "invalid_client":
+            raise P.Problem("YT_CLIENT_SECRET does not belong to YT_CLIENT_ID. Copy both again from Google Cloud > Clients.")
+        raise P.Problem("Google did not connect YouTube (%s): %s" % (r.status_code, data.get("error_description") or err or "no details"))
+    refresh, access = secret(data["refresh_token"]), secret(data["access_token"])
+    r = requests.get(API + "/channels", params={"part": "snippet", "mine": "true"}, headers={"Authorization": "Bearer " + access}, timeout=60)
+    names = [c["snippet"]["title"] for c in r.json().get("items", [])] if r.ok else []
+    if r.ok and not names:
+        raise P.Problem("This Google account has no YouTube channel. Run 4. Connect YouTube again and pick the account "
+                        "(or brand account) of the channel «أصل السالفة».")
+    channel = ", ".join(names) or "(name could not be read)"
+    seal(refresh, channel, out_path)
+    print("Connected to the YouTube channel: %s" % channel)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write("## Connected to YouTube: %s\n\nIf this is not your channel, run 4. Connect YouTube again with the right account.\n" % channel)
+    return channel

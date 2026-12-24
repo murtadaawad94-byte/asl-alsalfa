@@ -4,15 +4,17 @@ name: 3. Check the keys
 on: workflow_dispatch
 
 permissions:
-  contents: read
+  contents: write # only to see the draft release that holds the YouTube connection; nothing is changed
 
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests numpy imageio-ffmpeg
+      - run: pip install -q requests numpy imageio-ffmpeg cryptography
       - name: Meta
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
@@ -26,11 +28,15 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python auto.py check --only youtube
+        run: |
+          if gh release download youtube-connection --pattern youtube-connection.json --dir "$RUNNER_TEMP" --clobber 2>/dev/null; then
+            export YT_CONNECTION_FILE="$RUNNER_TEMP/youtube-connection.json"
+          fi
+          python auto.py check --only youtube
       - name: Which keys are saved
         if: always()
         env:
           GEMINI: ${{ secrets.GEMINI_API_KEY != '' }}
           META: ${{ secrets.META_TOKEN != '' || secrets.FB_PAGE_TOKEN != '' }}
-          YOUTUBE: ${{ secrets.YT_CLIENT_ID != '' && secrets.YT_CLIENT_SECRET != '' && secrets.YT_REFRESH_TOKEN != '' }}
-        run: echo "Gemini $GEMINI, Meta $META, YouTube $YOUTUBE"
+          YOUTUBE: ${{ secrets.YT_CLIENT_ID != '' && secrets.YT_CLIENT_SECRET != '' }}
+        run: echo "Gemini $GEMINI, Meta $META, YouTube client $YOUTUBE (the connection itself is checked above)"

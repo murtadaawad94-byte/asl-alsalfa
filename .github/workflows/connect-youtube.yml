@@ -1,0 +1,40 @@
+name: 4. Connect YouTube
+
+# Run this once from your phone, after YT_CLIENT_ID and YT_CLIENT_SECRET are saved (README, section يوتيوب).
+# It shows a code: open google.com/device, type the code and allow access. No computer is needed.
+# The permission is kept encrypted (its key is YT_CLIENT_SECRET) in a draft release that the public cannot see,
+# and "2. Post today's episode" uses it every day.
+on: workflow_dispatch
+
+permissions:
+  contents: write # to keep the encrypted permission in the draft release "youtube-connection"
+
+concurrency: connect-youtube
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests numpy imageio-ffmpeg cryptography
+      - name: Your code (open google.com/device and type it)
+        run: python auto.py youtube-connect start --state "$RUNNER_TEMP/device.json"
+      - name: Waiting for you to allow access
+        timeout-minutes: 32
+        run: python auto.py youtube-connect finish --state "$RUNNER_TEMP/device.json" --out "$RUNNER_TEMP/youtube-connection.json"
+      - name: Keep the connection
+        run: |
+          gh release view youtube-connection >/dev/null 2>&1 || gh release create youtube-connection --draft \
+            --title "YouTube connection (keep as a draft, do not publish)" \
+            --notes "The encrypted permission to upload to YouTube, made by 4. Connect YouTube. Only people with access to this repository see drafts. Delete it to disconnect YouTube."
+          gh release upload youtube-connection "$RUNNER_TEMP/youtube-connection.json" --clobber
+          rm -f "$RUNNER_TEMP/youtube-connection.json" "$RUNNER_TEMP/device.json"
+      - name: Try it without uploading
+        run: |
+          gh release download youtube-connection --pattern youtube-connection.json --dir "$RUNNER_TEMP" --clobber
+          YT_CONNECTION_FILE="$RUNNER_TEMP/youtube-connection.json" python auto.py check --only youtube

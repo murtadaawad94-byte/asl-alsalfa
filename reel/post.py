@@ -136,11 +136,18 @@ def everywhere(video, text, to=("facebook", "instagram", "youtube"), generated_v
             print("meta: FAILED. %s" % (e if isinstance(e, P.Problem) else type(e).__name__))
             bad += [p for p in to if p in ("facebook", "instagram")]
             to = [p for p in to if p not in ("facebook", "instagram")]
-    need = {"facebook": ("FB_PAGE_ID", "FB_PAGE_TOKEN"), "instagram": ("IG_USER_ID", "FB_PAGE_TOKEN"), "youtube": youtube.KEYS}
+    need = {"facebook": ("FB_PAGE_ID", "FB_PAGE_TOKEN"), "instagram": ("IG_USER_ID", "FB_PAGE_TOKEN")}
     send = {"facebook": facebook, "instagram": instagram,
             "youtube": lambda video, text, generated_voice: youtube.upload(video, text, title, generated_voice)}
+    here = os.path.dirname(os.path.abspath(video))
     for place in to:
-        missing = [k for k in need[place] if not os.environ.get(k, "").strip()]
+        if place == "youtube" and not youtube.ready():
+            # not a quiet skip: the workflow opens an issue that tells the owner how to connect YouTube
+            print("youtube: NOT CONNECTED, so not posted there. Missing: %s" % ", ".join(youtube.missing()))
+            with open(os.path.join(here, "youtube-missing.txt"), "w", encoding="utf-8") as f:
+                f.write(", ".join(youtube.missing()))
+            continue
+        missing = [k for k in need.get(place, ()) if not os.environ.get(k, "").strip()]
         if missing:
             print("%s: skipped, no %s" % (place, " or ".join(missing)))
             continue
@@ -152,7 +159,7 @@ def everywhere(video, text, to=("facebook", "instagram", "youtube"), generated_v
             # never print the request itself: it can hold the token
             print("%s: FAILED. %s" % (place, e if isinstance(e, P.Problem) else type(e).__name__))
     if done:  # tells the scheduler that this episode is used up
-        with open(os.path.join(os.path.dirname(os.path.abspath(video)), "posted.txt"), "w") as f:
+        with open(os.path.join(here, "posted.txt"), "w") as f:
             f.write("\n".join(done))
     if bad:
         raise P.Problem("Not posted to: %s. Posted to: %s. To try again, post only to the one that failed."

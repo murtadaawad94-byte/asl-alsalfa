@@ -60,7 +60,16 @@ jobs:
           gh release download "$TAG" --pattern video.mp4 --pattern info.json --dir output
           gh release view "$TAG" --json body --jq .body > output/post.txt
           echo "TAG=$TAG" >> "$GITHUB_ENV"
-      - run: pip install -q requests numpy imageio-ffmpeg
+      - run: pip install -q requests numpy imageio-ffmpeg cryptography
+      - name: Get the YouTube connection
+        # made once by "4. Connect YouTube"; encrypted, in a draft release that only the owner can see
+        run: |
+          if gh release download youtube-connection --pattern youtube-connection.json --dir "$RUNNER_TEMP" --clobber 2>/dev/null; then
+            echo "YT_CONNECTION_FILE=$RUNNER_TEMP/youtube-connection.json" >> "$GITHUB_ENV"
+            echo "YouTube connection found"
+          else
+            echo "No YouTube connection from 4. Connect YouTube"
+          fi
       - name: Wait for the posting time
         if: inputs.wait
         run: python auto.py wait "$POST_AT"
@@ -96,6 +105,36 @@ jobs:
         # Posted nowhere: it stays in the queue for the next try.
         if: always() && env.TAG != ''
         run: if [ -f output/posted.txt ]; then gh release edit "$TAG" --draft=false; else echo "Not posted, kept in the queue"; fi
+      - name: Tell the owner that YouTube is not connected
+        # Facebook and Instagram went out, but YouTube was left out: say so every time, never quietly
+        if: always() && hashFiles('output/youtube-missing.txt') != ''
+        run: |
+          echo "::warning title=YouTube is not connected::Today's video went to Facebook and Instagram only. See the README, section يوتيوب."
+          T="YouTube is not connected: videos go to Facebook and Instagram only"
+          {
+            echo "Today's video ($TAG) was posted to Facebook and Instagram, but not to YouTube, because YouTube is not connected yet."
+            echo
+            echo "Missing: $(cat output/youtube-missing.txt)"
+            echo
+            echo "How to connect it from your phone (about 15 minutes, once): README, section يوتيوب."
+            echo "1. console.cloud.google.com with the Google account of the channel: new project, enable YouTube Data API v3."
+            echo "2. Google Auth Platform: Branding (app name, your email), Audience: External, then press Publish app."
+            echo "3. Clients > Create client, type: TVs and Limited Input devices. Copy the Client ID and Client secret."
+            echo "4. Here on GitHub: Settings > Secrets and variables > Actions > New repository secret: YT_CLIENT_ID and YT_CLIENT_SECRET."
+            echo "5. Actions > 4. Connect YouTube > Run workflow. Open the run: it shows a code. Open google.com/device, type the code, allow access."
+            echo
+            echo "This issue closes itself after the first video goes to YouTube."
+          } > yt-issue.md
+          gh issue list --state open --search "in:title YouTube is not connected" --json number --jq length | grep -qx 0 && \
+            gh issue create --title "$T" --body-file yt-issue.md || echo "Already reported"
+      - name: Close the YouTube issue once YouTube works
+        if: success() && hashFiles('output/youtube-missing.txt') == ''
+        run: |
+          if grep -qx youtube output/posted.txt 2>/dev/null; then
+            for n in $(gh issue list --state open --search "in:title YouTube is not connected" --json number --jq '.[].number'); do
+              gh issue close "$n" --comment "Fixed: today's video ($TAG) was uploaded to YouTube."
+            done
+          fi
       - name: Make the next one
         if: success()
         run: gh workflow run daily.yml

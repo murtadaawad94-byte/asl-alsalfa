@@ -13,8 +13,7 @@
 | `META_TOKEN` | توكن asl-poster من Meta Business. ينشر على الصفحة والانستغرام |
 | `GEMINI_API_KEY` | مفتاح من aistudio.google.com. للصوت بس، ما يكتب شي |
 | `YT_CLIENT_ID` | من Google Cloud، للنشر على يوتيوب. شوف قسم يوتيوب جوة |
-| `YT_CLIENT_SECRET` | من Google Cloud، ويا اللي فوكه |
-| `YT_REFRESH_TOKEN` | يطلع من `python auto.py youtube-login` على حاسبتك |
+| `YT_CLIENT_SECRET` | من Google Cloud، ويا اللي فوكه. بعدها شغل **4. Connect YouTube** من الموبايل |
 
 حتى تتأكد إن المفاتيح تشتغل بدون ما تنشر شي: **Actions > 3. Check the keys > Run workflow**.
 
@@ -35,18 +34,22 @@
 
 ## يوتيوب
 
-النشر على يوتيوب صار من GitHub نفسه، ما يحتاج حاسبتك تكون شغالة. تحتاج تسوي هالخطوات مرة وحدة بس (ربع ساعة تقريباً):
+النشر على يوتيوب يصير من GitHub نفسه، ويا فيسبوك وانستغرام بنفس الوقت. بس لازم تربط القناة **مرة وحدة**، وكلها تنسوى من الموبايل، ما تحتاج حاسبة (ربع ساعة تقريباً):
 
 1. افتح **console.cloud.google.com** بحساب Google مال القناة، وسوي مشروع جديد.
 2. من **APIs & Services > Library** دور على **YouTube Data API v3** ودوس **Enable**.
-3. من **Google Auth Platform**: بـ **Branding** اكتب اسم للتطبيق وإيميلك. بـ **Audience** اختار **External** وبعدين دوس **Publish app**. هذا مهم: إذا بقى على Testing، المفتاح يبطل بعد 7 أيام.
-4. من **Clients > Create client** اختار **Desktop app**، وانسخ **Client ID** و **Client secret**.
-5. على حاسبتك، بمجلد المشروع: `python auto.py youtube-login`. يطلب منك الـ ID والـ secret، ويفتح المتصفح. اختار حساب القناة ودوس Allow. إذا طلعت "Google hasn't verified this app" دوس **Advanced** وبعدين **Go to**. بالأخير يطبعلك سطر طويل: هذا `YT_REFRESH_TOKEN`.
-6. بـ GitHub، **Settings > Secrets and variables > Actions > New repository secret**، ضيف الثلاثة: `YT_CLIENT_ID` و `YT_CLIENT_SECRET` و `YT_REFRESH_TOKEN`.
-7. **Actions > 3. Check the keys > Run workflow**. لازم يطلع: `YouTube: ready to upload to` واسم قناتك.
+3. من **Google Auth Platform**: بـ **Branding** اكتب اسم للتطبيق وإيميلك. بـ **Audience** اختار **External** وبعدين دوس **Publish app**. هذا مهم: إذا بقى على Testing، الربط يبطل بعد 7 أيام.
+4. من **Clients > Create client** اختار النوع **TVs and Limited Input devices**، وانسخ **Client ID** و **Client secret**.
+5. بـ GitHub، **Settings > Secrets and variables > Actions > New repository secret**، ضيف اثنين: `YT_CLIENT_ID` و `YT_CLIENT_SECRET`.
+6. **Actions > 4. Connect YouTube > Run workflow**. افتح التشغيل: يطلعلك **كود** بأول الصفحة (أو بخطوة Your code). افتح **google.com/device**، اكتب الكود، اختار حساب القناة ودوس Allow. إذا طلعت "Google hasn't verified this app" دوس **Advanced** وبعدين **Go to**.
+7. التشغيل يخلص وحده ويكتب اسم قناتك: `Connected to YouTube`. من هسه وراح، كل فيديو ينزل على يوتيوب هم.
+
+الربط ينحفظ مشفر بإصدار مسودة اسمه `youtube-connection` بصفحة Releases، محد يشوفه غيرك. لا تنشره. إذا مسحته، ينفك الربط.
+
+إذا يوتيوب مو مربوط، الفيديو ينزل على فيسبوك وانستغرام، وتنفتح لك **issue** تكلك إن يوتيوب ما نزل، حتى ما يفوتك. تنسد وحدها أول ما ينزل فيديو على يوتيوب.
 
 إذا تريد تجرب أول فيديو مخفي: بـ **Variables** سوي متغير `YT_PRIVACY` وقيمته `unlisted`. امسحه حتى ينشر للكل.
-إذا ما حطيت مفاتيح يوتيوب، النشر على فيسبوك وانستغرام يمشي عادي ويوتيوب ينترك.
+(الطريقة القديمة من الحاسبة، `python auto.py youtube-login` ويا client نوعه Desktop app و `YT_REFRESH_TOKEN`، بعدها تشتغل.)
 
 ## صوتك الحقيقي
 

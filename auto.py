@@ -6,6 +6,7 @@
     python auto.py post                 post the video in output/ to Facebook, Instagram and YouTube
     python auto.py check                look at the keys without posting anything
     python auto.py youtube-login        once, on your computer: sign in to YouTube and get YT_REFRESH_TOKEN
+    python auto.py youtube-connect      the same from a phone; GitHub runs it in "4. Connect YouTube"
     python auto.py wait 19:00           wait until this time in Baghdad
 """
 import argparse
@@ -114,6 +115,10 @@ def main():
     sub.add_parser("wait").add_argument("clock")
     sub.add_parser("check").add_argument("--only", choices=("meta", "youtube"))
     sub.add_parser("youtube-login")
+    c = sub.add_parser("youtube-connect")
+    c.add_argument("step", choices=("start", "finish"))
+    c.add_argument("--state", required=True)
+    c.add_argument("--out")
     a = ap.parse_args()
     try:
         if a.command == "make":
@@ -128,6 +133,11 @@ def main():
                 youtube.check()
         elif a.command == "youtube-login":
             youtube.login()
+        elif a.command == "youtube-connect":
+            if a.step == "start":
+                youtube.connect_start(a.state)
+            else:
+                youtube.connect_finish(a.state, a.out or youtube.STORE_FILE)
         else:
             files = [os.path.join(OUT, f) for f in ("video.mp4", "post.txt", "info.json")]
             for f in files:
