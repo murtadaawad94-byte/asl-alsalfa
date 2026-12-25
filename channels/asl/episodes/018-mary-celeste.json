@@ -1,0 +1,169 @@
+{
+ "number": 18,
+ "language": "msa",
+ "voice_style": "a calm, low and mysterious storyteller, unhurried, almost whispering at the tense moments, every word fully pronounced",
+ "slug": "mary-celeste",
+ "topic": "The Mary Celeste, the ship found sailing with nobody on board",
+ "title": "لغز ماري سيليست",
+ "tease": "سَفِينَةٌ تُبْحِرُ بِلَا بَحَّارَة",
+ "theme": "night",
+ "music": "tense",
+ "scenes": [
+  {
+   "narration": "سَفِينَةٌ تُبْحِرُ وَحْدَهَا فِي الْمُحِيط... وَلَا أَحَدَ عَلَيْهَا.",
+   "headline": "سفينة بلا أحد",
+   "keywords": [
+    "لا أحد عليها"
+   ],
+   "image": {
+    "file": "File:Mary Celeste engraving.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "قُرْبَ جُزُرِ الْأَزُور، صَعِدَ إِلَيْهَا بَحَّارَانِ مِنْ سَفِينَةٍ مَرَّتْ بِهَا.",
+   "headline": "قرب جزر الأزور",
+   "keywords": [
+    "جزر الأزور"
+   ],
+   "map": {
+    "places": [
+     {
+      "name": "جزر الأزور",
+      "lat": 37.74,
+      "lon": -25.67
+     }
+    ],
+    "route": false
+   }
+  },
+  {
+   "narration": "الطَّعَامُ يَكْفِي سِتَّةَ أَشْهُر، وَأَغْرَاضُ الْبَحَّارَةِ فِي مَكَانِهَا.",
+   "headline": "طعام 6 أشهر",
+   "keywords": [
+    "ستة أشهر"
+   ],
+   "image": {
+    "file": "File:Lap desk of Captain Benjamin Briggs from the Mary Celeste (PEM M6557) 02.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "وَفِي الْعَنْبَر، أَلْفٌ وَسَبْعُمِئَةِ بِرْمِيلٍ مِنَ الْكُحُول.",
+   "headline": "1700 برميل",
+   "keywords": [
+    "الكحول"
+   ],
+   "anim": {
+    "kind": "count",
+    "items": [
+     {
+      "icon": "bottle",
+      "count": 1700,
+      "text": "برميل كحول"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "لَكِنَّ قَارِبَ النَّجَاةِ مَفْقُود... وَمَعَهُ أَوْرَاقُ السَّفِينَةِ وَأَدَوَاتُ الْمِلَاحَة.",
+   "headline": "قارب النجاة مفقود",
+   "keywords": [
+    "قارب النجاة"
+   ],
+   "image": {
+    "file": "File:Mary Celeste as Amazon in 1861 (cropped).jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "كَانَ عَلَى مَتْنِهَا الْقُبْطَانُ وَزَوْجَتُه، وَطِفْلَتُهُمَا ذَاتُ الْعَامَيْن، وَسَبْعَةُ بَحَّارَة.",
+   "headline": "طفلة عمرها عامان",
+   "keywords": [
+    "طفلتهما"
+   ],
+   "image": {
+    "file": "File:Lap desk of Captain Benjamin Briggs from the Mary Celeste (PEM M6557) 01.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "آخِرُ سَطْرٍ فِي دَفْتَرِهَا كُتِبَ قَبْلَ تِسْعَةِ أَيَّام... ثُمَّ لَا شَيْء.",
+   "headline": "9 أيام من الصمت",
+   "keywords": [
+    "آخر سطر"
+   ],
+   "image": {
+    "file": "File:Mary Celeste NYTimes 1873February26.png",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "مِضَخَّةُ الْمَاءِ وُجِدَتْ مَفْكُوكَة، وَفِي قَاعِ السَّفِينَةِ مَاء.",
+   "headline": "",
+   "keywords": [
+    "مضخة الماء"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "droplet",
+      "text": "مضخة مفكوكة",
+      "sub": "وماء في قاع السفينة"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "أَحَدُ التَّفْسِيرَات: ظَنَّ الْقُبْطَانُ أَنَّهَا تَغْرَق، فَهَرَبُوا بِالْقَارِب... وَالسَّفِينَةُ لَمْ تَغْرَق.",
+   "headline": "هربوا من سفينة سليمة؟",
+   "keywords": [
+    "لم تغرق"
+   ],
+   "image": {
+    "file": "File:Trombe.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَلَمْ يَرَهُمْ أَحَدٌ بَعْدَ ذَلِكَ أَبَداً.",
+   "headline": "اختفوا إلى الأبد",
+   "keywords": [
+    "أبداً"
+   ],
+   "image": {
+    "file": "File:Waves in pacifica 1.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "out"
+   }
+  }
+ ],
+ "post_text": "وجدوا سفينة ماري سيليست تبحر وحدها، والطعام والأغراض في مكانها... أين ذهبوا؟ 👇",
+ "hashtags": [
+  "رعب",
+  "غموض",
+  "قصص_حقيقية",
+  "ماري_سيليست",
+  "البحر"
+ ],
+ "names": [
+  "ماري سيليست",
+  "الأزور"
+ ],
+ "sources": [
+  "https://www.rmg.co.uk/stories/maritime-history/mystery-mary-celeste",
+  "https://www.history.com/articles/what-happened-to-the-mary-celeste"
+ ]
+}

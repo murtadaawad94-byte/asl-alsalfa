@@ -1,0 +1,180 @@
+{
+ "number": 23,
+ "language": "msa",
+ "voice_style": "a calm, low and mysterious storyteller, unhurried, almost whispering at the tense moments, every word fully pronounced",
+ "slug": "flannan-isles",
+ "topic": "The three lighthouse keepers who vanished from the Flannan Isles",
+ "title": "حراس المنارة الثلاثة",
+ "tease": "حُرَّاسُ الْمَنَارَةِ الثَّلَاثَة",
+ "theme": "night",
+ "music": "tense",
+ "scenes": [
+  {
+   "narration": "ثَلَاثَةُ رِجَالٍ عَلَى جَزِيرَةٍ صَغِيرَة... وَفِي لَيْلَةٍ، انْطَفَأَ الضَّوْء.",
+   "headline": "انطفأ الضوء",
+   "keywords": [
+    "انطفأ الضوء"
+   ],
+   "image": {
+    "file": "File:Flannan isles.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "كَانُوا حُرَّاسَ مَنَارَةٍ مَعْزُولَةٍ قُبَالَةَ سَاحِلِ سْكُوتْلَنْدَا، فِي شِتَاءِ عَامِ أَلْفٍ وَتِسْعِمِئَة.",
+   "headline": "اسكتلندا 1900",
+   "keywords": [
+    "حراس منارة"
+   ],
+   "map": {
+    "places": [
+     {
+      "name": "جزر فلانان",
+      "lat": 58.29,
+      "lon": -7.59
+     }
+    ],
+    "route": false
+   }
+  },
+  {
+   "narration": "لَاحَظَتْ سَفِينَةٌ عَابِرَةٌ أَنَّ الْمَنَارَةَ مُظْلِمَة... لَكِنَّ أَحَداً لَمْ يَأْتِ قَبْلَ أَحَدَ عَشَرَ يَوْماً.",
+   "headline": "11 يوما",
+   "keywords": [
+    "سفينة عابرة"
+   ],
+   "image": {
+    "file": "File:Admiralty Chart No 2386 Scotland N. Coast Cape Wrath to the Flannan Isles, Published 1898.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَحِينَ وَصَلَ الْحَارِسُ الْبَدِيل، وَجَدَ الْبَابَ مُغْلَقاً، وَالسَّاعَةَ مُتَوَقِّفَة.",
+   "headline": "",
+   "keywords": [
+    "الساعة متوقفة"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "clock",
+      "text": "الساعة متوقفة",
+      "sub": "والباب مغلق"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "الْمَصَابِيحُ نَظِيفَةٌ وَجَاهِزَة، وَالْمَطْبَخُ مُرَتَّب... وَلَا أَحَد.",
+   "headline": "ولا أحد",
+   "keywords": [
+    "ولا أحد"
+   ],
+   "image": {
+    "file": "File:Admiralty Chart No 3331 Flannan Isles, Published 1903.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَالتَّفْصِيلُ الْأَغْرَب: مِعْطَفُ الْمَطَرِ الثَّالِثُ مُعَلَّقٌ فِي مَكَانِه.",
+   "headline": "",
+   "keywords": [
+    "معطف المطر"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "shirt",
+      "text": "المعطف الثالث",
+      "sub": "ما زال معلقاً"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "أَحَدُهُمْ خَرَجَ بِلَا مِعْطَف، فِي عَاصِفَة... لِمَاذَا؟",
+   "headline": "لماذا؟",
+   "keywords": [
+    "بلا معطف"
+   ],
+   "image": {
+    "file": "File:Wea00800,1.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "عِنْدَ الرَّصِيف: حَدِيدٌ مَلْوِيّ، وَصَخْرَةٌ تَزِنُ أَكْثَرَ مِنْ طُنٍّ تَحَرَّكَتْ مِنْ مَكَانِهَا.",
+   "headline": "",
+   "keywords": [
+    "صخرة"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "mountain",
+      "text": "صخرة أكثر من طن",
+      "sub": "تحركت من مكانها"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "قَالَ التَّحْقِيق: مَوْجَةٌ عِمْلَاقَةٌ جَرَفَتْهُمْ إِلَى الْبَحْر.",
+   "headline": "موجة عملاقة",
+   "keywords": [
+    "موجة عملاقة"
+   ],
+   "image": {
+    "file": "File:Waves in pacifica 1.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "لَكِنَّ الْجُثَثَ لَمْ تُوجَدْ أَبَداً... وَالْعَائِلَاتُ لَا تَعْرِفُ حَتَّى الْيَوْمِ مَا حَدَث.",
+   "headline": "لم توجد الجثث",
+   "keywords": [
+    "لم توجد"
+   ],
+   "image": {
+    "file": "File:Lighthouses near Leverburgh - geograph.org.uk - 1917327.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "out"
+   }
+  }
+ ],
+ "post_text": "ثلاثة حراس اختفوا من منارة على جزيرة معزولة، ومعطف أحدهم بقي معلقا... أين ذهبوا؟ 👇",
+ "hashtags": [
+  "رعب",
+  "غموض",
+  "قصص_حقيقية",
+  "اختفاء",
+  "اسكتلندا"
+ ],
+ "names": [
+  "فلانان",
+  "اسكتلندا"
+ ],
+ "sources": [
+  "https://nrscotland.gov.uk/learning-and-events/research-guides/lighthouses/the-mystery-of-the-flannan-islands-lighthouse",
+  "https://blog.nrscotland.gov.uk/2023/12/12/flannan-isles-lighthouse-keepers-the-disappearance/",
+  "https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse"
+ ]
+}

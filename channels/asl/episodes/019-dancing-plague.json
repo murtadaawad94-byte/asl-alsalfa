@@ -1,0 +1,161 @@
+{
+ "number": 19,
+ "language": "msa",
+ "voice_style": "a calm, low and mysterious storyteller, unhurried, almost whispering at the tense moments, every word fully pronounced",
+ "slug": "dancing-plague",
+ "topic": "The dancing plague of 1518: people who danced until they collapsed",
+ "title": "طاعون الرقص",
+ "tease": "طَاعُونُ الرَّقْص",
+ "theme": "night",
+ "music": "tense",
+ "scenes": [
+  {
+   "narration": "امْرَأَةٌ بَدَأَتْ تَرْقُصُ فِي الشَّارِع... وَلَمْ تَتَوَقَّف.",
+   "headline": "رقصت ولم تتوقف",
+   "keywords": [
+    "لم تتوقف"
+   ],
+   "image": {
+    "file": "File:Dancingplague2 (alt).jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "قَبْلَ خَمْسَةِ قُرُون، فِي مَدِينَةِ سْتْرَاسْبُورْغ، فِي صَيْفٍ حَارٍّ جِدّاً.",
+   "headline": "ستراسبورغ 1518",
+   "keywords": [
+    "ستراسبورغ"
+   ],
+   "image": {
+    "file": "File:Hans Baldung Grien - Karlsruher Skizzenbuch - View of Strasbourg 04.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "رَقَصَتْ أَيَّاماً، وَقَدَمَاهَا مُتَوَرِّمَتَان، وَزَوْجُهَا يَتَوَسَّلُ إِلَيْهَا أَنْ تَتَوَقَّف.",
+   "headline": "أيام بلا توقف",
+   "keywords": [
+    "قدماها متورمتان"
+   ],
+   "image": {
+    "file": "File:Die Wallfahrt der Fallsuechtigen nach Meulebeeck.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَخِلَالَ أُسْبُوع، انْضَمَّ إِلَيْهَا أَكْثَرُ مِنْ ثَلَاثِينَ شَخْصاً.",
+   "headline": "",
+   "keywords": [
+    "ثلاثين شخصاً"
+   ],
+   "anim": {
+    "kind": "count",
+    "items": [
+     {
+      "icon": "users",
+      "count": 30,
+      "text": "أكثر من 30 خلال أسبوع"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "وَخِلَالَ شَهْر... صَارُوا أَرْبَعَمِئَةِ رَاقِص.",
+   "headline": "400",
+   "keywords": [
+    "أربعمئة"
+   ],
+   "image": {
+    "file": "File:209 Tanzwut.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "ظَنَّ الْأَطِبَّاءُ أَنَّ دَمَهُمْ حَارّ، وَأَنَّ الْعِلَاجَ هُوَ الْمَزِيدُ مِنَ الرَّقْص.",
+   "headline": "العلاج: رقص أكثر",
+   "keywords": [
+    "المزيد من الرقص"
+   ],
+   "image": {
+    "file": "File:Strasbourg Pfalz.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "فَبَنَتِ الْمَدِينَةُ مَسَارِحَ، وَاسْتَأْجَرَتْ مُوسِيقِيِّين... فَانْضَمَّ الْمَزِيدُ وَالْمَزِيد.",
+   "headline": "مسارح وموسيقى",
+   "keywords": [
+    "موسيقيين"
+   ],
+   "image": {
+    "file": "File:Hans Baldung, Commanderie Saint-Jean de Strasbourg (1).jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "وَتَقُولُ بَعْضُ الرِّوَايَات: كَانَ بَعْضُهُمْ يَمُوتُ كُلَّ يَوْمٍ مِنَ الْإِرْهَاق.",
+   "headline": "",
+   "keywords": [
+    "من الإرهاق"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "skull",
+      "text": "يموتون من الإرهاق",
+      "sub": "كما تقول بعض الروايات"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "ثُمَّ نُقِلُوا فِي عَرَبَاتٍ إِلَى مَزَارٍ فِي الْجِبَال، فَتَوَقَّفُوا عَنِ الرَّقْص.",
+   "headline": "مزار في الجبال",
+   "keywords": [
+    "مزار في الجبال"
+   ],
+   "image": {
+    "file": "File:Hans Baldung Grien - Karlsruher Skizzenbuch - View of Strasbourg 01.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَالسَّبَب؟ يُرَجِّحُ مُؤَرِّخُونَ عَدْوَى نَفْسِيَّة، بَعْدَ سَنَوَاتٍ مِنَ الْجُوعِ وَالْمَرَض.",
+   "headline": "عدوى نفسية؟",
+   "keywords": [
+    "عدوى نفسية"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "question-mark",
+      "text": "عدوى نفسية؟",
+      "sub": "بعد سنوات من الجوع والمرض"
+     }
+    ]
+   }
+  }
+ ],
+ "post_text": "في صيف 1518 بدأت امرأة ترقص في الشارع، وبعد شهر صاروا 400... ما الذي أصابهم؟ 👇",
+ "hashtags": [
+  "رعب",
+  "غموض",
+  "قصص_حقيقية",
+  "طاعون_الرقص",
+  "تاريخ_مظلم"
+ ],
+ "names": [
+  "ستراسبورغ"
+ ],
+ "sources": [
+  "https://www.nationalgeographic.com/history/article/dancing-plague-of-1518-strasbourg-choreomania",
+  "https://www.history.com/articles/what-was-the-dancing-plague-of-1518",
+  "https://publicdomainreview.org/essay/the-dancing-plague-of-1518/"
+ ]
+}

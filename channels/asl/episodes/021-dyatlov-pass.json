@@ -1,0 +1,181 @@
+{
+ "number": 21,
+ "language": "msa",
+ "voice_style": "a calm, low and mysterious storyteller, unhurried, almost whispering at the tense moments, every word fully pronounced",
+ "slug": "dyatlov-pass",
+ "topic": "The Dyatlov Pass: nine hikers who died in the snow",
+ "title": "الجبل الميت",
+ "tease": "تِسْعَةٌ مَاتُوا فِي الثَّلْج",
+ "theme": "night",
+ "music": "tense",
+ "scenes": [
+  {
+   "narration": "خَيْمَةٌ مَشْقُوقَةٌ مِنَ الدَّاخِل... وَتِسْعَةُ رَحَّالَةٍ اخْتَفَوْا فِي الثَّلْج.",
+   "headline": "تسعة اختفوا",
+   "keywords": [
+    "مشقوقة من الداخل"
+   ],
+   "image": {
+    "file": "File:Зимний Таганай.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "فِي جِبَالِ الْأُورَال، عَلَى مُنْحَدَرٍ اسْمُهُ: الْجَبَلُ الْمَيِّت.",
+   "headline": "الجبل الميت",
+   "keywords": [
+    "الجبل الميت"
+   ],
+   "map": {
+    "places": [
+     {
+      "name": "الجبل الميت",
+      "lat": 61.75,
+      "lon": 59.45
+     }
+    ],
+    "route": false
+   }
+  },
+  {
+   "narration": "كَانُوا مُتَمَرِّسِين، سَبْعَةَ رِجَالٍ وَامْرَأَتَيْن.",
+   "headline": "7 رجال وامرأتان",
+   "keywords": [
+    "متمرسين"
+   ],
+   "image": {
+    "file": "File:Фото членов тургруппы Игоря Дятлова.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "فِي اللَّيْل، شَقُّوا خَيْمَتَهُمْ وَهَرَبُوا... بِالْجَوَارِبِ أَوْ حُفَاة، فِي الصَّقِيع.",
+   "headline": "",
+   "keywords": [
+    "حفاة"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "tent",
+      "text": "شقوا الخيمة من الداخل",
+      "sub": "وهربوا حفاة"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "رَكَضُوا نَحْوَ الْغَابَة، أَكْثَرَ مِنْ كِيلُومِتْرٍ فِي الظَّلَام.",
+   "headline": "أكثر من كيلومتر",
+   "keywords": [
+    "في الظلام"
+   ],
+   "image": {
+    "file": "File:Склон и небо.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "لَمْ يَنْجُ أَحَد، وَوُجِدَتْ آخِرُ الْجُثَثِ بَعْدَ شُهُورٍ تَحْتَ الثَّلْج.",
+   "headline": "لم ينج أحد",
+   "keywords": [
+    "لم ينج أحد"
+   ],
+   "image": {
+    "file": "File:Памятник дятловцам на Михайловском кладбище.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "قَالَ التَّحْقِيقُ يَوْمَهَا: قُوَّةٌ طَبِيعِيَّةٌ قَاهِرَة... وَأُغْلِقَ الْمَلَفّ.",
+   "headline": "قوة طبيعية قاهرة",
+   "keywords": [
+    "قوة طبيعية قاهرة"
+   ],
+   "image": {
+    "file": "File:Dyatlov.Volume 1.Page 1.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَانْتَشَرَتِ الْقِصَص: تَجَارِبُ عَسْكَرِيَّة، كَائِنَاتٌ غَرِيبَة، رَجُلُ الثَّلْج.",
+   "headline": "",
+   "keywords": [
+    "رجل الثلج"
+   ],
+   "anim": {
+    "kind": "steps",
+    "items": [
+     {
+      "icon": "bomb",
+      "text": "تجارب عسكرية"
+     },
+     {
+      "icon": "ufo",
+      "text": "كائنات غريبة"
+     },
+     {
+      "icon": "paw",
+      "text": "رجل الثلج"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "وَبَعْدَ سِتِّينَ عَاماً، قَالَ عُلَمَاء: انْهِيَارٌ ثَلْجِيٌّ صَغِير، تَأَخَّرَ سَاعَات.",
+   "headline": "انهيار ثلجي؟",
+   "keywords": [
+    "انهيار ثلجي"
+   ],
+   "image": {
+    "file": "File:3d model of dyatlov pass 1.png",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَلِلْمُحَاكَاةِ اسْتَعْمَلُوا بَرْنَامَجَ فِيلْمِ الرُّسُومِ «فْرُوزِن»... وَمَعَ ذَلِكَ، كَثِيرُونَ لَمْ يَقْتَنِعُوا.",
+   "headline": "هل انتهى اللغز؟",
+   "keywords": [
+    "لم يقتنعوا"
+   ],
+   "image": {
+    "file": "File:Уральские горы - panoramio (1).jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "out"
+   }
+  }
+ ],
+ "post_text": "خيمة مشقوقة من الداخل، وتسعة هربوا حفاة في الثلج... ما الذي أخافهم؟ اكتب رأيك 👇",
+ "hashtags": [
+  "رعب",
+  "غموض",
+  "قصص_حقيقية",
+  "دياتلوف",
+  "روسيا"
+ ],
+ "names": [
+  "الأورال",
+  "فروزن",
+  "دياتلوف"
+ ],
+ "sources": [
+  "https://www.nationalgeographic.com/science/article/has-science-solved-history-greatest-adventure-mystery-dyatlov",
+  "https://www.sciencedaily.com/releases/2021/01/210129090520.htm"
+ ]
+}
