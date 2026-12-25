@@ -1,0 +1,162 @@
+{
+ "number": 17,
+ "language": "msa",
+ "voice_style": "a calm, low and mysterious storyteller, unhurried, almost whispering at the tense moments, every word fully pronounced",
+ "slug": "ur-death-pit",
+ "topic": "The Great Death Pit of Ur: 74 people buried with their queen, and how they really died",
+ "title": "حفرة الموت في أور",
+ "tease": "حُفْرَةُ الْمَوْتِ فِي أُور",
+ "theme": "night",
+ "music": "tense",
+ "scenes": [
+  {
+   "narration": "حُفْرَةٌ وَاحِدَة... فِيهَا أَرْبَعٌ وَسَبْعُونَ جُثَّةً تَلْبَسُ الذَّهَب.",
+   "headline": "74 جثة",
+   "keywords": [
+    "أربع وسبعون جثة"
+   ],
+   "image": {
+    "file": "File:Grave of Meskalamdug (PG 755, B) at Ur, next to royal tomb PG 779 (A) and royal tomb PG 777 (C).jpg",
+    "focus": [
+     0.3,
+     0.6
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "قَبْلَ أَكْثَرَ مِنْ أَرْبَعَةِ آلَافِ عَام، فِي مَقْبَرَةِ مُلُوكِ أُور، جَنُوبَ الْعِرَاق.",
+   "headline": "مقبرة ملوك أور",
+   "keywords": [
+    "مقبرة ملوك أور"
+   ],
+   "map": {
+    "places": [
+     {
+      "name": "أور",
+      "lat": 30.96,
+      "lon": 46.1
+     }
+    ],
+    "route": false
+   }
+  },
+  {
+   "narration": "أَكْثَرُهُمْ نِسَاءٌ شَابَّات، مُرَتَّبَاتٌ فِي صُفُوف، وَعَلَى رُؤُوسِهِنَّ تِيجَانُ الذَّهَب.",
+   "headline": "تيجان الذهب",
+   "keywords": [
+    "تيجان الذهب"
+   ],
+   "image": {
+    "file": "File:Reconstructed sumerian headgear necklaces british museum.JPG",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَبِجَانِبِ كُلِّ وَاحِدٍ مِنْهُمْ... كَأْسٌ صَغِيرَة.",
+   "headline": "كأس صغيرة",
+   "keywords": [
+    "كأس صغيرة"
+   ],
+   "image": {
+    "file": "File:Sumerian Fluted Goblet from the tomb of Queen Puabi Electrum 2500 BCE.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "الَّذِي اكْتَشَفَهُمْ ظَنَّ أَنَّهُمْ شَرِبُوا السُّمَّ بِهُدُوء، وَنَامُوا إِلَى الْأَبَد.",
+   "headline": "السم؟",
+   "keywords": [
+    "شربوا السم"
+   ],
+   "image": {
+    "file": "File:Leonard Woolley Getty.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَصَدَّقَ الْعَالَمُ هَذِهِ الْقِصَّةَ ثَمَانِينَ عَاماً... حَتَّى فُحِصَتْ جُمْجُمَتَانِ بِالْأَشِعَّة.",
+   "headline": "80 عاما",
+   "keywords": [
+    "ثمانين عاماً"
+   ],
+   "image": {
+    "file": "File:Ur excavations (1900) (14764273291).jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "ظَهَرَ كَسْرٌ صَغِيرٌ فِي مُؤَخِّرَةِ الرَّأْس.",
+   "headline": "",
+   "keywords": [
+    "مؤخرة الرأس"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "skull",
+      "text": "كسر صغير",
+      "sub": "في مؤخرة الرأس"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "لَمْ يَشْرَبُوا السُّمّ... بَلْ ضُرِبُوا بِأَدَاةٍ حَادَّة، وَالْجُنْدِيُّ احْتَاجَ ضَرْبَتَيْن.",
+   "headline": "لم يشربوا السم",
+   "keywords": [
+    "أداة حادة"
+   ],
+   "image": {
+    "file": "File:Meskalamdug helmet British Museum electrotype copy original is in the Iraq Museum, Bagdad.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَالْأَغْرَب؟ بَعْدَ مَوْتِهِم، جُفِّفَتْ أَجْسَادُهُمْ وَعُولِجَ بَعْضُهَا بِالزِّئْبَق، لِتُرَتَّبَ كَأَنَّهَا فِي وَلِيمَة.",
+   "headline": "كأنها في وليمة",
+   "keywords": [
+    "بالزئبق"
+   ],
+   "image": {
+    "file": "File:Standard of Ur - peace side.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَحَتَّى الْيَوْم، لَا أَحَدَ يَعْرِفُ: هَلْ نَزَلُوا إِلَى الْحُفْرَةِ بِإِرَادَتِهِم؟",
+   "headline": "بإرادتهم؟",
+   "keywords": [
+    "بإرادتهم"
+   ],
+   "image": {
+    "file": "File:Tomb of king 2.JPG",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "move": "in"
+   }
+  }
+ ],
+ "post_text": "74 جثة بالذهب في حفرة واحدة... هل نزلوا إليها بإرادتهم؟ اكتب رأيك 👇",
+ "hashtags": [
+  "رعب",
+  "غموض",
+  "قصص_حقيقية",
+  "العراق",
+  "أور"
+ ],
+ "names": [
+  "أور",
+  "الزئبق"
+ ],
+ "sources": [
+  "https://www.penn.museum/sites/expedition/imaging-urs-sacrificial-dead-an-archaeological-cat-scan/",
+  "https://penn.museum/about/press-room/press-releases/two-4600-year-old-skulls-from-famous-excavations-at-royal-tombs-of-ur-iraq-traveled-to-the-hospital-of-the-university-of-pennsylvania-for-cat-scans",
+  "https://www.nbcnews.com/id/wbna33448804",
+  "https://thepenngazette.com/life-and-death-in-ur/",
+  "https://en.wikipedia.org/wiki/Royal_Cemetery_at_Ur"
+ ]
+}

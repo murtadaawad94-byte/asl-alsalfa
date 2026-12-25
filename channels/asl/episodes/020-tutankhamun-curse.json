@@ -1,0 +1,166 @@
+{
+ "number": 20,
+ "language": "msa",
+ "voice_style": "a calm, low and mysterious storyteller, unhurried, almost whispering at the tense moments, every word fully pronounced",
+ "slug": "tutankhamun-curse",
+ "topic": "The curse of Tutankhamun: the legend and the facts",
+ "title": "لعنة توت عنخ آمون",
+ "tease": "لَعْنَةُ تُوت عَنْخ آمُون",
+ "theme": "night",
+ "music": "tense",
+ "scenes": [
+  {
+   "narration": "فَتَحُوا قَبْرَ تُوت عَنْخ آمُون... وَبَعْدَ شَهْرَيْن، مَاتَ أَحَدُهُم.",
+   "headline": "بعد شهرين",
+   "keywords": [
+    "توت عنخ آمون"
+   ],
+   "image": {
+    "file": "File:Tumba de Tutankamón, Valle de las Reyes, Luxor, Egipto, 2022-04-03, DD 76.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "كَانَ اللُّورْد كَارْنَارْفُون، الرَّجُلَ الَّذِي مَوَّلَ الْبَحْثَ عَنِ الْقَبْر.",
+   "headline": "اللورد كارنارفون",
+   "keywords": [
+    "كارنارفون"
+   ],
+   "image": {
+    "file": "File:George Herbert, 5th Earl of Carnarvon, reading (cropped).jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "مَاتَ بِسَبَبِ لَدْغَةِ بَعُوضَةٍ عَلَى خَدِّه... جَرَحَهَا وَهُوَ يَحْلِق.",
+   "headline": "",
+   "keywords": [
+    "لدغة بعوضة"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "bug",
+      "text": "لدغة بعوضة",
+      "sub": "جرحها وهو يحلق"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "وَيُقَال: إِنَّ كَلْبَهُ عَوَى فِي اللَّحْظَةِ نَفْسِهَا الَّتِي مَاتَ فِيهَا.",
+   "headline": "عواء في لحظة الموت",
+   "keywords": [
+    "كلبه عوى"
+   ],
+   "image": {
+    "file": "File:Highclere Castle (April 2011).jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "فَكَتَبَتِ الصُّحُفُ عَنْ لَعْنَةِ الْفِرْعَوْن، وَصَدَّقَهَا الْعَالَم.",
+   "headline": "لعنة الفرعون",
+   "keywords": [
+    "لعنة الفرعون"
+   ],
+   "image": {
+    "file": "File:Tourists outside Tutankhamun's tomb, February 1923.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "حَتَّى مُؤَلِّفُ شِيرْلُوك هُولْمْز قَالَ إِنَّ أَرْوَاحاً قَتَلَتْه.",
+   "headline": "أرواح قتلته؟",
+   "keywords": [
+    "شيرلوك هولمز"
+   ],
+   "image": {
+    "file": "File:Arthur Conan Doyle by Herbert Rose Barraud 1893.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "لَكِنْ... لَمْ يُوجَدْ فِي الْقَبْرِ أَيُّ نَصٍّ عَنْ لَعْنَة.",
+   "headline": "لا نص عن لعنة",
+   "keywords": [
+    "أي نص"
+   ],
+   "image": {
+    "file": "File:The Moment Carter Opens the Shrine.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَهَاوَارْد كَارْتَر، الَّذِي فَتَحَ الْقَبْرَ بِيَدِه، عَاشَ أَكْثَرَ مِنْ خَمْسَةَ عَشَرَ عَاماً بَعْدَه.",
+   "headline": "15 عاما بعد القبر",
+   "keywords": [
+    "هاوارد كارتر"
+   ],
+   "image": {
+    "file": "File:Howard Carter opening mummy of King Tut cph.3b08637.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَدِرَاسَةٌ لِمَنْ حَضَرُوا فَتْحَ الْقَبْرِ وَجَدَتْ أَنَّهُمْ عَاشُوا حَتَّى السَّبْعِينَ فِي الْمُتَوَسِّط.",
+   "headline": "",
+   "keywords": [
+    "السبعين"
+   ],
+   "anim": {
+    "kind": "count",
+    "items": [
+     {
+      "icon": "users",
+      "count": 70,
+      "text": "متوسط أعمارهم"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "فَهَلْ كَانَتْ لَعْنَة... أَمْ قِصَّةً صَنَعَتْهَا الصُّحُف؟",
+   "headline": "لعنة أم صحافة؟",
+   "keywords": [
+    "صنعتها الصحف"
+   ],
+   "image": {
+    "file": "File:CairoEgMuseumTaaMaskMostlyPhotographed.jpg",
+    "mode": "frame"
+   }
+  }
+ ],
+ "post_text": "مات بعد شهرين من فتح القبر، وكتبت الصحف عن اللعنة... لعنة حقيقية أم قصة؟ 👇",
+ "hashtags": [
+  "رعب",
+  "غموض",
+  "لعنة_الفراعنة",
+  "توت_عنخ_آمون",
+  "مصر"
+ ],
+ "names": [
+  "توت عنخ آمون",
+  "كارنارفون",
+  "هاوارد كارتر",
+  "شيرلوك هولمز"
+ ],
+ "sources": [
+  "https://www.history.com/articles/is-the-curse-of-king-tut-real",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC139048/",
+  "https://www.livescience.com/ancient-egyptian-mummy-curse.html"
+ ]
+}

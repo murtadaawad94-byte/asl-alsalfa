@@ -1,0 +1,181 @@
+{
+ "number": 22,
+ "language": "msa",
+ "voice_style": "a calm, low and mysterious storyteller, unhurried, almost whispering at the tense moments, every word fully pronounced",
+ "slug": "silat",
+ "topic": "The Si'lat (السعلوة), a legend of Iraq and the Arab world",
+ "title": "أسطورة السعلوة",
+ "tease": "أُسْطُورَةُ السَّعْلُوَة",
+ "theme": "night",
+ "music": "tense",
+ "scenes": [
+  {
+   "narration": "تَظْهَرُ لَكَ فِي الصَّحْرَاءِ عَجُوزاً تَطْلُبُ الْمُسَاعَدَة... فَلَا تَقْتَرِبْ.",
+   "headline": "لا تقترب",
+   "keywords": [
+    "لا تقترب"
+   ],
+   "image": {
+    "file": "File:Traces in The Empty Quarter.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "هَكَذَا تَبْدَأُ حِكَايَاتُ السَّعْلُوَة، مِنْ أَقْدَمِ أَسَاطِيرِ الْعَرَب.",
+   "headline": "السعلوة",
+   "keywords": [
+    "السعلوة"
+   ],
+   "image": {
+    "file": "File:Amine Discovered with the Goule.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "تَقُولُ الْأُسْطُورَة: إِنَّهَا جِنِّيَّةٌ شِرِّيرَة، تَتَحَوَّلُ إِلَى امْرَأَة.",
+   "headline": "أسطورة",
+   "keywords": [
+    "تقول الأسطورة"
+   ],
+   "image": {
+    "file": "File:Rub al khali sunset Nov 2007.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "تَسْكُنُ أَطْرَافَ الصَّحْرَاءِ الْمُوحِشَة، وَتُضِلُّ الْمُسَافِرِينَ... حَتَّى يَمُوتُوا.",
+   "headline": "تضل المسافرين",
+   "keywords": [
+    "تضل المسافرين"
+   ],
+   "image": {
+    "file": "File:Ar Rub’ al Khali Sand Sea, Arabian Peninsula.JPG",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "right"
+   }
+  },
+  {
+   "narration": "وَفِي حِكَايَاتِ الْبَدْو، جِسْمُهَا مُغَطًّى بِشَعْرٍ أَسْوَد، وَأَسْنَانُهَا حَادَّة.",
+   "headline": "",
+   "keywords": [
+    "أسنانها حادة"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "ghost",
+      "text": "شعر أسود وأسنان حادة",
+      "sub": "في حكايات البدو"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "وَتَعْوِي فِي اللَّيْلِ... كَالذِّئْب.",
+   "headline": "تعوي كالذئب",
+   "keywords": [
+    "كالذئب"
+   ],
+   "image": {
+    "file": "File:Canis lupus arabs head front.JPG",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "وَيُرْوَى أَنَّهَا تَتَزَوَّجُ الرِّجَال، وَتُنْجِبُ مِنْهُمْ أَطْفَالاً.",
+   "headline": "تتزوج البشر",
+   "keywords": [
+    "تتزوج الرجال"
+   ],
+   "image": {
+    "file": "File:Arabian Desert - panoramio.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "وَتَرْوِي حِكَايَةٌ قَدِيمَة: أَنَّ رَجُلاً أَحَبَّ سَعْلَاةً، فَسُمِّيَ أَوْلَادُهُ: بَنِي السَّعْلَاة.",
+   "headline": "",
+   "keywords": [
+    "بني السعلاة"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "users",
+      "text": "بنو السعلاة",
+      "sub": "حكاية قديمة"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "وَفِي أَهْوَارِ جَنُوبِ الْعِرَاق، يَحْكُونَ عَنْ مَخْلُوقٍ آخَر: الطَّنْطَل... وَتِلْكَ قِصَّةٌ أُخْرَى.",
+   "headline": "الطنطل",
+   "keywords": [
+    "الطنطل"
+   ],
+   "image": {
+    "file": "File:اهوار العراق ليلا.jpg",
+    "focus": [
+     0.45,
+     0.45
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "إِنَّهَا أُسْطُورَة... لَكِنْ، لَوْ نَادَتْكَ عَجُوزٌ فِي صَحْرَاءَ خَالِيَة، هَلْ سَتَقْتَرِب؟",
+   "headline": "هل ستقترب؟",
+   "keywords": [
+    "هل ستقترب"
+   ],
+   "image": {
+    "file": "File:Rub al Khali 002.JPG",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "out"
+   }
+  }
+ ],
+ "post_text": "أسطورة السعلوة: عجوز في الصحراء تطلب المساعدة... لو ناداك أحد في صحراء خالية، هل تقترب؟ 👇",
+ "hashtags": [
+  "رعب",
+  "أساطير",
+  "السعلوة",
+  "حكايات_عربية",
+  "العراق"
+ ],
+ "names": [
+  "السعلوة",
+  "السعلاة",
+  "الطنطل"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Sila_(mythology)",
+  "https://www.revenantjournal.com/contents/saluah-the-she-wolf-of-arabia/",
+  "https://www.aljazeera.com/features/2023/10/31/spirit-tales-iraqs-shape-shifting-tantals"
+ ]
+}

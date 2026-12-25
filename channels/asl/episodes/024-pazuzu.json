@@ -1,0 +1,178 @@
+{
+ "number": 24,
+ "language": "msa",
+ "voice_style": "a calm, low and mysterious storyteller, unhurried, almost whispering at the tense moments, every word fully pronounced",
+ "slug": "pazuzu",
+ "topic": "Pazuzu, the ancient Iraqi demon of a famous horror film",
+ "title": "شيطان عراقي في فيلم رعب",
+ "tease": "شَيْطَانٌ عِرَاقِيٌّ فِي فِيلْمِ رُعْب",
+ "theme": "night",
+ "music": "tense",
+ "scenes": [
+  {
+   "narration": "الشَّيْطَانُ فِي فِيلْمِ «طَارِدُ الْأَرْوَاحِ الشِّرِّيرَة»... أَصْلُهُ مِنَ الْعِرَاق.",
+   "headline": "شيطان من العراق",
+   "keywords": [
+    "أصله من العراق"
+   ],
+   "image": {
+    "file": "File:Neo-Assyrian head of Pazuzu c600-700 BCE. Eltringham Collection.jpg",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "يَبْدَأُ الْفِيلْمُ فِي شَمَالِ الْعِرَاق، بَيْنَ أَطْلَالِ مَدِينَةِ الْحَضْر، أَمَامَ تِمْثَالٍ مُخِيف.",
+   "headline": "الحضر",
+   "keywords": [
+    "مدينة الحضر"
+   ],
+   "image": {
+    "file": "File:Hatra in Nineveh - Iraq 04.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "اسْمُهُ بَازُوزُو، وَكَانَ الْآشُورِيُّونَ وَالْبَابِلِيُّونَ يَخَافُونَهُ قَبْلَ نَحْوِ ثَلَاثَةِ آلَافِ عَام.",
+   "headline": "بازوزو",
+   "keywords": [
+    "بازوزو"
+   ],
+   "image": {
+    "file": "File:Mesopotamian pendant with the head of Pazuzu.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَجْهُ كَلْب، وَقُرُون، وَأَرْبَعَةُ أَجْنِحَة، وَذَيْلُ عَقْرَب.",
+   "headline": "4 أجنحة وذيل عقرب",
+   "keywords": [
+    "ذيل عقرب"
+   ],
+   "image": {
+    "file": "File:Pazuzu amulet 108979.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "مَلِكُ شَيَاطِينِ الرِّيح، يَجْلِبُ الْعَوَاصِفَ وَالْجَفَافَ وَالْأَمْرَاض.",
+   "headline": "",
+   "keywords": [
+    "شياطين الريح"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "wind",
+      "text": "ملك شياطين الريح",
+      "sub": "عواصف وجفاف وأمراض"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "لَكِنَّ النَّاسَ عَلَّقُوا صُوَرَهُ فِي بُيُوتِهِم... بِإِرَادَتِهِم.",
+   "headline": "في كل بيت",
+   "keywords": [
+    "في بيوتهم"
+   ],
+   "image": {
+    "file": "File:Pazuzu heads BM.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "لِمَاذَا؟ لِيَحْمِيَ الْحَوَامِلَ وَالْمَوَالِيدَ مِنْ شَيْطَانَةٍ تَقْتُلُ الْأَطْفَال: لَامَاشْتُو.",
+   "headline": "لاماشتو",
+   "keywords": [
+    "لاماشتو"
+   ],
+   "image": {
+    "file": "File:Plaque against Lamashtu-AO 22205-IMG 9971-gradient.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "شَيْطَانٌ يُحَارِبُ شَيْطَاناً.",
+   "headline": "",
+   "keywords": [
+    "شيطان يحارب"
+   ],
+   "anim": {
+    "kind": "compare",
+    "items": [
+     {
+      "icon": "ghost",
+      "text": "بازوزو",
+      "sub": "يحمي"
+     },
+     {
+      "icon": "ghost",
+      "text": "لاماشتو",
+      "sub": "تقتل"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "وَفِي مَتْحَفِ اللُّوفْرِ تَمَاثِيلُ صَغِيرَةٌ لَه، وَعَلَى ظَهْرِ أَشْهَرِهَا كِتَابَةٌ مِسْمَارِيَّة:",
+   "headline": "متحف اللوفر",
+   "keywords": [
+    "كتابة مسمارية"
+   ],
+   "image": {
+    "file": "File:Pazuzu bronze AO 6692.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "«أَنَا بَازُوزُو، مَلِكُ أَرْوَاحِ الْهَوَاءِ الشِّرِّيرَة، الَّذِي يَنْقَضُّ مِنَ الْجِبَالِ غَاضِباً.»",
+   "headline": "أنا بازوزو",
+   "keywords": [
+    "أنا بازوزو"
+   ],
+   "image": {
+    "file": "File:Pazuzu jaspe rouge AO 26056.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "out"
+   }
+  }
+ ],
+ "post_text": "الشيطان في فيلم طارد الأرواح الشريرة أصله من العراق، وكان الناس يعلقونه في بيوتهم... لماذا؟ 👇",
+ "hashtags": [
+  "رعب",
+  "أساطير",
+  "بازوزو",
+  "العراق",
+  "طارد_الأرواح"
+ ],
+ "names": [
+  "بازوزو",
+  "لاماشتو",
+  "الحضر",
+  "الآشوريون",
+  "البابليون",
+  "اللوفر"
+ ],
+ "sources": [
+  "https://www.metmuseum.org/exhibitions/listings/2014/assyria-to-iberia/blog/posts/pazuzu",
+  "https://www.livescience.com/archaeology/pazuzu-figurine-an-ancient-statue-of-the-mesopotamian-demon-god-who-inspired-the-exorcist",
+  "https://www.finestresullarte.info/en/works-and-artists/pazuzu-from-the-louvre-to-the-exorcist-the-story-of-the-assyrian-bronze-figure-that-terrified-the-world-of-cinema",
+  "https://www.getty.edu/news/meet-the-mesopotamian-demons/"
+ ]
+}

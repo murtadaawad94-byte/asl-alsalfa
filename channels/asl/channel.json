@@ -20,7 +20,7 @@
   "Every scene opens a new question or makes the danger bigger. Keep the answer, or the strangest fact, for the last two scenes. The last scene can end with an open question that makes people comment.",
   "Few dates and few names: only the ones the story needs. Story first, details second.",
   "Change the shape of every episode so the channel never looks like a template (YouTube stops paying for repeated content): a countdown of clues, starting at the end and going back, one detail nobody noticed, the victim's last day, two versions of what happened, a legend then the truth. Keep the identity: dark look, calm voice, tense music, the channel's name.",
-  "Length: 9 or 10 scenes and 88 to 97 words of narration in all, one or two short sentences per scene. Check it with P.check(board, 85): a note means it is too long or a picture is missing.",
+  "Length: 9 or 10 scenes and 80 to 97 words of narration in all, one or two short sentences per scene. Check it with P.check(board, 85): a note means it is too long or a picture is missing.",
   "Pictures: at least 7 scenes in 10 are real photos from Wikimedia Commons or maps ('image' or 'map'); at most 3 are animations ('anim'). See WRITING.md.",
   "Use ONLY facts from sources that were opened and read, and list the links. Say a legend is a legend (تقول الأسطورة، يروي الناس), never present it as fact. If sources disagree, say so in a few words.",
   "Forbidden: recent murders, blood or gory details, living people, politics, sects and religious disputes, today's wars. Fear comes from the mystery, not from blood.",
