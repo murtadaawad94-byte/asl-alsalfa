@@ -170,7 +170,7 @@ def make(folder, quality="final", cfg=None):
         if first:
             focus = ((first[1].get("image") or {}).get("focus") or [0.5, 0.45])
             thumb.make(first[0]["path"], board.get("thumbnail") or board.get("title", ""),
-                       os.path.join(folder, "thumbnail.jpg"), focus, film.GOLD, board.get("brand") or "أصل السالفة")
+                       os.path.join(folder, "thumbnail.jpg"), focus, film.GOLD, board.get("brand") or "ما وراء السالفة")
     credits = []
     for g in found:
         if g and g["credit"] not in credits:

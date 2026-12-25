@@ -1,18 +1,18 @@
 {
- "name": "أصل السالفة",
- "brand": "أصل السالفة",
+ "name": "ما وراء السالفة",
+ "brand": "ما وراء السالفة",
  "language": "msa",
  "theme": "night",
  "seconds": 86,
  "voice": "Charon",
  "audience": "Arabic-speaking adults aged 18 to 45 who love true dark stories, unsolved mysteries, curses and legends from Iraq, the Arab world and everywhere else",
  "calls": [
-  "إِذَا أَعْجَبَتْكَ الْقِصَّة، تَابِعْ أَصْلَ السَّالِفَة. وَغَداً: {next}.",
-  "كُلَّ يَوْمٍ فِي السَّابِعَةِ مَسَاءً، قِصَّةٌ جَدِيدَة. تَابِعْنَا، وَغَداً: {next}.",
-  "أَرْسِلْهَا إِلَى مَنْ يُحِبُّ الْقِصَص، وَتَابِعْنَا. وَغَداً: {next}.",
-  "احْفَظِ الْفِيدْيُو، وَادْعَمْنَا بِمُتَابَعَة. وَغَداً: {next}."
+  "إِذَا أَرَدْتَ الْمَزِيدَ مِنَ الظَّلَام، تَابِعْ مَا وَرَاءَ السَّالِفَة. وَغَداً: {next}.",
+  "كُلَّ يَوْمٍ فِي السَّابِعَةِ مَسَاءً، قِصَّةٌ جَدِيدَةٌ مِنَ الظَّلَام. تَابِعْنَا، وَغَداً: {next}.",
+  "أَرْسِلْهَا إِلَى مَنْ يُحِبُّ الْغُمُوض، وَتَابِعْنَا. وَغَداً: {next}.",
+  "اكْتُبْ رَأْيَكَ فِي التَّعْلِيقَات، وَتَابِعْنَا. وَغَداً: {next}."
  ],
- "call_headline": "تابع أصل السالفة",
+ "call_headline": "تابع ما وراء السالفة",
  "rules": [
   "Claude writes every episode. Gemini only reads it aloud.",
   "Tell one true dark story: an unsolved mystery, dark history, a vanished city or people, a tomb or a curse, a strange disappearance, or an Iraqi, Arab or world horror legend. Mix Iraq and the Arab world with the rest of the world.",

@@ -1,8 +1,8 @@
-# Privacy policy: asl-alsalfa (أصل السالفة)
+# Privacy policy: asl-alsalfa (ما وراء السالفة)
 
 Last updated: 25 December 2026
 
-**asl-alsalfa** is a small automatic publishing tool run by the owner of the channel «أصل السالفة» for that channel only.
+**asl-alsalfa** is a small automatic publishing tool run by the owner of the channel «ما وراء السالفة» (formerly «أصل السالفة») for that channel only.
 It is not offered to the public, and nobody else signs in to it.
 
 ## What it does with Google and YouTube
@@ -40,6 +40,6 @@ iraqhistory7000@gmail.com
 
 ## سياسة الخصوصية بالعربية
 
-أداة «أصل السالفة» تنشر فيديوهات القناة نفسها على قناتها في يوتيوب فقط، مرة واحدة كل يوم. لا تجمع أي بيانات عن المشاهدين أو غيرهم، ولا تشارك أي بيانات مع أحد. الإذن الذي يعطيه صاحب القناة محفوظ مشفراً، ويستطيع صاحب القناة إلغاءه في أي وقت من <https://myaccount.google.com/permissions>. للتواصل: iraqhistory7000@gmail.com
+أداة «ما وراء السالفة» تنشر فيديوهات القناة نفسها على قناتها في يوتيوب فقط، مرة واحدة كل يوم. لا تجمع أي بيانات عن المشاهدين أو غيرهم، ولا تشارك أي بيانات مع أحد. الإذن الذي يعطيه صاحب القناة محفوظ مشفراً، ويستطيع صاحب القناة إلغاءه في أي وقت من <https://myaccount.google.com/permissions>. للتواصل: iraqhistory7000@gmail.com
 
 </div>

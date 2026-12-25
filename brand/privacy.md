@@ -2,7 +2,7 @@
 
 *Last updated: 20 December 2026*
 
-Asl Alsalfa Poster is a small private app. The owner of the channel «أصل السالفة» uses it to publish the channel's own videos to its own Facebook Page and its own Instagram account (@aslalsalfa). Nobody else can sign in to it or use it.
+Asl Alsalfa Poster is a small private app. The owner of the channel «ما وراء السالفة» (formerly «أصل السالفة») uses it to publish the channel's own videos to its own Facebook Page and its own Instagram account (@aslalsalfa). Nobody else can sign in to it or use it.
 
 **Information about visitors and followers.** The app does not collect, store, sell or share personal information about people who watch, follow, comment on or message the channel.
 
@@ -14,7 +14,7 @@ Asl Alsalfa Poster is a small private app. The owner of the channel «أصل ا�
 
 ## سياسة الخصوصية
 
-«Asl Alsalfa Poster» تطبيق خاص وصغير، يستخدمه صاحب قناة «أصل السالفة» حتى ينشر فيديوهات القناة على صفحتها بالفيسبوك وحسابها بالانستغرام. ما يكدر أحد غيره يسجل دخول بيه أو يستخدمه.
+«Asl Alsalfa Poster» تطبيق خاص وصغير، يستخدمه صاحب قناة «ما وراء السالفة» حتى ينشر فيديوهات القناة على صفحتها بالفيسبوك وحسابها بالانستغرام. ما يكدر أحد غيره يسجل دخول بيه أو يستخدمه.
 
 - التطبيق ما يجمع ولا يخزن ولا يبيع ولا يشارك معلومات شخصية عن المتابعين أو المشاهدين.
 - يستخدم بس اسم الصفحة ورقمها، ورقم حساب الانستغرام واسمه، ورمز دخول للنشر، وتنحفظ مشفرة بمستودع خاص على GitHub.
