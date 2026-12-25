@@ -1,0 +1,39 @@
+name: 5. Voice sample
+
+# Reads the opening of the newest episodes with one or more voices, in the channel's style and pace, so a voice can
+# be heard before whole episodes are made with it. Posts nothing. The samples are in the draft release "voice-sample"
+# (only the owner sees drafts) and in the run's Artifacts at the bottom of the run page.
+on:
+  workflow_dispatch:
+    inputs:
+      voices:
+        description: Gemini voices, separated by spaces
+        default: Fenrir Puck
+        required: true
+
+permissions:
+  contents: write # to keep the samples in the draft release "voice-sample"
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q google-genai numpy imageio-ffmpeg requests
+      - name: Read the samples
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VOICES: ${{ inputs.voices }}
+        run: python tools/voice_sample.py $VOICES
+      - name: Keep them
+        run: |
+          gh release view voice-sample >/dev/null 2>&1 || gh release create voice-sample --draft \
+            --title "Voice samples (a draft, never posted)" --notes "Made by 5. Voice sample, to hear a voice before episodes are made with it."
+          gh release upload voice-sample samples/*.m4a --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-samples
+          path: samples/*.m4a
