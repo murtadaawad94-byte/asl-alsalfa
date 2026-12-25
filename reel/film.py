@@ -7,7 +7,7 @@ import subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
-from . import maps
+from . import anim, maps
 from . import project as P
 from . import text as T
 
@@ -201,6 +201,18 @@ class MapScene(Scene):
 
     def picture(self, u):
         return self.map.frame(max(u, 0))
+
+
+class AnimScene(Scene):
+    """An animated explanation: icons, steps, a timeline or a count, drawn in the colours of the look."""
+
+    def __init__(self, spec, seconds, index):
+        super().__init__(spec, seconds, index)
+        self.anim = anim.Anim(spec["anim"], seconds)
+        self.cover = blurred_cover(Image.fromarray(self.anim.bg))
+
+    def picture(self, u):
+        return self.anim.frame(max(u, 0))
 
 
 class Plain(Scene):
@@ -442,7 +454,9 @@ def build(board, slots, found, tease, when, next_word="غداً", follow="تاب
                               next_word, follow))
             continue
         try:
-            if s.get("map"):
+            if s.get("anim"):
+                scene = AnimScene(s, seconds, i)
+            elif s.get("map"):
                 scene = MapScene(s, seconds, i)
             elif got:
                 scene = Photo(s, seconds, i, got["path"], got.get("credit"))

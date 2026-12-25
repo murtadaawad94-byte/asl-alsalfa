@@ -180,6 +180,11 @@ def check(board, limit=None):
         if s.get("end_card"):
             continue
         img, m = s.get("image"), s.get("map")
+        if s.get("anim"):
+            from . import anim
+            if not anim.check(s["anim"], where, notes):
+                s.pop("anim")
+            continue
         if m:
             places = m.get("places") if isinstance(m, dict) else None
             ok = isinstance(places, list) and places and all(
@@ -205,7 +210,7 @@ def check(board, limit=None):
                     notes.append(where + "move '%s' does not exist (left, right, in, out)" % img["move"])
                     img.pop("move")
         else:
-            notes.append(where + "no image and no map: give it a photo from Wikimedia Commons or a map")
+            notes.append(where + "no image, map or anim: give it a photo from Wikimedia Commons, a map or an animation")
     for n in notes:
         print("  note:", n)
     return board

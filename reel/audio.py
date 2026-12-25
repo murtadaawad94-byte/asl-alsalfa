@@ -231,6 +231,14 @@ def hit():
     return (boom + thump) * np.minimum(t / 0.003, 1)
 
 
+def tap():
+    """A soft, low tap when something appears in an animation."""
+    t = np.arange(int(SR * 0.5)) / SR
+    body = np.sin(2 * np.pi * 150 * t) * np.exp(-t * 22)
+    click = band(np.random.default_rng(8).normal(0, 1, len(t)), 1500, 6000) * np.exp(-t * 90) * 0.35
+    return (body + click) * np.minimum(t / 0.002, 1)
+
+
 def riser(dur=1.4):
     t = np.linspace(0, 1, int(SR * dur))
     noise = np.random.default_rng(4).normal(0, 1, len(t))
@@ -273,7 +281,7 @@ def mix(voices, cues, seconds, mood, volume, path, seed=5):
     for at, s in voices:
         lay(voice, s, at)
     bank = {"whoosh": (whoosh(), .13), "pop": (pop(), .12), "shimmer": (shimmer(), .11),
-            "swish": (whoosh(0.7), .06), "hit": (hit(), .2), "riser": (riser(), .07)}
+            "swish": (whoosh(0.7), .06), "hit": (hit(), .2), "riser": (riser(), .07), "tap": (tap(), .09)}
     for at, name in cues:
         lay(fx, bank[name][0], at, bank[name][1])
     own = [p for p in glob.glob(os.path.join(P.ROOT, "assets", "music", "music.*"))
