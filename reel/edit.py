@@ -126,7 +126,7 @@ def make(folder, quality="final", cfg=None):
     print("2/4  Pictures")
     found = []
     for i, s in enumerate(scenes):
-        if s.get("map") or s.get("end_card") or not s.get("image"):
+        if s.get("map") or s.get("anim") or s.get("end_card") or not s.get("image"):
             found.append(None)
             continue
         got = pictures.fetch(s["image"], os.path.join(build, "pictures"))
@@ -143,6 +143,9 @@ def make(folder, quality="final", cfg=None):
     for i, (s, say, v, a, b) in enumerate(plan):
         if i:
             cues.append((a - 0.3, "swish"))
+        if s.get("anim"):
+            from . import anim
+            cues += [(a + t, "tap") for t in anim.times(s["anim"], b - a)]
         head = s.get("headline") or ""
         if film.NUMBER.search(head) and len(head.split()) <= 3 and not s.get("end_card"):
             cues.append((a + 0.22, "hit"))

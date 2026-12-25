@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: |
-          sudo apt-get install -y -qq libraqm0 libfribidi0 >/dev/null
+          sudo apt-get install -y -qq libraqm0 libfribidi0 libcairo2 >/dev/null
           pip install -q -r requirements.txt
           mkdir -p preview-out
       - name: Find pictures

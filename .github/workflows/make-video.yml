@@ -46,7 +46,7 @@ jobs:
       - name: Install the libraries
         if: steps.queue.outputs.full != 'yes'
         run: |
-          sudo apt-get install -y -qq libraqm0 libfribidi0 >/dev/null # Arabic letters joined right in titles
+          sudo apt-get install -y -qq libraqm0 libfribidi0 libcairo2 >/dev/null # Arabic titles; icons for animations
           pip install -q -r requirements.txt
       - name: Voice, pictures, sound and film
         if: steps.queue.outputs.full != 'yes'
