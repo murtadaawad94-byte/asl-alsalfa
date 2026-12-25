@@ -2,10 +2,10 @@
  "name": "أصل السالفة",
  "brand": "أصل السالفة",
  "language": "msa",
- "theme": "saffron",
+ "theme": "night",
  "seconds": 86,
  "voice": "Charon",
- "audience": "Iraqi adults aged 18 to 45 who enjoy surprising true stories about things, places and words around them",
+ "audience": "Arabic-speaking adults aged 18 to 45 who love true dark stories, unsolved mysteries, curses and legends from Iraq, the Arab world and everywhere else",
  "calls": [
   "إِذَا أَعْجَبَتْكَ الْقِصَّة، تَابِعْ أَصْلَ السَّالِفَة. وَغَداً: {next}.",
   "كُلَّ يَوْمٍ فِي السَّابِعَةِ مَسَاءً، قِصَّةٌ جَدِيدَة. تَابِعْنَا، وَغَداً: {next}.",
@@ -15,100 +15,109 @@
  "call_headline": "تابع أصل السالفة",
  "rules": [
   "Claude writes every episode. Gemini only reads it aloud.",
-  "Tell one true, surprising story about how a thing is made, or the history of a place, a thing or a word.",
-  "Teach, do not just tell. Scene 1 asks a question the viewer cannot answer yet. Then give the background, then explain how or why step by step, one step or one fact per scene, with concrete names, places, dates, numbers and materials. Say briefly what is disputed or what people get wrong. The last scene starts with إِذَنْ and sums up in one sentence what the viewer learned.",
-  "Length: about 85 to 88 seconds, because Facebook takes Reels of 90 seconds at most. Write 10 or 11 scenes and 98 to 104 words of narration in all, one or two short sentences per scene. Every scene adds something new: no filler and no repetition. Check it with P.check(board, 90): a note means it is too long or a picture is missing.",
-  "Pictures: the video is a documentary made of real photos. Every scene has either an 'image' from Wikimedia Commons that shows exactly what the narration says ({\"file\": \"File:....jpg\", \"focus\": [x, y], \"mode\": \"fill\" or \"frame\", \"move\": \"left\", \"right\", \"in\" or \"out\"}) or a 'map' ({\"places\": [{\"name\": Arabic name, \"lat\", \"lon\"}], \"route\": true} for a journey, one place for a location). Use 'frame' for paintings, manuscripts, coins, objects and pictures smaller than 1100 pixels; 'fill' for wide photos of places. focus is the point of interest, from 0 to 1 across and down. No two scenes in a row with the same picture. Never a photo of a living person. See WRITING.md for how to find pictures.",
-  "Use ONLY facts from sources that were opened and read, and list the links. If sources disagree, say so in a few words (الأرجح، هناك من يرى). Never state a legend as fact.",
-  "Simple Modern Standard Arabic (الفصحى). No dialect words at all, in the narration, headlines or post. Short sentences, warm and natural, never like a school book.",
+  "Tell one true dark story: an unsolved mystery, dark history, a vanished city or people, a tomb or a curse, a strange disappearance, or an Iraqi, Arab or world horror legend. Mix Iraq and the Arab world with the rest of the world.",
+  "The goal is views and watch time, not teaching. Scene 1 is the hook, at most 8 words (2 to 3 seconds): a shocking event, a danger or a mystery, told as a fact. Never a school question, never 'هل تعلم', never an introduction.",
+  "Every scene opens a new question or makes the danger bigger. Keep the answer, or the strangest fact, for the last two scenes. The last scene can end with an open question that makes people comment.",
+  "Few dates and few names: only the ones the story needs. Story first, details second.",
+  "Change the shape of every episode so the channel never looks like a template (YouTube stops paying for repeated content): a countdown of clues, starting at the end and going back, one detail nobody noticed, the victim's last day, two versions of what happened, a legend then the truth. Keep the identity: dark look, calm voice, tense music, the channel's name.",
+  "Length: 9 or 10 scenes and 88 to 97 words of narration in all, one or two short sentences per scene. Check it with P.check(board, 85): a note means it is too long or a picture is missing.",
+  "Pictures: at least 7 scenes in 10 are real photos from Wikimedia Commons or maps ('image' or 'map'); at most 3 are animations ('anim'). See WRITING.md.",
+  "Use ONLY facts from sources that were opened and read, and list the links. Say a legend is a legend (تقول الأسطورة، يروي الناس), never present it as fact. If sources disagree, say so in a few words.",
+  "Forbidden: recent murders, blood or gory details, living people, politics, sects and religious disputes, today's wars. Fear comes from the mystery, not from blood.",
+  "Simple Modern Standard Arabic (الفصحى), short sentences, no dialect words at all, in the narration, headlines or post.",
   "Write narration and tease with full vowel marks (تشكيل), and stop on a sukun before every comma and full stop. Headlines, keywords, titles and posts have no vowel marks.",
   "Write numbers as words in the narration, in the correct grammar, and as digits in the headline.",
   "Keywords are copied exactly from the narration as it reads without vowel marks; tanween on alif stays (يوماً). Headlines use letters, digits and = + / × only: the font has no arrows.",
   "names: list foreign names and words in the episode that can be spelled in more than one way, so the listener does not reject them.",
-  "Nothing about current politics, religious disputes, sects, wars or living people.",
   "Do NOT write a call to follow: it is added automatically after the last scene."
  ],
  "topics": [
   {
-   "topic": "How the Arabic word sifr (zero) became cipher and zero in Europe",
-   "tease": "كَيْفَ صَارَتْ كَلِمَةُ صِفْرٍ شِيفْرَة"
+   "topic": "The Great Death Pit of Ur: 74 people buried with their queen, and how they really died",
+   "tease": "حُفْرَةُ الْمَوْتِ فِي أُور"
   },
   {
-   "topic": "How soap is made, and why it removes grease",
-   "tease": "كَيْفَ يَصِيرُ الزَّيْتُ صَابُوناً"
+   "topic": "The Mary Celeste, the ship found sailing with nobody on board",
+   "tease": "سَفِينَةٌ تُبْحِرُ بِلَا بَحَّارَة"
   },
   {
-   "topic": "The Ziggurat of Ur: who built it and why",
-   "tease": "مَنْ بَنَى زَقُّورَةَ أُور"
+   "topic": "The dancing plague of 1518: people who danced until they collapsed",
+   "tease": "طَاعُونُ الرَّقْص"
   },
   {
-   "topic": "Why keyboard letters are in QWERTY order",
-   "tease": "لِمَاذَا حُرُوفُ لَوْحَةِ الْمَفَاتِيحِ غَيْرُ مُرَتَّبَة"
+   "topic": "The curse of Tutankhamun: the legend and the facts",
+   "tease": "لَعْنَةُ تُوت عَنْخ آمُون"
   },
   {
-   "topic": "How paper reached Baghdad and changed books",
-   "tease": "كَيْفَ غَيَّرَ الْوَرَقُ بَغْدَاد"
+   "topic": "The Dyatlov Pass: nine hikers who died in the snow",
+   "tease": "تِسْعَةٌ مَاتُوا فِي الثَّلْج"
   },
   {
-   "topic": "How a zipper works and who improved it",
-   "tease": "كَيْفَ يَعْمَلُ السَّحَّاب"
+   "topic": "The lost colony of Roanoke and the one carved word",
+   "tease": "مُسْتَعْمَرَةٌ اخْتَفَتْ وَتَرَكَتْ كَلِمَة"
   },
   {
-   "topic": "The Erbil Citadel, one of the oldest continuously lived-in places",
-   "tease": "كَمْ عُمْرُ قَلْعَةِ أَرْبِيل"
+   "topic": "The Si'lat (السعلوة), a legend of Iraq and the Arab world",
+   "tease": "أُسْطُورَةُ السَّعْلُوَة"
   },
   {
-   "topic": "Why the word for orange in Arabic, burtuqal, comes from Portugal",
-   "tease": "مَا عَلَاقَةُ الْبُرْتُقَالِ بِالْبُرْتُغَال"
+   "topic": "The tomb of China's first emperor, that nobody dares to open",
+   "tease": "قَبْرٌ لَا يَجْرُؤُ أَحَدٌ عَلَى فَتْحِه"
   },
   {
-   "topic": "How matches are made and why they light",
-   "tease": "كَيْفَ يَشْتَعِلُ عُودُ الثِّقَاب"
+   "topic": "Pazuzu, the ancient Iraqi demon of a famous horror film",
+   "tease": "شَيْطَانٌ عِرَاقِيٌّ فِي فِيلْمِ رُعْب"
   },
   {
-   "topic": "The Code of Hammurabi stele: what it is and where it is today",
-   "tease": "أَيْنَ صَارَتْ مَسَلَّةُ حَمُورَابِي"
+   "topic": "Incantation bowls: bowls buried under houses in ancient Iraq to trap demons",
+   "tease": "أَوَانٍ لِحَبْسِ الشَّيَاطِين"
   },
   {
-   "topic": "How the word sugar travelled from Sanskrit through Arabic to Europe",
-   "tease": "كَيْفَ طَافَتْ كَلِمَةُ سُكَّرٍ الْعَالَم"
+   "topic": "The three lighthouse keepers who vanished from the Flannan Isles",
+   "tease": "حُرَّاسُ الْمَنَارَةِ الثَّلَاثَة"
   },
   {
-   "topic": "How mirrors are made",
-   "tease": "مَا الَّذِي يَجْعَلُ الْمِرْآةَ تَعْكِس"
+   "topic": "The catacombs of Paris: millions of dead under the city",
+   "tease": "مَلَايِينُ الْمَوْتَى تَحْتَ بَارِيس"
   },
   {
-   "topic": "Hatra, the ancient city in the Iraqi desert",
-   "tease": "مَدِينَةُ الْحَضْرِ فِي قَلْبِ الصَّحْرَاء"
+   "topic": "Pompeii, the city that died in one day",
+   "tease": "مَدِينَةٌ مَاتَتْ فِي يَوْمٍ وَاحِد"
   },
   {
-   "topic": "Why checkmate comes from the Persian and Arabic shah mat",
-   "tease": "مِنْ أَيْنَ جَاءَتْ عِبَارَةُ كِشْ مَاتْ"
+   "topic": "The Voynich manuscript, the book nobody can read",
+   "tease": "كِتَابٌ لَا يَقْرَؤُهُ أَحَد"
   },
   {
-   "topic": "How ballpoint pens work",
-   "tease": "مَا السِّرُّ فِي رَأْسِ الْقَلَمِ الْجَافّ"
+   "topic": "Jazirat al-Hamra, the abandoned village of the Emirates",
+   "tease": "الْقَرْيَةُ الْمَهْجُورَةُ فِي الْإِمَارَات"
   },
   {
-   "topic": "The history of al-Mutanabbi Street in Baghdad as a book market",
-   "tease": "قِصَّةُ شَارِعِ الْمُتَنَبِّي"
+   "topic": "The Hope diamond and its curse",
+   "tease": "الْأَلْمَاسَةُ الْمَلْعُونَة"
   },
   {
-   "topic": "How coins get their ridged edges and why",
-   "tease": "لِمَاذَا حَافَةُ الْعُمْلَةِ مُسَنَّنَة"
+   "topic": "Kolmanskop, the diamond town buried by the desert",
+   "tease": "مَدِينَةٌ دَفَنَتْهَا الرِّمَال"
   },
   {
-   "topic": "The Qishla clock tower in Baghdad",
-   "tease": "قِصَّةُ سَاعَةِ الْقِشْلَة"
+   "topic": "Lake Natron, the lake that turns dead birds into stone",
+   "tease": "بُحَيْرَةٌ تُحَوِّلُ الطُّيُورَ إِلَى حَجَر"
   },
   {
-   "topic": "How chocolate is made from the cacao bean",
-   "tease": "كَيْفَ تَصِيرُ حَبَّةٌ مُرَّةٌ شُوكُولَاتَة"
+   "topic": "The Bermuda Triangle: the legend and the facts",
+   "tease": "مُثَلَّثُ بَرْمُودَا"
   },
   {
-   "topic": "The marshes of southern Iraq and how reed houses are built",
-   "tease": "كَيْفَ يُبْنَى بَيْتٌ مِنْ قَصَب"
+   "topic": "The Tantal (الطنطل), a legend of southern Iraq",
+   "tease": "أُسْطُورَةُ الطَّنْطَل"
   }
  ],
- "max_seconds": 89
+ "max_seconds": 89,
+ "first_episode": 17,
+ "style": {
+  "voice_style": "a calm, low and mysterious storyteller, unhurried, almost whispering at the tense moments, every word fully pronounced",
+  "music": "tense",
+  "theme": "night"
+ }
 }

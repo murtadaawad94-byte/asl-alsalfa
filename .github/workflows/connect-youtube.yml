@@ -19,6 +19,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_CHANNEL: ${{ vars.YT_CHANNEL }} # optional: the YouTube channel's name, if it is not the name in channel.json
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests numpy imageio-ffmpeg cryptography

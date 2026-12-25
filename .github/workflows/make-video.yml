@@ -37,6 +37,8 @@ jobs:
           echo "Already made: $MADE"
           echo "MADE=$MADE" >> "$GITHUB_ENV"
           if [ "$N" -ge 3 ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then echo "full=yes" >> "$GITHUB_OUTPUT"; fi
+          # PAUSED in the repository stops the automatic makes (a make started by hand still runs)
+          if [ -f PAUSED ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then echo "Paused: see the file PAUSED"; echo "full=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
         if: steps.queue.outputs.full != 'yes'
         with:

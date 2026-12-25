@@ -21,7 +21,16 @@ from datetime import datetime, timedelta, timezone
 BAGHDAD = timezone(timedelta(hours=3))
 POST_AT = os.environ.get("POST_AT", "19:00")
 KEEP = int(os.environ.get("KEEP", "2"))  # finished episodes to keep waiting, so a bad day never leaves the channel empty
-BACK_OFF = timedelta(hours=3)  # after a failed make or post, wait this long before trying again by itself
+BACK_OFF = timedelta(hours=3)
+
+
+def first_episode():
+    """Episodes before this number belong to the old style: they stay saved, but are never made or posted by themselves."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "channels", "asl", "channel.json"), encoding="utf-8-sig") as f:
+            return int(json.load(f).get("first_episode", 1))
+    except (OSError, ValueError):
+        return 1  # after a failed make or post, wait this long before trying again by itself
 
 
 def gh(*args):
@@ -54,7 +63,7 @@ def queue(rows):
     best = {}
     for r in rows:
         n = number(r["tagName"])
-        if r["isDraft"] and n is not None and n not in posted:
+        if r["isDraft"] and n is not None and n not in posted and n >= first_episode():
             if n not in best or run_id(r["tagName"]) > run_id(best[n]):
                 best[n] = r["tagName"]
     return [best[n] for n in sorted(best)]
@@ -90,6 +99,7 @@ def failed_lately(rows, now):
 def unwritten(rows):
     made = {int(r["tagName"].split("-")[1]) for r in rows if r["tagName"].split("-")[1].isdigit()}
     known = {int(re.match(r"(\d+)", os.path.basename(p)).group(1)) for p in glob.glob("channels/asl/episodes/*.json")}
+    known = {n for n in known if n >= first_episode()}
     return len(known - made)
 
 
@@ -103,6 +113,12 @@ def start(workflow, *fields):
 
 
 def check():
+    pause = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PAUSED")
+    if os.path.exists(pause):  # the owner paused the channel: nothing is posted or made until this file is removed
+        print("Paused. Nothing is posted or made. To start again, delete the file PAUSED.")
+        with open(pause, encoding="utf-8") as f:
+            print(f.read().strip())
+        return
     now = datetime.now(BAGHDAD)
     h, m = map(int, POST_AT.split(":"))
     slot = now.replace(hour=h, minute=m, second=0, microsecond=0) - timedelta(hours=1)
