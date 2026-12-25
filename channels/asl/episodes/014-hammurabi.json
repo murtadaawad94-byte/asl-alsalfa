@@ -1,0 +1,200 @@
+{
+ "number": 14,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "hammurabi",
+ "topic": "The Code of Hammurabi stele: what it is and where it is today",
+ "title": "أين صارت مسلة حمورابي؟",
+ "tease": "أَيْنَ صَارَتْ مَسَلَّةُ حَمُورَابِي",
+ "theme": "saffron",
+ "music": "calm",
+ "scenes": [
+  {
+   "narration": "نُقِشَتْ مَسَلَّةُ حَمُورَابِي فِي بِلَادِ بَابِل، فَكَيْفَ وَصَلَتْ إِلَى بَارِيس؟",
+   "headline": "من بابل إلى باريس؟",
+   "keywords": [
+    "مسلة حمورابي"
+   ],
+   "image": {
+    "file": "File:Code of Hammurabi 6.jpg",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "حَكَمَ بَابِلَ مُنْذُ سَنَةِ أَلْفٍ وَسَبْعِمِئَةٍ وَاثْنَتَيْنِ وَتِسْعِينَ قَبْلَ الْمِيلَاد.",
+   "headline": "1792 قبل الميلاد",
+   "keywords": [
+    "حكم بابل"
+   ],
+   "image": {
+    "file": "File:Votive monument to Hammurabi BM 22454 n01.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَنَقَشَ أَحْكَامَهُ عَلَى حَجَرِ بَازَلْتٍ أَسْوَدَ، أَطْوَلَ مِنْ مِتْرَيْن.",
+   "headline": "بازلت أسود",
+   "keywords": [
+    "بازلت أسود"
+   ],
+   "image": {
+    "file": "File:Code of Hammurabi 56.jpg",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "move": "out"
+   }
+  },
+  {
+   "narration": "فِي أَعْلَاهُ يَقِفُ أَمَامَ شَمَش، إِلَهِ الشَّمْسِ وَالْعَدْل.",
+   "headline": "شمش إله الشمس",
+   "keywords": [
+    "شمش"
+   ],
+   "image": {
+    "file": "File:F0182 Louvre Code Hammourabi Bas-relief Sb8 rwk.jpg",
+    "focus": [
+     0.6,
+     0.45
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "وَتَحْتَهُ مِئَتَانِ وَاثْنَانِ وَثَمَانُونَ حُكْماً، بِالْمِسْمَارِيَّةِ الْأَكَّدِيَّة.",
+   "headline": "282 حكما",
+   "keywords": [
+    "بالمسمارية الأكدية"
+   ],
+   "image": {
+    "file": "File:Code of Hammurabi 47.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "أَشْهَرُهَا: مَنْ فَقَأَ عَيْنَ رَجُلٍ، تُفْقَأُ عَيْنُه.",
+   "headline": "العين بالعين",
+   "keywords": [
+    "عين رجل"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "eye",
+      "text": "العين بالعين",
+      "sub": "الحكم 196"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "أَخَذَهَا مَلِكٌ عِيلَامِيٌّ غَنِيمَةً إِلَى شُوشَ فِي إِيرَان، بَعْدَ نَحْوِ سِتَّةِ قُرُون.",
+   "headline": "غنيمة إلى شوش",
+   "keywords": [
+    "ملك عيلامي"
+   ],
+   "map": {
+    "places": [
+     {
+      "name": "بابل",
+      "lat": 32.54,
+      "lon": 44.42
+     },
+     {
+      "name": "شوش",
+      "lat": 32.19,
+      "lon": 48.25
+     }
+    ],
+    "route": true
+   }
+  },
+  {
+   "narration": "وَمَطْلَعَ الْقَرْنِ الْعِشْرِين، وَجَدَتْهَا بَعْثَةٌ فَرَنْسِيَّةٌ مَكْسُورَةً إِلَى ثَلَاثِ قِطَع.",
+   "headline": "ثلاث قطع",
+   "keywords": [
+    "بعثة فرنسية"
+   ],
+   "image": {
+    "file": "File:Royal City and Acropolis Tepes.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "right"
+   }
+  },
+  {
+   "narration": "وَهِيَ فِي مَتْحَفِ اللُّوفْرِ مُنْذُ سَنَةِ أَلْفٍ وَتِسْعِمِئَةٍ وَأَرْبَع.",
+   "headline": "1904",
+   "keywords": [
+    "متحف اللوفر"
+   ],
+   "image": {
+    "file": "File:Code of Hammurabi 38.jpg",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "إِذَنْ: نُقِشَتْ فِي بَابِل، وَحُمِلَتْ إِلَى شُوش، ثُمَّ بَارِيس. وَلَيْسَتْ أَقْدَمَ الْقَوَانِين: قَوَانِينُ أُورْنَمُّو أَسْبَق.",
+   "headline": "بابل، شوش، باريس",
+   "keywords": [
+    "أورنمو"
+   ],
+   "anim": {
+    "kind": "steps",
+    "items": [
+     {
+      "icon": "crown",
+      "text": "بابل"
+     },
+     {
+      "icon": "map-pin",
+      "text": "شوش"
+     },
+     {
+      "icon": "building-bank",
+      "text": "باريس"
+     }
+    ]
+   }
+  }
+ ],
+ "post_text": "هل كنت تعرف أن مسلة حمورابي معروضة اليوم في باريس؟ 👇",
+ "hashtags": [
+  "حمورابي",
+  "بابل",
+  "تاريخ_العراق",
+  "معلومة",
+  "هل_تعلم"
+ ],
+ "names": [
+  "حمورابي",
+  "شمش",
+  "شوش",
+  "عيلامي",
+  "الأكدية",
+  "اللوفر",
+  "أورنمو"
+ ],
+ "sources": [
+  "https://www.louvre.fr/en/the-code-of-hammurabi",
+  "https://www.history.com/articles/hammurabi",
+  "https://livescience.com/39393-code-of-hammurabi.html",
+  "https://historyofinformation.com/detail.php?entryid=2240"
+ ]
+}
