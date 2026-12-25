@@ -67,7 +67,7 @@ def last_posted(rows):
 
 def runs(workflow):
     return json.loads(gh("run", "list", "--workflow", workflow, "--limit", "10",
-                         "--json", "status,conclusion,createdAt,event"))
+                         "--json", "status,conclusion,createdAt,event,headSha"))
 
 
 def busy(rows):
@@ -75,8 +75,16 @@ def busy(rows):
 
 
 def failed_lately(rows, now):
+    """True if the last make or post failed less than BACK_OFF ago, on the code this check runs on.
+    A failure on an older commit does not hold back: a fix (or a push of kick.txt) gets one try at once."""
     done = [r for r in rows if r["status"] == "completed" and r["conclusion"] in ("success", "failure")]
-    return bool(done) and done[0]["conclusion"] == "failure" and now - when(done[0]["createdAt"]) < BACK_OFF
+    if not done or done[0]["conclusion"] != "failure" or now - when(done[0]["createdAt"]) >= BACK_OFF:
+        return False
+    sha = os.environ.get("GITHUB_SHA")
+    if sha and done[0].get("headSha") and done[0]["headSha"] != sha:
+        print("The last failed run was on an older commit (%s): trying again with this one." % done[0]["headSha"][:7])
+        return False
+    return True
 
 
 def unwritten(rows):
