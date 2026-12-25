@@ -103,6 +103,12 @@ def start(workflow, *fields):
 
 
 def check():
+    pause = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PAUSED")
+    if os.path.exists(pause):  # the owner paused the channel: nothing is posted or made until this file is removed
+        print("Paused. Nothing is posted or made. To start again, delete the file PAUSED.")
+        with open(pause, encoding="utf-8") as f:
+            print(f.read().strip())
+        return
     now = datetime.now(BAGHDAD)
     h, m = map(int, POST_AT.split(":"))
     slot = now.replace(hour=h, minute=m, second=0, microsecond=0) - timedelta(hours=1)
