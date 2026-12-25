@@ -3,10 +3,11 @@ import hashlib
 import os
 import shutil
 
-from . import audio, captions, film, gemini, pictures, voice
+from . import audio, captions, film, gemini, pictures, thumb, voice
 from . import project as P
 
 WHEN = "قصة حقيقية جديدة كل يوم، الساعة 7 مساءً"
+WHEN_WIDE = "قصص حقيقية من تاريخنا، كل أسبوع"
 
 
 def slot(v, last=False):
@@ -98,6 +99,16 @@ def make(folder, quality="final", cfg=None):
     os.makedirs(build, exist_ok=True)
     scenes = board["scenes"]
     end_card = bool(scenes[-1].get("end_card"))
+    wide = cfg.get("format") == "landscape"  # a YouTube video; otherwise a Reel
+    names = list(film.LOOKS)
+    look = board.get("look") if board.get("look") in film.LOOKS else names[int(board.get("number", 0)) % len(names)]
+    film.setup(1920, 1080, look) if wide else film.setup(1080, 1920, look)
+    print("  %s, look: %s" % ("YouTube video 1920x1080" if wide else "Reel 1080x1920", look))
+    n = 0
+    for s in scenes:
+        if s.get("chapter"):
+            n += 1
+            s["chapter_number"] = n
 
     print("1/4  Voice")
     voices, generated = get_voices(folder, board, cfg)
@@ -138,18 +149,25 @@ def make(folder, quality="final", cfg=None):
     if end_card:
         cues.append((plan[-1][3] - 1.25, "riser"))
     audio.mix([(p[1], p[2]) for p in plan], cues, seconds, "documentary", cfg.get("music_volume", 1.0),
-              os.path.join(build, "sound.wav"))
+              os.path.join(build, "sound.wav"), seed=int(board.get("number", 5)))
     ass = os.path.join(build, "captions.ass")
-    captions.write_ass(ass, plan, skip_last=end_card)
+    captions.write_ass(ass, plan, skip_last=end_card, size=(film.W, film.H), y=film.L["caption_y"], accent=film.GOLD)
     fonts = os.path.join(build, "fonts")
     os.makedirs(fonts, exist_ok=True)
     shutil.copy(os.path.join(P.ROOT, "assets", "fonts", "Vazirmatn-ExtraBold.ttf"), fonts)
 
     print("4/4  Film (%.0f seconds)" % seconds)
-    parts = film.build(board, slots, found, board.get("next_tease", ""), WHEN)
+    parts = film.build(board, slots, found, board.get("next_tease", ""), WHEN_WIDE if wide else WHEN,
+                       "الحلقة القادمة" if wide else "غداً", "اشترك" if wide else "تابعنا")
     out = os.path.join(folder, "video.mp4")
     film.render(parts, slots, seconds, os.path.join(build, "sound.wav"), ass, fonts, out, board.get("brand", ""))
 
+    if wide:  # YouTube shows a thumbnail before anyone clicks: the first photo of the story, with a few big words
+        first = next(((g, s) for g, s in zip(found, scenes) if g), None)
+        if first:
+            focus = ((first[1].get("image") or {}).get("focus") or [0.5, 0.45])
+            thumb.make(first[0]["path"], board.get("thumbnail") or board.get("title", ""),
+                       os.path.join(folder, "thumbnail.jpg"), focus, film.GOLD, board.get("brand") or "أصل السالفة")
     credits = []
     for g in found:
         if g and g["credit"] not in credits:

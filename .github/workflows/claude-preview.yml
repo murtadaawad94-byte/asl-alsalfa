@@ -28,6 +28,9 @@ jobs:
         if: hashFiles('preview/queries.json') != ''
         timeout-minutes: 40
         run: python tools/find_pictures.py preview/queries.json preview-out/pictures
+      - name: Anything else to try
+        if: hashFiles('preview/run.sh') != ''
+        run: bash preview/run.sh
       - name: Silent test videos
         if: hashFiles('preview/episodes.txt') != ''
         run: |

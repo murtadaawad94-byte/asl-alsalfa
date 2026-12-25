@@ -168,17 +168,25 @@ def reverb(x, seconds=2.6, wet=0.32, seed=11):
     return dry * (1 - wet) + out * wet * 2.2
 
 
+PROGRESSIONS = [
+    [(50, 57, 62, 65), (46, 58, 62, 65), (43, 55, 62, 67), (45, 57, 61, 64)],  # D minor, Hijaz colour on A
+    [(45, 57, 60, 64), (41, 57, 60, 65), (48, 55, 60, 64), (40, 56, 59, 64)],  # A minor, Hijaz colour on E
+    [(48, 55, 60, 63), (44, 56, 60, 63), (41, 53, 60, 65), (43, 55, 59, 62)],  # C minor, darker
+]
+
+
 def documentary_music(seconds, seed=5):
     """Slow, warm and serious: a minor progression with an Iraqi colour (the C sharp of maqam Hijaz on A),
     a low drone, soft strings and a few piano notes in a big room."""
     rng = np.random.default_rng(seed)
     n = int(SR * (seconds + 4))
     out = np.zeros(n, np.float32)
-    beat = 60 / 66
-    chords = [(50, 57, 62, 65), (46, 58, 62, 65), (43, 55, 62, 67), (45, 57, 61, 64)]
+    beat = 60 / (62 + seed % 3 * 4)
+    chords = PROGRESSIONS[seed % len(PROGRESSIONS)]
+    root = chords[0][0] - 12
 
     def add(sound, at, gain):
-        i = int(at * SR)
+        i = max(int(at * SR), 0)  # a note nudged a hair before the start must not wrap around
         part = sound[:max(n - i, 0)]
         out[i:i + len(part)] += part * gain
 
@@ -198,7 +206,7 @@ def documentary_music(seconds, seed=5):
         return s * np.minimum(t / 0.004, 1)
 
     t = np.arange(n) / SR
-    drone = (np.sin(2 * np.pi * hz(38) * t) + 0.4 * np.sin(2 * np.pi * hz(50) * t)) * (0.75 + 0.25 * np.sin(2 * np.pi * t / 17))
+    drone = (np.sin(2 * np.pi * hz(root) * t) + 0.4 * np.sin(2 * np.pi * hz(root + 12) * t)) * (0.75 + 0.25 * np.sin(2 * np.pi * t / 17))
     out += drone.astype(np.float32) * 0.22
     at, k = 0.0, 0
     bar = beat * 8
@@ -252,7 +260,7 @@ def shimmer():
     return out
 
 
-def mix(voices, cues, seconds, mood, volume, path):
+def mix(voices, cues, seconds, mood, volume, path, seed=5):
     """voices: [(start, samples)], cues: [(start, name)]"""
     n = int(SR * seconds)
     voice, fx = np.zeros(n, np.float32), np.zeros(n, np.float32)
@@ -275,7 +283,7 @@ def mix(voices, cues, seconds, mood, volume, path):
         song = np.tile(song, (n // len(song) + 1, 1))[:n]
         song = song * (0.11 / max(np.sqrt((song ** 2).mean()), 1e-4))
     else:
-        song = documentary_music(seconds) if mood == "documentary" else make_music(seconds, mood)
+        song = documentary_music(seconds, seed) if mood == "documentary" else make_music(seconds, mood)
         song = song * (0.11 / np.sqrt((song ** 2).mean()))
     # music steps back while someone is speaking
     env = (loudness(voice, 0.02) > 0.012).astype(np.float32)

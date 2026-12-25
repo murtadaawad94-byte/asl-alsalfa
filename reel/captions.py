@@ -109,24 +109,24 @@ def clean(p):
     return re.sub(r"[،؛.,;:…]+$", "", p).replace("{", "(").replace("}", ")").replace("\\", "/")
 
 
-def write_ass(path, scenes, skip_last=False):
+def write_ass(path, scenes, skip_last=False, size=(1080, 1920), y=1470, accent=(236, 186, 82)):
     """Captions that follow the voice, in the documentary style: white, with the key words in gold.
     scenes: [(scene, voice start, voice samples, scene start, scene end)]. Titles are drawn by film.py."""
     head = """[Script Info]
 ScriptType: v4.00+
-PlayResX: 1080
-PlayResY: 1920
+PlayResX: %(w)d
+PlayResY: %(h)d
 WrapStyle: 0
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Say,Vazirmatn ExtraBold,82,&H00FFFFFF,&H00FFFFFF,&H50101010,&H8C000000,0,0,0,0,100,100,0,0,1,3.5,4,5,90,90,0,-1
-Style: Key,Vazirmatn ExtraBold,86,&H0052BAEC,&H00FFFFFF,&H50101010,&H8C000000,0,0,0,0,100,100,0,0,1,3.5,4,5,90,90,0,-1
+Style: Key,Vazirmatn ExtraBold,86,%(key)s,&H00FFFFFF,&H50101010,&H8C000000,0,0,0,0,100,100,0,0,1,3.5,4,5,90,90,0,-1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-"""
+""" % dict(w=size[0], h=size[1], key="&H00%02X%02X%02X" % (accent[2], accent[1], accent[0]))
     rows = []
 
     def line(a, b, style, effect, text):
@@ -140,6 +140,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             b = items[i + 1][0] if i + 1 < len(items) else min(b + 0.3, end - at)
             hot = any(k and k.strip(BREAK) in p for k in scene["keywords"]) or bool(re.search(r"\d", p))
             line(at + a, at + b, "Key" if hot else "Say",
-                 r"\pos(540,1470)\fad(70,40)\fscx96\fscy96\t(0,140,\fscx100\fscy100)", clean(p))
+                 r"\pos(%d,%d)\fad(70,40)\fscx96\fscy96\t(0,140,\fscx100\fscy100)" % (size[0] // 2, y), clean(p))
     with open(path, "w", encoding="utf-8") as f:
         f.write(head + "\n".join(rows) + "\n")

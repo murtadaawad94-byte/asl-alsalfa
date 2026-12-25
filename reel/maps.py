@@ -44,7 +44,7 @@ class Map:
         span_y = max(max(lats) - min(lats), 1e-6)
         least = float(spec.get("span", 9 if len(self.places) == 1 else 4))  # degrees shown at least
         # pixels per degree, so that every place fits with room for labels
-        self.k = min(self.W * 0.62 / max(span_x, least * 0.56), self.H * 0.5 / max(span_y, least))
+        self.k = min(self.W * 0.62 / max(span_x, least * 0.56), self.H * (0.42 if self.W > self.H else 0.5) / max(span_y, least))
         self.Z = 1.5  # the base map is bigger than the frame, for the camera to move in
         self.base = self._draw_base()
         self.labels = [np.asarray(T.render(p["name"], "Black", 58, shadow=(0, 0, 0, 230), blur=8, offset=(0, 3), stroke=3,
@@ -53,7 +53,7 @@ class Map:
     def xy(self, lat, lon, z=1.0):
         """Position on the base map."""
         x = (lon - self.lon0) * self.c * self.k * self.Z + self.W * self.Z / 2
-        y = -(lat - self.lat0) * self.k * self.Z + self.H * self.Z / 2 + self.H * self.Z * 0.03
+        y = -(lat - self.lat0) * self.k * self.Z + self.H * self.Z / 2 + self.H * self.Z * (0.09 if self.W > self.H else 0.03)
         return x, y
 
     def _draw_base(self):

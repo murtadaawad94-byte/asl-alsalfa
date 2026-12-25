@@ -44,10 +44,13 @@ def next_tease(number, ch, known):
     return next((t["tease"] for t in ch["topics"] if t["topic"] not in done), "قِصَّةٌ لَمْ تَسْمَعْهَا مِنْ قَبْل")
 
 
-def make(number, quality, silent):
+def make(number, quality, silent, fmt="portrait", look=None):
     P.load_env()
     ch, cfg, known = read(os.path.join(CH, "channel.json")), P.load_config(), episodes()
     cfg.update({k: ch[k] for k in ("audience", "seconds", "max_seconds", "voice") if k in ch})
+    cfg["format"] = fmt
+    if fmt == "landscape":
+        cfg["max_seconds"] = 0  # a YouTube video has no 90-second limit
     done = read(HISTORY) if os.path.exists(HISTORY) else []
     # MADE: episode numbers already in the queue or posted, so nothing is made twice
     made = set(done) | {int(n) for n in os.environ.get("MADE", "").split() if n.isdigit()}
@@ -64,6 +67,8 @@ def make(number, quality, silent):
     board["scenes"].append(dict(narration=call, headline="", keywords=[], end_card=True))
     board["next_tease"] = P.plain(tease)
     board["brand"] = ch["brand"]
+    if look:
+        board["look"] = look
     board["post_text"] += "\n\n➕ تابع «%s»: قصة جديدة كل يوم، الساعة 7 مساءً." % ch["name"]
     board = P.check(board)
     folder = os.path.join(P.ROOT, "projects", "%03d" % number)
@@ -81,6 +86,8 @@ def make(number, quality, silent):
     os.makedirs(OUT)
     shutil.copy(video, os.path.join(OUT, "video.mp4"))
     shutil.copy(os.path.join(folder, "post.txt"), OUT)
+    if os.path.exists(os.path.join(folder, "thumbnail.jpg")):
+        shutil.copy(os.path.join(folder, "thumbnail.jpg"), OUT)
     info = read(os.path.join(folder, "build", "result.json"))
     info.update(number=number, title=board["title"])
     P.save_json(os.path.join(OUT, "info.json"), info)
@@ -111,6 +118,9 @@ def main():
     m.add_argument("--number", type=int)
     m.add_argument("--final", action="store_true")
     m.add_argument("--silent", action="store_true")
+    m.add_argument("--format", choices=("portrait", "landscape"), default="portrait",
+                   help="portrait: a Reel for Facebook and Instagram; landscape: a YouTube video")
+    m.add_argument("--look", choices=("gold", "ember", "teal"))
     p = sub.add_parser("post")
     p.add_argument("--to", choices=("all", "both", "facebook", "instagram", "youtube"), default="all")
     sub.add_parser("wait").add_argument("clock")
@@ -123,7 +133,7 @@ def main():
     a = ap.parse_args()
     try:
         if a.command == "make":
-            make(a.number, "final" if a.final else "draft", a.silent)
+            make(a.number, "final" if a.final else "draft", a.silent, a.format, a.look)
         elif a.command == "wait":
             wait(a.clock)
         elif a.command == "check":
