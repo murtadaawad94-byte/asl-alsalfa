@@ -18,8 +18,11 @@ import shutil
 import sys
 import time
 
-from reel import edit, post, youtube
+from reel import post, youtube
 from reel import project as P
+
+# reel.edit (making a video) needs Pillow and more, which posting, waiting and the key checks do not install:
+# it is imported only in make(), so those small jobs never break when the video code grows.
 
 CH = os.path.join(P.ROOT, "channels", "asl")
 EPISODES, HISTORY = os.path.join(CH, "episodes"), os.path.join(CH, "done.json")
@@ -45,6 +48,7 @@ def next_tease(number, ch, known):
 
 
 def make(number, quality, silent, fmt="portrait", look=None):
+    from reel import edit
     P.load_env()
     ch, cfg, known = read(os.path.join(CH, "channel.json")), P.load_config(), episodes()
     cfg.update({k: ch[k] for k in ("audience", "seconds", "max_seconds", "voice") if k in ch})

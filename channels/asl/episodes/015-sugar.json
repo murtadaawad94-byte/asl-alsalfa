@@ -1,0 +1,239 @@
+{
+ "number": 15,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "sugar",
+ "topic": "How the word sugar travelled from Sanskrit through Arabic to Europe",
+ "title": "كيف طافت كلمة سكر العالم؟",
+ "tease": "كَيْفَ طَافَتْ كَلِمَةُ سُكَّرٍ الْعَالَم",
+ "theme": "coral",
+ "music": "calm",
+ "scenes": [
+  {
+   "narration": "لِمَاذَا تُشْبِهُ كَلِمَةُ شُوغَرْ الْإِنْجِلِيزِيَّةُ كَلِمَةَ سُكَّرٍ الْعَرَبِيَّة؟",
+   "headline": "Sugar = سكر؟",
+   "keywords": [
+    "شوغر"
+   ],
+   "image": {
+    "file": "File:Würfelzucker -- 2018 -- 3564.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "أَصْلُهَا فِي الْهِنْد: شَرْكَرَا بِالسَّنْسِكْرِيتِيَّة، وَمَعْنَاهَا الْأَوَّلُ الْحَصَى.",
+   "headline": "شركرا = حصى",
+   "keywords": [
+    "شركرا"
+   ],
+   "image": {
+    "file": "File:Sugar 2xmacro.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "وَحِينَ وَصَلَ رِجَالُ الْإِسْكَنْدَرِ إِلَى الْهِنْد، عَجِبُوا مِنْ عَسَلٍ بِلَا نَحْل.",
+   "headline": "325 قبل الميلاد",
+   "keywords": [
+    "عسل بلا نحل"
+   ],
+   "image": {
+    "file": "File:Sugarcane field in Salem.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "وَنَحْوَ سَنَةِ ثَلَاثِمِئَةٍ وَخَمْسِينَ لِلْمِيلَاد، تَعَلَّمَ الْهُنُودُ تَحْوِيلَ عَصِيرِ الْقَصَبِ إِلَى بَلُّورَات.",
+   "headline": "350 للميلاد",
+   "keywords": [
+    "بلورات"
+   ],
+   "anim": {
+    "kind": "steps",
+    "items": [
+     {
+      "icon": "plant",
+      "text": "قصب"
+     },
+     {
+      "icon": "droplet",
+      "text": "عصير"
+     },
+     {
+      "icon": "diamond",
+      "text": "بلورات"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "وَسَمَّوْهَا خَنْدَا، وَمِنْهَا عَلَى الْأَرْجَحِ كَلِمَةُ قَنْد، وَكَانْدِي بِالْإِنْجِلِيزِيَّة.",
+   "headline": "خندا، قند، Candy",
+   "keywords": [
+    "خندا"
+   ],
+   "image": {
+    "file": "File:Misri.JPG",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "وَبِحُلُولِ الْقَرْنِ السَّادِسِ عَلَى الْأَقَلّ، وَصَلَ السُّكَّرُ إِلَى فَارِس، فَصَارَ اسْمُهُ شَكَر.",
+   "headline": "شكر",
+   "keywords": [
+    "فارس"
+   ],
+   "map": {
+    "places": [
+     {
+      "name": "الهند",
+      "lat": 22.0,
+      "lon": 78.0
+     },
+     {
+      "name": "فارس",
+      "lat": 32.0,
+      "lon": 53.0
+     }
+    ],
+    "route": true
+   }
+  },
+  {
+   "narration": "وَمِنْ شَكَرٍ، عَلَى الْأَرْجَح، جَاءَتْ كَلِمَةُ سُكَّرٍ الْعَرَبِيَّة.",
+   "headline": "شكر، سكر",
+   "keywords": [
+    "على الأرجح"
+   ],
+   "anim": {
+    "kind": "compare",
+    "items": [
+     {
+      "icon": "message-circle",
+      "text": "شكر",
+      "sub": "الفارسية"
+     },
+     {
+      "icon": "message-circle",
+      "text": "سكر",
+      "sub": "العربية"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "وَحَمَلَ الْعَرَبُ الْقَصَبَ وَاسْمَهُ إِلَى مِصْرَ وَصِقِلِّيَةَ وَالْأَنْدَلُس.",
+   "headline": "مصر، صقلية، الأندلس",
+   "keywords": [
+    "الأندلس"
+   ],
+   "map": {
+    "places": [
+     {
+      "name": "مصر",
+      "lat": 30.04,
+      "lon": 31.24
+     },
+     {
+      "name": "صقلية",
+      "lat": 37.6,
+      "lon": 14.0
+     },
+     {
+      "name": "الأندلس",
+      "lat": 37.88,
+      "lon": -4.78
+     }
+    ],
+    "route": true
+   }
+  },
+  {
+   "narration": "فَصَارَ سُوكَّارُومَ بِاللَّاتِينِيَّة، وَسُوكْرَ بِالْفَرَنْسِيَّة، ثُمَّ شُوغَرْ بِالْإِنْجِلِيزِيَّة.",
+   "headline": "Succarum / Sucre / Sugar",
+   "keywords": [
+    "شوغر"
+   ],
+   "image": {
+    "file": "File:Zuckerhüte Zucker-Museum.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "right"
+   }
+  },
+  {
+   "narration": "إِذَنْ: شُوغَرْ هِيَ سُكَّرٌ عَرَبِيّ، جَاءَ مِنْ شَكَرٍ فَارِسِيّ، أَصْلُهُ حَصًى هِنْدِيّ.",
+   "headline": "حصى، شكر، سكر",
+   "keywords": [
+    "حصى هندي"
+   ],
+   "anim": {
+    "kind": "steps",
+    "items": [
+     {
+      "icon": "grain",
+      "text": "شركرا"
+     },
+     {
+      "icon": "map-pin",
+      "text": "شكر"
+     },
+     {
+      "icon": "map-pin",
+      "text": "سكر"
+     },
+     {
+      "icon": "world",
+      "text": "Sugar"
+     }
+    ]
+   }
+  }
+ ],
+ "post_text": "هل كنت تعرف أن كلمة Sugar جاءت من السكر العربي، وقبله من الفارسية والهند؟ 👇",
+ "hashtags": [
+  "سكر",
+  "أصل_الكلمات",
+  "لغة",
+  "معلومة",
+  "هل_تعلم"
+ ],
+ "names": [
+  "شركرا",
+  "السنسكريتية",
+  "الإسكندر",
+  "خندا",
+  "قند",
+  "كاندي",
+  "شكر",
+  "صقلية",
+  "الأندلس",
+  "سوكاروم",
+  "سوكر",
+  "شوغر"
+ ],
+ "sources": [
+  "https://www.etymonline.com/word/sugar",
+  "https://en.wikipedia.org/wiki/History_of_sugar",
+  "https://www.worldhistory.org/article/1784/sugar--the-rise-of-the-plantation-system/",
+  "https://languagelog.ldc.upenn.edu/nll/?p=18580"
+ ]
+}

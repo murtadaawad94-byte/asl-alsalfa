@@ -1,0 +1,204 @@
+{
+ "number": 16,
+ "language": "msa",
+ "voice_style": "a clear, articulate and warm documentary storyteller, unhurried, every word fully pronounced",
+ "slug": "mudhif",
+ "topic": "The marshes of southern Iraq and how reed houses are built",
+ "title": "كيف يبنى بيت من قصب؟",
+ "tease": "كَيْفَ يُبْنَى بَيْتٌ مِنْ قَصَب",
+ "theme": "mint",
+ "music": "calm",
+ "scenes": [
+  {
+   "narration": "كَيْفَ يُبْنَى بَيْتٌ كَبِيرٌ مِنَ الْقَصَبِ وَحْدَه؟",
+   "headline": "بيت من قصب؟",
+   "keywords": [
+    "القصب"
+   ],
+   "image": {
+    "file": "File:اهوار العراق ليلا.jpg",
+    "focus": [
+     0.45,
+     0.45
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "إِنَّهُ الْمَضِيف، دَارُ الضِّيَافَةِ وَالْمَجَالِسِ فِي أَهْوَارِ جَنُوبِ الْعِرَاق.",
+   "headline": "المضيف",
+   "keywords": [
+    "المضيف"
+   ],
+   "map": {
+    "places": [
+     {
+      "name": "الأهوار",
+      "lat": 31.0,
+      "lon": 47.0
+     }
+    ],
+    "route": false
+   }
+  },
+  {
+   "narration": "قَصَبُ الْأَهْوَارِ يَطُولُ حَتَّى سَبْعَةِ أَمْتَارٍ وَنِصْف.",
+   "headline": "7.5 متر",
+   "keywords": [
+    "سبعة أمتار ونصف"
+   ],
+   "image": {
+    "file": "File:Chibaish Marches, Iraq - An Nasiriyah.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "يُحْزَمُ الْقَصَبُ أَعْمِدَةً غَلِيظَة، تُغْرَسُ بِعُمْقِ مِتْرٍ فِي صَفَّيْن.",
+   "headline": "حفر بعمق متر",
+   "keywords": [
+    "أعمدة غليظة"
+   ],
+   "image": {
+    "file": "File:Roofing of reed Mudhif - guesthouse, Southern marshlands, Iraq.jpg",
+    "focus": [
+     0.4,
+     0.5
+    ],
+    "move": "right"
+   }
+  },
+  {
+   "narration": "ثُمَّ تُحْنَى رُؤُوسُهَا، وَيُرْبَطُ كُلُّ عَمُودٍ بِمُقَابِلِه، فَتَصِيرُ أَقْوَاساً.",
+   "headline": "أقواس من قصب",
+   "keywords": [
+    "أقواساً"
+   ],
+   "image": {
+    "file": "File:مضيف قصب سومري Sumerian Reed Mudhif.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "وَفَوْقَهَا تُمَدُّ حُصُرٌ مِنَ الْقَصَب، وَحَتَّى الْحِبَالُ مِنْ قَصَبٍ مَدْقُوق.",
+   "headline": "حصر وحبال من قصب",
+   "keywords": [
+    "قصب مدقوق"
+   ],
+   "image": {
+    "file": "File:Reed houses, Iraq marshes 1978 - panoramio.jpg",
+    "focus": [
+     0.4,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "وَتُحَدِّدُ الْعَشِيرَةُ عَدَدَ الْأَقْوَاس، وَقَدْ يَبْلُغُ خَمْسَةَ عَشَرَ قَوْساً.",
+   "headline": "حتى 15 قوسا",
+   "keywords": [
+    "العشيرة"
+   ],
+   "anim": {
+    "kind": "count",
+    "items": [
+     {
+      "icon": "building-arch",
+      "count": 15,
+      "text": "حتى 15 قوسا"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "يُبْنَى فِي أُسْبُوعٍ إِلَى خَمْسِينَ يَوْماً، وَيَدُومُ عَشْرَ سَنَوَاتٍ إِلَى خَمْسَ عَشْرَة.",
+   "headline": "",
+   "keywords": [
+    "خمسين يوماً"
+   ],
+   "anim": {
+    "kind": "compare",
+    "items": [
+     {
+      "icon": "calendar",
+      "text": "البناء",
+      "sub": "أسبوع إلى 50 يوما"
+     },
+     {
+      "icon": "hourglass",
+      "text": "العمر",
+      "sub": "10 إلى 15 سنة"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "وَعَلَى حَوْضٍ مِنَ الْوَرْكَاءِ عُمْرُهُ أَكْثَرُ مِنْ خَمْسَةِ آلَافِ عَام، يَظْهَرُ مَضِيفٌ مِثْلُه.",
+   "headline": "5000 عام",
+   "keywords": [
+    "الوركاء"
+   ],
+   "image": {
+    "file": "File:Uruk Trough.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "إِذَنْ: قَصَبٌ يُحْزَمُ وَيُغْرَسُ وَيُحْنَى أَقْوَاساً، ثُمَّ يُغَطَّى بِالْحُصُر، كَمَا فَعَلَ السُّومَرِيُّون.",
+   "headline": "كما بناه السومريون",
+   "keywords": [
+    "السومريون"
+   ],
+   "anim": {
+    "kind": "steps",
+    "items": [
+     {
+      "icon": "plant",
+      "text": "يحزم"
+     },
+     {
+      "icon": "shovel",
+      "text": "يغرس"
+     },
+     {
+      "icon": "building-arch",
+      "text": "يحنى"
+     },
+     {
+      "icon": "layout-grid",
+      "text": "يغطى"
+     }
+    ]
+   }
+  }
+ ],
+ "post_text": "هل جلست يوما في مضيف من قصب في الأهوار؟ 👇",
+ "hashtags": [
+  "المضيف",
+  "الأهوار",
+  "العراق",
+  "تراث",
+  "هل_تعلم"
+ ],
+ "names": [
+  "المضيف",
+  "الأهوار",
+  "الوركاء",
+  "السومريون"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Mudhif",
+  "https://craftsofiraq.uvic.ca/iraqi-marshes-reed-house-builders/",
+  "https://www.aramcoworld.com/articles/2024/meet-me-at-the-mudhif",
+  "https://www.aramcoworld.com/learning-center/lessons/2024/building-a-mudhif-overcoming-challenges-to-achieve-sustainable-architecture",
+  "https://www.thenationalnews.com/weekend/2022/03/04/the-ancient-reed-houses-linking-iraqis-to-the-past"
+ ]
+}
