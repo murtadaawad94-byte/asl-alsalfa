@@ -4,7 +4,7 @@
  "language": "msa",
  "theme": "night",
  "seconds": 86,
- "voice": "Charon",
+ "voice": "Fenrir",
  "audience": "Arabic-speaking adults aged 18 to 45 who love true dark stories, unsolved mysteries, curses and legends from Iraq, the Arab world and everywhere else",
  "calls": [
   "إِذَا أَرَدْتَ الْمَزِيدَ مِنَ الظَّلَام، تَابِعْ مَا وَرَاءَ السَّالِفَة. وَغَداً: {next}.",
@@ -19,7 +19,7 @@
   "The goal is views and watch time, not teaching. Scene 1 is the hook, at most 8 words (2 to 3 seconds): a shocking event, a danger or a mystery, told as a fact. Never a school question, never 'هل تعلم', never an introduction.",
   "Every scene opens a new question or makes the danger bigger. Keep the answer, or the strangest fact, for the last two scenes. The last scene can end with an open question that makes people comment.",
   "Few dates and few names: only the ones the story needs. Story first, details second.",
-  "Change the shape of every episode so the channel never looks like a template (YouTube stops paying for repeated content): a countdown of clues, starting at the end and going back, one detail nobody noticed, the victim's last day, two versions of what happened, a legend then the truth. Keep the identity: dark look, calm voice, tense music, the channel's name.",
+  "Change the shape of every episode so the channel never looks like a template (YouTube stops paying for repeated content): a countdown of clues, starting at the end and going back, one detail nobody noticed, the victim's last day, two versions of what happened, a legend then the truth. Keep the identity: dark look, an energetic and gripping voice, tense music, a quick pace, the channel's name.",
   "Length: 9 or 10 scenes and 80 to 97 words of narration in all, one or two short sentences per scene. Check it with P.check(board, 85): a note means it is too long or a picture is missing.",
   "Pictures: at least 7 scenes in 10 are real photos from Wikimedia Commons or maps ('image' or 'map'); at most 3 are animations ('anim'). See WRITING.md.",
   "Use ONLY facts from sources that were opened and read, and list the links. Say a legend is a legend (تقول الأسطورة، يروي الناس), never present it as fact. If sources disagree, say so in a few words.",
@@ -116,8 +116,18 @@
  "max_seconds": 89,
  "first_episode": 17,
  "style": {
-  "voice_style": "a calm, low and mysterious storyteller, unhurried, almost whispering at the tense moments, every word fully pronounced",
+  "voice_style": "an energetic, young and gripping storyteller, fast-paced and urgent like a thriller trailer, suspense in every sentence, never slow, never like an old documentary narrator, every word clearly pronounced",
   "music": "tense",
   "theme": "night"
+ },
+ "voice_speed": 1.08,
+ "pause_max": 0.3,
+ "remake": {
+  "numbers": [
+   17,
+   18
+  ],
+  "after_run": 51861981009,
+  "why": "made again on 26 December 2026 with the new energetic voice; the old makes stay in Releases"
  }
 }

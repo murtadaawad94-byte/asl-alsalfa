@@ -11,7 +11,7 @@ teaching style: they stay saved, but are never made or posted by themselves, and
 - **Every scene opens a loop** (a question the viewer wants answered) or raises the danger. Answer it a little later.
 - **Keep the strangest fact for the end**, and end on it or on an open question that makes people comment.
   No «إذن» and no summary of a lesson.
-- **Few dates and names.** Story first. A calm, low, mysterious voice; tense music; the dark theme `night`.
+- **Few dates and names.** Story first. An energetic, young, gripping voice (Gemini voice `Fenrir`, read 8% faster, long pauses cut short); tense music; the dark theme `night`.
 - **Never the same shape twice in a row** (YouTube does not pay for repeated content). Shapes to rotate:
   a countdown of clues; start at the end and go back; one detail nobody noticed; the last day; two versions of what
   happened; the legend, then the truth. Mix Iraq and the Arab world with the rest of the world.

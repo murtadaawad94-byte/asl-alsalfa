@@ -112,6 +112,12 @@ def make(folder, quality="final", cfg=None):
 
     print("1/4  Voice")
     voices, generated = get_voices(folder, board, cfg)
+    # a quick pace keeps people watching: long pauses get short, and the voice can be read a little faster
+    voices = [audio.tighten(v, float(cfg.get("pause_max") or 0)) for v in voices]
+    speed = float(cfg.get("voice_speed") or 1)
+    if speed > 1.001:
+        voices = [audio.faster(v, speed) for v in voices]
+        print("  the voice is read %.0f%% faster, for a quicker pace" % ((speed - 1) * 100))
     voices = fit(voices, float(cfg.get("max_seconds") or 0))
     board["voice_generated"] = generated
 

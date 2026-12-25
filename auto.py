@@ -51,13 +51,15 @@ def make(number, quality, silent, fmt="portrait", look=None):
     from reel import edit
     P.load_env()
     ch, cfg, known = read(os.path.join(CH, "channel.json")), P.load_config(), episodes()
-    cfg.update({k: ch[k] for k in ("audience", "seconds", "max_seconds", "voice") if k in ch})
+    cfg.update({k: ch[k] for k in ("audience", "seconds", "max_seconds", "voice", "voice_speed", "pause_max") if k in ch})
     cfg["format"] = fmt
     if fmt == "landscape":
         cfg["max_seconds"] = 0  # a YouTube video has no 90-second limit
     done = read(HISTORY) if os.path.exists(HISTORY) else []
     # MADE: episode numbers already in the queue or posted, so nothing is made twice
-    made = set(done) | {int(n) for n in os.environ.get("MADE", "").split() if n.isdigit()}
+    # channel.json "remake": episodes made again (a new voice, say); their old makes do not count as made
+    redo = {int(n) for n in (ch.get("remake") or {}).get("numbers", [])}
+    made = (set(done) - redo) | {int(n) for n in os.environ.get("MADE", "").split() if n.isdigit()}
     again = number is not None and number in made
     first = int(ch.get("first_episode", 1))  # older episodes are kept, but only made when asked for by number
     number = number or min((n for n in sorted(known) if n not in made and n >= first), default=None)

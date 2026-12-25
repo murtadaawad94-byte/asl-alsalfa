@@ -33,7 +33,7 @@ jobs:
         run: |
           N=$(python daily.py waiting)
           echo "Waiting: $N"
-          MADE=$(gh release list --limit 200 --json tagName --jq '[.[].tagName | select(startswith("asl-")) | split("-")[1]] | join(" ")')
+          MADE=$(python daily.py made)  # numbers already made; old makes listed under "remake" in channel.json are left out
           echo "Already made: $MADE"
           echo "MADE=$MADE" >> "$GITHUB_ENV"
           if [ "$N" -ge 3 ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then echo "full=yes" >> "$GITHUB_OUTPUT"; fi
