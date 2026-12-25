@@ -7,6 +7,8 @@ and the permission to upload, in one of two ways:
         encrypted with YT_CLIENT_SECRET in a draft release that only the owner can see (YT_CONNECTION_FILE)
     or YT_REFRESH_TOKEN, made on a computer with:  python auto.py youtube-login
 Optional: YT_PRIVACY (public, unlisted or private; public if not set).
+Optional: YT_CHANNEL, the name of the YouTube channel to upload to (the channel's "name" in channel.json if not set).
+    Nothing is uploaded to any other channel, so a sign-in with the wrong channel can never post there.
 """
 import base64
 import hashlib
@@ -39,6 +41,49 @@ EXPIRED = ("YouTube refused the saved permission: it was cancelled or it expired
            "Then run Actions > 4. Connect YouTube again (or replace YT_REFRESH_TOKEN if you use the computer way).")
 NOT_CONNECTED = ("YouTube is not connected yet. Follow the YouTube steps in the README (section يوتيوب): save YT_CLIENT_ID "
                  "and YT_CLIENT_SECRET, then run Actions > 4. Connect YouTube from your phone.")
+
+
+def wanted_channel():
+    """The channel that videos may go to: YT_CHANNEL, or the name of the channel in channels/asl/channel.json."""
+    name = os.environ.get("YT_CHANNEL", "").strip()
+    if not name:
+        try:
+            with open(os.path.join(P.ROOT, "channels", "asl", "channel.json"), encoding="utf-8-sig") as f:
+                name = json.load(f).get("name", "")
+        except (OSError, ValueError):
+            name = ""
+    return name.strip()
+
+
+def _same(name):
+    """A channel name without vowel marks, spaces, quotes or punctuation, and with one form of alef, ta marbuta and ya."""
+    name = re.sub(r"[\u064B-\u065F\u0670\u0640]", "", name or "")
+    name = re.sub(r"[\W_]+", "", name).lower()
+    return name.translate(str.maketrans("أإآٱةى", "ااااهي"))
+
+
+def right_channel(names):
+    """True if one of these YouTube channel names is the wanted channel (or no wanted channel is known)."""
+    want = _same(wanted_channel())
+    return not want or any(want in _same(n) for n in names if _same(n))
+
+
+def channel_names(token):
+    r = requests.get(API + "/channels", params={"part": "snippet", "mine": "true"},
+                     headers={"Authorization": "Bearer " + token}, timeout=60)
+    return [c["snippet"]["title"] for c in r.json().get("items", [])] if r.ok else None
+
+
+def wrong_channel():
+    """Why the connected YouTube channel must not be used, in words; empty when it is the right one."""
+    names = channel_names(access_token())
+    if names is None:
+        return ("a check of the channel: YouTube did not say which channel is connected, so nothing was uploaded "
+                "(it is tried again with the next video)")
+    if not right_channel(names):
+        return ("the right channel: YouTube is connected to «%s», not «%s». Run Actions > 4. Connect YouTube again and "
+                "choose «%s» at google.com/device" % ("، ".join(names) or "no channel", wanted_channel(), wanted_channel()))
+    return ""
 
 
 def connection_file():
@@ -212,9 +257,10 @@ def check():
     info = requests.get("https://oauth2.googleapis.com/tokeninfo", params={"access_token": token}, timeout=60).json()
     if "youtube.upload" not in info.get("scope", "") and "auth/youtube " not in info.get("scope", "") + " ":
         raise P.Problem("The YouTube token cannot upload. Make a new one with: python auto.py youtube-login")
-    r = requests.get(API + "/channels", params={"part": "snippet", "mine": "true"},
-                     headers={"Authorization": "Bearer " + token}, timeout=60)
-    names = [c["snippet"]["title"] for c in r.json().get("items", [])] if r.ok else []
+    names = channel_names(token) or []
+    if names and not right_channel(names):
+        raise P.Problem("YouTube is connected to «%s», not «%s», so nothing will be uploaded. Run Actions > 4. Connect "
+                        "YouTube again and choose «%s» at google.com/device." % ("، ".join(names), wanted_channel(), wanted_channel()))
     print("YouTube: ready to upload to %s" % (", ".join(names) or "your channel (its name could not be read)"))
     return True
 
@@ -339,6 +385,12 @@ def connect_finish(state_path, out_path):
     if r.ok and not names:
         raise P.Problem("This Google account has no YouTube channel. Run 4. Connect YouTube again and pick the account "
                         "(or brand account) of the channel «أصل السالفة».")
+    if names and not right_channel(names):
+        raise P.Problem("You chose the channel «%s», but videos go only to «%s», so this connection was not saved. Run "
+                        "4. Connect YouTube again. At google.com/device, Google lists the account and its channels: choose «%s» "
+                        "(it can be listed under its own name, as a brand account). If that channel belongs to another "
+                        "Google account, sign in with that one. (To use another channel on purpose, set the variable "
+                        "YT_CHANNEL to its exact name.)" % ("، ".join(names), wanted_channel(), wanted_channel()))
     channel = ", ".join(names) or "(name could not be read)"
     seal(refresh, channel, out_path)
     print("Connected to the YouTube channel: %s" % channel)

@@ -147,6 +147,17 @@ def everywhere(video, text, to=("facebook", "instagram", "youtube"), generated_v
             with open(os.path.join(here, "youtube-missing.txt"), "w", encoding="utf-8") as f:
                 f.write(", ".join(youtube.missing()))
             continue
+        if place == "youtube":
+            try:
+                wrong = youtube.wrong_channel()
+            except (P.Problem, requests.RequestException):
+                wrong = ""  # the upload below meets the same problem and reports it as a failure
+            if wrong:
+                # never upload to another channel: say so in the same issue as "not connected"
+                print("youtube: NOT POSTED. Missing: %s" % wrong)
+                with open(os.path.join(here, "youtube-missing.txt"), "w", encoding="utf-8") as f:
+                    f.write(wrong)
+                continue
         missing = [k for k in need.get(place, ()) if not os.environ.get(k, "").strip()]
         if missing:
             print("%s: skipped, no %s" % (place, " or ".join(missing)))

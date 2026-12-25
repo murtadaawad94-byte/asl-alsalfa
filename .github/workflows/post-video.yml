@@ -97,6 +97,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+          YT_CHANNEL: ${{ vars.YT_CHANNEL }} # optional: the YouTube channel's name, if it is not the name in channel.json
         run: |
           set -o pipefail
           python auto.py post --to "$TO" 2>&1 | tee post.log

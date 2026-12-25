@@ -28,6 +28,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CHANNEL: ${{ vars.YT_CHANNEL }}
         run: |
           if gh release download youtube-connection --pattern youtube-connection.json --dir "$RUNNER_TEMP" --clobber 2>/dev/null; then
             export YT_CONNECTION_FILE="$RUNNER_TEMP/youtube-connection.json"
