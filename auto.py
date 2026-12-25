@@ -59,7 +59,8 @@ def make(number, quality, silent, fmt="portrait", look=None):
     # MADE: episode numbers already in the queue or posted, so nothing is made twice
     made = set(done) | {int(n) for n in os.environ.get("MADE", "").split() if n.isdigit()}
     again = number is not None and number in made
-    number = number or min((n for n in sorted(known) if n not in made), default=None)
+    first = int(ch.get("first_episode", 1))  # older episodes are kept, but only made when asked for by number
+    number = number or min((n for n in sorted(known) if n not in made and n >= first), default=None)
     if number is None:
         raise P.Problem("Every written episode is made already. Claude writes the next ones: ask it.")
     board = known.get(number)

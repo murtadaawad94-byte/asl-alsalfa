@@ -1,7 +1,25 @@
 # Writing an episode (for Claude)
 
 Each episode is one file, `channels/asl/episodes/NNN-slug.json`. Follow the rules in `channels/asl/channel.json`
-and copy the shape of the newest episodes. A scene looks like this:
+and copy the shape of the newest episodes (017 and later). Episodes before `first_episode` in channel.json are the old
+teaching style: they stay saved, but are never made or posted by themselves, and are not examples to copy.
+
+## The style (since 26 December 2026): dark true stories that people watch to the end
+
+- **Scene 1 is the hook**, 2 to 3 seconds, at most 8 words: a shocking fact, a danger or a mystery.
+  Good: «حُفْرَةٌ وَاحِدَة... فِيهَا أَرْبَعٌ وَسَبْعُونَ جُثَّةً تَلْبَسُ الذَّهَب.» Bad: a school question, «هل تعلم», an introduction.
+- **Every scene opens a loop** (a question the viewer wants answered) or raises the danger. Answer it a little later.
+- **Keep the strangest fact for the end**, and end on it or on an open question that makes people comment.
+  No «إذن» and no summary of a lesson.
+- **Few dates and names.** Story first. A calm, low, mysterious voice; tense music; the dark theme `night`.
+- **Never the same shape twice in a row** (YouTube does not pay for repeated content). Shapes to rotate:
+  a countdown of clues; start at the end and go back; one detail nobody noticed; the last day; two versions of what
+  happened; the legend, then the truth. Mix Iraq and the Arab world with the rest of the world.
+- **Pictures: at least 7 scenes in 10 are real** (`image` from Wikimedia Commons, or `map`); at most 3 are `anim`.
+- **True and safe:** facts only from sources that were opened and read, linked in `sources`. A legend is called a
+  legend. No recent murders, no blood or gory details, no living people, no politics, sects or religious disputes.
+
+A scene looks like this:
 
 ```json
 {
@@ -46,10 +64,20 @@ if it does not exist, and never merge its `preview` folder into `main`):
 3. Put the chosen file names into the episode. To see the finished look without spending voice, write the episode
    numbers into `preview/episodes.txt` and push again: silent test videos appear on the same output branch.
 
+## Animations (at most 3 scenes in 10)
+
+An `anim` scene draws clean line icons in the colours of the look (Tabler outline icons, `assets/icons`). Kinds:
+`focus` (one icon, a text and a sub-text), `count` (one icon and a number that counts up), `compare` (two items),
+`steps` and `timeline` (2 to 5 items), `mix` (ingredients, the last one is the result). Examples are in `reel/anim.py`.
+
+```json
+  "anim": {"kind": "focus", "items": [{"icon": "skull", "text": "ضربة واحدة", "sub": "في مؤخرة الرأس"}]}
+```
+
 ## Checking
 
 ```
-python -c "import json; from reel import project as P; P.check(json.load(open('PATH', encoding='utf-8')), 90)"
+python -c "import json; from reel import project as P; P.check(json.load(open('PATH', encoding='utf-8')), 85)"
 ```
 
 Any line starting with `note:` must be fixed: too long, a missing picture or map, a wrong map place, a wrong
