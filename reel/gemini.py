@@ -192,6 +192,12 @@ class Gemini:
                         continue
                     break
             print("  %s did not work (%s), trying the next model." % (model, str(last)[:120]))
+        skipped = [m for m in models if m not in live]
+        if skipped and no_answer(last):
+            # every model still in use went quiet too: the ones set aside earlier get one more chance
+            self.silent.difference_update(skipped)
+            print("  Trying %s again." % ", ".join(skipped))
+            return self._try(skipped, call)
         raise P.Problem("Gemini did not answer. Last message:\n  " + str(last)[:400])
 
     def _json(self, prompt, schema, system):
