@@ -109,7 +109,8 @@ class Scene:
 
     def __init__(self, spec, seconds, index):
         self.spec, self.seconds, self.index = spec, seconds, index
-        self.chapter = Chapter(spec["chapter"], spec.get("chapter_number", 1)) if spec.get("chapter") else None
+        # chapters are for long YouTube videos; a Reel is too short for them
+        self.chapter = Chapter(spec["chapter"], spec.get("chapter_number", 1)) if spec.get("chapter") and W > H else None
         head = spec.get("headline") if not self.chapter else ""
         self.headline = Headline(head, seconds) if head else None
         self.credit_img = None
