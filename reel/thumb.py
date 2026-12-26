@@ -9,7 +9,7 @@ from . import text as T
 TW, TH = 1280, 720
 
 
-def make(photo, words, out, focus=(0.5, 0.45), accent=None, brand="أصل السالفة"):
+def make(photo, words, out, focus=(0.5, 0.45), accent=None, brand="ما وراء السالفة"):
     """photo: a picture file. words: 2 to 5 words; the last one is coloured."""
     accent = accent or film.GOLD
     img = ImageOps.exif_transpose(Image.open(photo)).convert("RGB")

@@ -4,6 +4,7 @@
     python daily.py recent 12    exit code 1 if a video was posted in the last 12 hours
     python daily.py next         the tag of the next episode to post (empty if none is waiting)
     python daily.py waiting      how many finished episodes are waiting
+    python daily.py made         the numbers of the episodes already made (old makes to be made again left out)
 
 GitHub's own timer often starts late or not at all, so the "0. Daily check" workflow runs this every hour,
 whenever kick.txt changes, and after every make or post. Running it twice does no harm: it never starts a
@@ -21,16 +22,27 @@ from datetime import datetime, timedelta, timezone
 BAGHDAD = timezone(timedelta(hours=3))
 POST_AT = os.environ.get("POST_AT", "19:00")
 KEEP = int(os.environ.get("KEEP", "2"))  # finished episodes to keep waiting, so a bad day never leaves the channel empty
-BACK_OFF = timedelta(hours=3)
+BACK_OFF = timedelta(hours=3)  # after a failed make or post, wait this long before trying again by itself
+
+
+def channel():
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "channels", "asl", "channel.json"), encoding="utf-8-sig") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
 
 
 def first_episode():
     """Episodes before this number belong to the old style: they stay saved, but are never made or posted by themselves."""
-    try:
-        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "channels", "asl", "channel.json"), encoding="utf-8-sig") as f:
-            return int(json.load(f).get("first_episode", 1))
-    except (OSError, ValueError):
-        return 1  # after a failed make or post, wait this long before trying again by itself
+    return int(channel().get("first_episode", 1))
+
+
+def stale(tag):
+    """True for an old make of an episode listed in channel.json "remake" (made before run "after_run"):
+    it is kept in Releases, but neither posted nor counted as made, so the episode is made again."""
+    redo = channel().get("remake") or {}
+    return number(tag) in set(redo.get("numbers", [])) and run_id(tag) <= int(redo.get("after_run", 0))
 
 
 def gh(*args):
@@ -63,7 +75,20 @@ def queue(rows):
     best = {}
     for r in rows:
         n = number(r["tagName"])
-        if r["isDraft"] and n is not None and n not in posted and n >= first_episode():
+        if r["isDraft"] and n is not None and n not in posted and n >= first_episode() and not stale(r["tagName"]):
+            if n not in best or run_id(r["tagName"]) > run_id(best[n]):
+                best[n] = r["tagName"]
+    return [best[n] for n in sorted(best)]
+
+
+def fallback(rows):
+    """Old makes of episodes that are to be made again, newest first per number. Posted only when no new make is
+    waiting at posting time, so a day is never left empty (for example while Gemini's voice is down)."""
+    posted = {number(r["tagName"]) for r in rows if not r["isDraft"]}
+    best = {}
+    for r in rows:
+        n = number(r["tagName"])
+        if r["isDraft"] and n is not None and n not in posted and n >= first_episode() and stale(r["tagName"]):
             if n not in best or run_id(r["tagName"]) > run_id(best[n]):
                 best[n] = r["tagName"]
     return [best[n] for n in sorted(best)]
@@ -96,8 +121,14 @@ def failed_lately(rows, now):
     return True
 
 
+def made_numbers(rows):
+    """Episode numbers that are made (waiting or posted), leaving out the old makes that are to be made again."""
+    return {number(r["tagName"]) for r in rows
+            if number(r["tagName"]) is not None and (not stale(r["tagName"]) or not r["isDraft"])}  # posted = made
+
+
 def unwritten(rows):
-    made = {int(r["tagName"].split("-")[1]) for r in rows if r["tagName"].split("-")[1].isdigit()}
+    made = made_numbers(rows)
     known = {int(re.match(r"(\d+)", os.path.basename(p)).group(1)) for p in glob.glob("channels/asl/episodes/*.json")}
     known = {n for n in known if n >= first_episode()}
     return len(known - made)
@@ -135,6 +166,10 @@ def check():
     due = now >= slot and not (posted and posted >= slot)
     if due and posting:
         print("Today's post is already running.")
+    elif due and not waiting and fallback(rows) and not failed_lately(post_runs, now):
+        print("No new make is ready, so the older make %s is posted: a day is never left empty." % fallback(rows)[0])
+        start("post-video.yml", "wait=true")
+        posting = True
     elif due and waiting and failed_lately(post_runs, now):
         print("The last post failed less than %d hours ago. Not trying again yet." % (BACK_OFF.seconds // 3600))
     elif due and waiting:
@@ -176,8 +211,11 @@ if __name__ == "__main__":
     elif command == "recent":
         sys.exit(recent(float(sys.argv[2]) if len(sys.argv) > 2 else 12))
     elif command == "next":
-        print((queue(releases()) or [""])[0])
+        rows = releases()
+        print((queue(rows) or fallback(rows) or [""])[0])
     elif command == "waiting":
         print(len(queue(releases())))
+    elif command == "made":
+        print(" ".join(str(n) for n in sorted(made_numbers(releases()))))
     else:
         sys.exit(__doc__)

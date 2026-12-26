@@ -181,7 +181,7 @@ def details(text, title, generated_voice):
     tags = re.findall(r"#([^\s#]+)", text)
     words = [t.replace("_", " ") for t in tags]
     name = (title or text.split("\n")[0]).strip()
-    title = (name + " | أصل السالفة")[:100]
+    title = (name + " | " + (wanted_channel() or "ما وراء السالفة"))[:100]
     description = text.replace("<", "").replace(">", "")
     if generated_voice:
         description += "\n\n🎙️ التعليق الصوتي مولّد رقمياً."
@@ -296,7 +296,7 @@ def login():
         "access_type": "offline", "prompt": "consent", "state": state, "code_challenge_method": "S256",
         "code_challenge": base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()})
     print("\nYour browser opens now. Sign in with the Google account of the YouTube channel, pick the channel "
-          "«أصل السالفة» if Google asks, and allow access.\nIf the browser does not open, copy this link into it:\n\n" + url + "\n")
+          "«" + wanted_channel() + "» if Google asks, and allow access.\nIf the browser does not open, copy this link into it:\n\n" + url + "\n")
     threading.Thread(target=lambda: webbrowser.open(url), daemon=True).start()
     while not got:
         server.handle_request()
@@ -336,7 +336,7 @@ def connect_start(state_path):
     lines = ["## Your YouTube code: `%s`" % data["user_code"], "",
              "1. On your phone open **%s**" % data["verification_url"],
              "2. Type the code **%s** exactly (capital letters and the dash)." % data["user_code"],
-             "3. Choose the Google account of the channel, then the channel «أصل السالفة» if it asks.",
+             "3. Choose the Google account of the channel, then the channel «%s» if it asks." % wanted_channel(),
              "4. If you see *Google hasn't verified this app*: press **Advanced**, then **Go to ...**. Press **Allow** / **Continue**.",
              "", "Do it within %d minutes. This run waits and finishes by itself with the name of the channel." % minutes]
     print("\n" + "=" * 50 + "\n  YOUR CODE: %s\n  open %s on your phone and type it\n" % (data["user_code"], data["verification_url"]) + "=" * 50 + "\n")
@@ -384,7 +384,7 @@ def connect_finish(state_path, out_path):
     names = [c["snippet"]["title"] for c in r.json().get("items", [])] if r.ok else []
     if r.ok and not names:
         raise P.Problem("This Google account has no YouTube channel. Run 4. Connect YouTube again and pick the account "
-                        "(or brand account) of the channel «أصل السالفة».")
+                        "(or brand account) of the channel «%s»." % wanted_channel())
     if names and not right_channel(names):
         raise P.Problem("You chose the channel «%s», but videos go only to «%s», so this connection was not saved. Run "
                         "4. Connect YouTube again. At google.com/device, Google lists the account and its channels: choose «%s» "

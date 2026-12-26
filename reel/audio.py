@@ -71,6 +71,29 @@ def clean_voice(path):
     return a
 
 
+def tighten(a, longest=0.3):
+    """Shortens every silent gap inside the voice to at most `longest` seconds, so the story keeps moving.
+    Short breaths stay as they are; a long dramatic pause becomes a short one."""
+    if not longest:
+        return a
+    keep, at = [], 0
+    for start, end in pauses(a, longest + 0.05):
+        cut_from = int((start + longest / 2) * SR)
+        cut_to = int((end - longest / 2) * SR)
+        if cut_to > cut_from:
+            keep.append(a[at:cut_from])
+            at = cut_to
+    if not keep:
+        return a
+    keep.append(a[at:])
+    f = int(SR * 0.006)  # a tiny fade at every joint, so no click is heard
+    for part in keep:
+        if len(part) > 2 * f:
+            part[:f] *= np.linspace(0, 1, f)
+            part[-f:] *= np.linspace(1, 0, f)
+    return np.concatenate(keep)
+
+
 def pauses(a, shortest=0.1):
     """Silent gaps inside the voice, as (start, end) in seconds."""
     env = loudness(a, 0.01)
