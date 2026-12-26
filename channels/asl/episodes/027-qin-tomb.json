@@ -1,0 +1,175 @@
+{
+ "number": 27,
+ "language": "msa",
+ "voice_style": "an energetic, young and gripping storyteller, fast-paced and urgent like a thriller trailer, suspense in every sentence, never slow, never like an old documentary narrator, every word clearly pronounced",
+ "slug": "qin-tomb",
+ "topic": "The tomb of China's first emperor, that nobody dares to open",
+ "title": "قبر لا يجرؤ أحد على فتحه",
+ "tease": "قَبْرٌ لَا يَجْرُؤُ أَحَدٌ عَلَى فَتْحِه",
+ "theme": "night",
+ "music": "tense",
+ "scenes": [
+  {
+   "narration": "قَبْرُ إِمْبِرَاطُورٍ... لَمْ يَجْرُؤْ أَحَدٌ عَلَى فَتْحِه.",
+   "headline": "لم يفتح أبدا",
+   "keywords": [
+    "قبر إمبراطور"
+   ],
+   "image": {
+    "file": "File:Tomb of the First Emperor Qin Shi Huang Di, Xi'an, China - panoramio.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "إِنَّهُ أَوَّلُ إِمْبِرَاطُورٍ لِلصِّين، وَيُرْوَى أَنَّ سَبْعَمِئَةِ أَلْفِ عَامِلٍ بَنَوْا قَبْرَه.",
+   "headline": "700 ألف عامل",
+   "keywords": [
+    "أول إمبراطور"
+   ],
+   "image": {
+    "file": "File:QinShiHuang19century.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَبَعْدَ نَحْوِ قَرْنٍ مِنْ مَوْتِه، كَتَبَ مُؤَرِّخٌ مَا فِي دَاخِلِه:",
+   "headline": "ماذا في الداخل؟",
+   "keywords": [
+    "مؤرخ"
+   ],
+   "image": {
+    "file": "File:Sima Qian.png",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "أَنْهَارٌ وَبِحَارٌ مِنَ الزِّئْبَق، تَجْرِي بِآلَاتٍ خَفِيَّة.",
+   "headline": "أنهار من الزئبق",
+   "keywords": [
+    "الزئبق"
+   ],
+   "image": {
+    "file": "File:HGmer.JPG",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "وَأَقْوَاسٌ تُطْلِقُ السِّهَامَ وَحْدَهَا، عَلَى كُلِّ مَنْ يَقْتَرِب.",
+   "headline": "",
+   "keywords": [
+    "تطلق السهام"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "bow",
+      "text": "أقواس تطلق وحدها",
+      "sub": "على كل من يقترب"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "وَالْعُمَّالُ الَّذِينَ دَفَنُوا الْكُنُوز... أُغْلِقَ عَلَيْهِمْ، وَلَمْ يَخْرُجْ أَحَد.",
+   "headline": "",
+   "keywords": [
+    "لم يخرج أحد"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "lock",
+      "text": "أغلق عليهم",
+      "sub": "ولم يخرج أحد"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "مُبَالَغَة؟ ثُمَّ ظَهَرَ قُرْبَ الْقَبْرِ جَيْشٌ مِنَ الطِّين: ثَمَانِيَةُ آلَافِ جُنْدِيّ.",
+   "headline": "8000 جندي",
+   "keywords": [
+    "جيش من الطين"
+   ],
+   "image": {
+    "file": "File:51714-Terracota-Army.jpg",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "وَفِي تُرَابِ التَّلّ، وَجَدَ الْعُلَمَاءُ زِئْبَقاً أَكْثَرَ بِكَثِيرٍ مِنَ الْمُعْتَاد.",
+   "headline": "زئبق في التراب",
+   "keywords": [
+    "تراب التل"
+   ],
+   "image": {
+    "file": "File:Qin Shihuang Tomb, Lintong, Shaanxi (9894953236).jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "فَلِمَاذَا لَا يَفْتَحُونَه؟ لِأَنَّ أَلْوَانَ الْجُنُودِ اخْتَفَتْ خِلَالَ دَقَائِقَ فِي الْهَوَاء.",
+   "headline": "ألوان اختفت في دقائق",
+   "keywords": [
+    "خلال دقائق"
+   ],
+   "image": {
+    "file": "File:Pigments used on terracotta warriors.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "right"
+   }
+  },
+  {
+   "narration": "لَا أَحَدَ يَعْرِف: هَلْ مَا زَالَتْ أَنْهَارُ الزِّئْبَقِ تَجْرِي فِي الظَّلَام؟",
+   "headline": "هل ما زالت تجري؟",
+   "keywords": [
+    "أنهار الزئبق"
+   ],
+   "image": {
+    "file": "File:Terrakottaarmén-13.jpg",
+    "focus": [
+     0.5,
+     0.35
+    ],
+    "move": "out"
+   }
+  }
+ ],
+ "post_text": "قبر أول إمبراطور للصين لم يفتح منذ أكثر من ألفي عام، ويقال إن فيه أنهارا من الزئبق... هل تفتحه أنت؟ 👇",
+ "hashtags": [
+  "رعب",
+  "غموض",
+  "قصص_حقيقية",
+  "الصين",
+  "آثار"
+ ],
+ "names": [
+  "الصين"
+ ],
+ "sources": [
+  "https://www.discovermagazine.com/the-booby-traps-of-qin-shi-huangs-tomb-fact-fiction-or-something-even-better-44580",
+  "https://e.vnexpress.net/news/tech/why-the-tomb-of-china-s-first-emperor-qin-shi-huang-remains-unopened-after-2-200-years-5001152.html",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7319949"
+ ]
+}

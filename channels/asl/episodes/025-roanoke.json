@@ -1,0 +1,178 @@
+{
+ "number": 25,
+ "language": "msa",
+ "voice_style": "an energetic, young and gripping storyteller, fast-paced and urgent like a thriller trailer, suspense in every sentence, never slow, never like an old documentary narrator, every word clearly pronounced",
+ "slug": "roanoke",
+ "topic": "The lost colony of Roanoke and the one carved word",
+ "title": "مستعمرة اختفت وتركت كلمة",
+ "tease": "مُسْتَعْمَرَةٌ اخْتَفَتْ وَتَرَكَتْ كَلِمَة",
+ "theme": "night",
+ "music": "tense",
+ "scenes": [
+  {
+   "narration": "كَلِمَةٌ مَحْفُورَةٌ عَلَى عَمُود... وَمُسْتَعْمَرَةٌ كَامِلَةٌ اخْتَفَتْ.",
+   "headline": "مستعمرة اختفت",
+   "keywords": [
+    "مستعمرة كاملة"
+   ],
+   "image": {
+    "file": "File:William Ludwell Sheppard & William James Linton - CROATOAN, The Lost Colony (John White).jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "حُرُوفٌ كَبِيرَة: كْرُوَاتُوَان. وَعَلَى شَجَرَةٍ قَرِيبَة، ثَلَاثَةُ أَحْرُفٍ فَقَطْ.",
+   "headline": "كرواتوان",
+   "keywords": [
+    "كرواتوان"
+   ],
+   "image": {
+    "file": "File:Lost Colony Tree - Fort Raleigh National Historic Site - Stierch.jpg",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "قَبْلَهَا بِثَلَاثِ سَنَوَات: مِئَةٌ وَخَمْسَةَ عَشَرَ مُسْتَوْطِناً عَلَى جَزِيرَةِ رُونُوك.",
+   "headline": "115 مستوطنا",
+   "keywords": [
+    "جزيرة رونوك"
+   ],
+   "map": {
+    "places": [
+     {
+      "name": "جزيرة رونوك",
+      "lat": 35.89,
+      "lon": -75.66
+     }
+    ],
+    "route": false
+   }
+  },
+  {
+   "narration": "وُلِدَتْ هُنَاكَ فِرْجِينْيَا، حَفِيدَةُ الْحَاكِمِ جُون وَايْت.",
+   "headline": "حفيدة الحاكم",
+   "keywords": [
+    "فرجينيا"
+   ],
+   "image": {
+    "file": "File:Baptism of Virginia Dare.jpeg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "قَلَّتِ الْمُؤَن، فَأَبْحَرَ الْجَدُّ إِلَى إِنْجِلْتِرَا لِيَطْلُبَ الْمُسَاعَدَة.",
+   "headline": "",
+   "keywords": [
+    "إنجلترا"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "sailboat",
+      "text": "رحلة إلى إنجلترا",
+      "sub": "لطلب المساعدة"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "اتَّفَقُوا قَبْلَ سَفَرِهِ عَلَى رَمْز: صَلِيبٌ مَحْفُورٌ يَعْنِي الْخَطَر.",
+   "headline": "",
+   "keywords": [
+    "صليب محفور"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "cross",
+      "text": "رمز سري",
+      "sub": "صليب يعني الخطر"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "لَكِنَّ حَرْباً مَعَ إِسْبَانْيَا أَخَّرَتْ عَوْدَتَهُ ثَلَاثَ سَنَوَات.",
+   "headline": "3 سنوات",
+   "keywords": [
+    "إسبانيا"
+   ],
+   "image": {
+    "file": "File:Loutherbourg-Spanish Armada.jpg",
+    "focus": [
+     0.45,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "عَادَ فِي عِيدِ مِيلَادِ حَفِيدَتِهِ الثَّالِث: الْبُيُوتُ مُفَكَّكَة، لَا قُبُور... وَلَا صَلِيب.",
+   "headline": "ولا صليب",
+   "keywords": [
+    "ولا صليب"
+   ],
+   "image": {
+    "file": "File:Fort Raleigh National Historic Site earthworks 2 - Sarah Stierch.jpg",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "كْرُوَاتُوَانُ جَزِيرَةٌ قَرِيبَة، لَكِنَّ الطَّقْسَ السَّيِّئَ أَعَادَهُ إِلَى إِنْجِلْتِرَا... وَلَمْ يَرْجِعْ أَبَداً.",
+   "headline": "لم يرجع أبدا",
+   "keywords": [
+    "الطقس السيئ"
+   ],
+   "image": {
+    "file": "File:Beach at Waves NC.jpg",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "move": "right"
+   }
+  },
+  {
+   "narration": "هَلْ عَاشُوا مَعَ أَهْلِ الْجَزِيرَة؟ أَمْ رَحَلُوا بَعِيداً؟ الْعُلَمَاءُ يَخْتَلِفُونَ حَتَّى الْيَوْم.",
+   "headline": "أين ذهبوا؟",
+   "keywords": [
+    "أهل الجزيرة"
+   ],
+   "image": {
+    "file": "File:North carolina algonkin-dorf.jpg",
+    "mode": "frame"
+   }
+  }
+ ],
+ "post_text": "مستعمرة كاملة اختفت، ولم تترك إلا كلمة واحدة محفورة على عمود... أين ذهبوا؟ 👇",
+ "hashtags": [
+  "رعب",
+  "غموض",
+  "قصص_حقيقية",
+  "اختفاء",
+  "أمريكا"
+ ],
+ "names": [
+  "رونوك",
+  "كرواتوان",
+  "فرجينيا",
+  "جون وايت",
+  "إنجلترا",
+  "إسبانيا"
+ ],
+ "sources": [
+  "https://www.dncr.nc.gov/blog/2016/08/18/origins-lost-colony-mystery",
+  "https://nps.gov/fora/learn/historyculture/major-theories-of-the-lost-colony.htm",
+  "https://www.nationalgeographic.com/magazine/article/lost-colony-roanoke-history-theories-croatoan"
+ ]
+}
