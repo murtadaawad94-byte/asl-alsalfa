@@ -81,6 +81,19 @@ def queue(rows):
     return [best[n] for n in sorted(best)]
 
 
+def fallback(rows):
+    """Old makes of episodes that are to be made again, newest first per number. Posted only when no new make is
+    waiting at posting time, so a day is never left empty (for example while Gemini's voice is down)."""
+    posted = {number(r["tagName"]) for r in rows if not r["isDraft"]}
+    best = {}
+    for r in rows:
+        n = number(r["tagName"])
+        if r["isDraft"] and n is not None and n not in posted and n >= first_episode() and stale(r["tagName"]):
+            if n not in best or run_id(r["tagName"]) > run_id(best[n]):
+                best[n] = r["tagName"]
+    return [best[n] for n in sorted(best)]
+
+
 def last_posted(rows):
     times = [when(r["publishedAt"]) for r in rows if not r["isDraft"] and r.get("publishedAt")]
     return max(times, default=None)
@@ -110,7 +123,8 @@ def failed_lately(rows, now):
 
 def made_numbers(rows):
     """Episode numbers that are made (waiting or posted), leaving out the old makes that are to be made again."""
-    return {number(r["tagName"]) for r in rows if number(r["tagName"]) is not None and not stale(r["tagName"])}
+    return {number(r["tagName"]) for r in rows
+            if number(r["tagName"]) is not None and (not stale(r["tagName"]) or not r["isDraft"])}  # posted = made
 
 
 def unwritten(rows):
@@ -152,6 +166,10 @@ def check():
     due = now >= slot and not (posted and posted >= slot)
     if due and posting:
         print("Today's post is already running.")
+    elif due and not waiting and fallback(rows) and not failed_lately(post_runs, now):
+        print("No new make is ready, so the older make %s is posted: a day is never left empty." % fallback(rows)[0])
+        start("post-video.yml", "wait=true")
+        posting = True
     elif due and waiting and failed_lately(post_runs, now):
         print("The last post failed less than %d hours ago. Not trying again yet." % (BACK_OFF.seconds // 3600))
     elif due and waiting:
@@ -193,7 +211,8 @@ if __name__ == "__main__":
     elif command == "recent":
         sys.exit(recent(float(sys.argv[2]) if len(sys.argv) > 2 else 12))
     elif command == "next":
-        print((queue(releases()) or [""])[0])
+        rows = releases()
+        print((queue(rows) or fallback(rows) or [""])[0])
     elif command == "waiting":
         print(len(queue(releases())))
     elif command == "made":
