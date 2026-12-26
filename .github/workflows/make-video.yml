@@ -110,4 +110,6 @@ jobs:
             echo "Show this page to Claude. Close the issue when it is fixed."
           } > issue.md
           T="Problem: today's episode was not made"
-          gh issue list --state open --search "in:title $T" --json number --jq length | grep -qx 0 && gh issue create --title "$T" --body-file issue.md || echo "Already reported"
+          N=$(gh issue list --state open --search "in:title $T" --json number --jq '.[0].number // empty')
+          # already reported: add this failure's log as a comment, so the reason of every failure can be read
+          if [ -n "$N" ]; then gh issue comment "$N" --body-file issue.md; else gh issue create --title "$T" --body-file issue.md; fi
