@@ -1,0 +1,185 @@
+{
+ "number": 28,
+ "language": "msa",
+ "voice_style": "an energetic, young and gripping storyteller, fast-paced and urgent like a thriller trailer, suspense in every sentence, never slow, never like an old documentary narrator, every word clearly pronounced",
+ "slug": "jazirat-al-hamra",
+ "topic": "Jazirat al-Hamra, the abandoned village of the Emirates",
+ "title": "القرية المهجورة في الإمارات",
+ "tease": "الْقَرْيَةُ الْمَهْجُورَةُ فِي الْإِمَارَات",
+ "theme": "night",
+ "music": "tense",
+ "scenes": [
+  {
+   "narration": "قَرْيَةٌ بِلَا سُكَّان... وَيَقُولُونَ إِنَّ فِيهَا جِنّاً.",
+   "headline": "قرية الجن؟",
+   "keywords": [
+    "قرية بلا سكان"
+   ],
+   "image": {
+    "file": "File:Jazirat al Hamra building.jpg",
+    "focus": [
+     0.55,
+     0.4
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "عَلَى سَاحِلِ الْإِمَارَات، فِي رَأْسِ الْخَيْمَة: الْجَزِيرَةُ الْحَمْرَاء.",
+   "headline": "الجزيرة الحمراء",
+   "keywords": [
+    "الجزيرة الحمراء"
+   ],
+   "map": {
+    "places": [
+     {
+      "name": "الجزيرة الحمراء",
+      "lat": 25.71,
+      "lon": 55.8
+     }
+    ]
+   }
+  },
+  {
+   "narration": "عَاشَ فِيهَا نَحْوُ أَلْفَيْ شَخْص، مِنَ اللُّؤْلُؤِ وَتِجَارَةِ الْبَحْر.",
+   "headline": "2000 شخص",
+   "keywords": [
+    "اللؤلؤ"
+   ],
+   "image": {
+    "file": "File:طواشة6.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "بَنَوْا بُيُوتَهُمْ مِنْ حِجَارَةِ الْمُرْجَانِ وَصُخُورِ الشَّاطِئ.",
+   "headline": "بيوت من المرجان",
+   "keywords": [
+    "حجارة المرجان"
+   ],
+   "image": {
+    "file": "File:Coral remains in the broken walls of Jazirat Al Hamra.jpg",
+    "focus": [
+     0.4,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "ثُمَّ رَحَلُوا جَمِيعاً، وَتَرَكُوا وَرَاءَهُمْ أَكْثَرَ مِنْ مِئَتَيْ بِنَاء.",
+   "headline": "أكثر من 200 بناء",
+   "keywords": [
+    "رحلوا جميعاً"
+   ],
+   "image": {
+    "file": "File:Al Jazirah Al Hamra 2026-01.jpg",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "move": "out"
+   }
+  },
+  {
+   "narration": "لِمَاذَا؟ الرِّوَايَةُ الْأُولَى: الْجِنّ.",
+   "headline": "",
+   "keywords": [
+    "الرواية الأولى"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "ghost",
+      "text": "الرواية الأولى",
+      "sub": "الجن"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "أَحَدُ أَبْنَائِهَا قَالَ إِنَّ عَائِلَتَهُ رَحَلَتْ بِسَبَبِهِمْ... وَإِنَّكَ إِنْ جِئْتَ لَيْلاً، تَسْمَعُ أَصْوَاتاً غَرِيبَة.",
+   "headline": "أصوات في الليل",
+   "keywords": [
+    "أصواتاً غريبة"
+   ],
+   "image": {
+    "file": "File:A Broken Door in Jazirat Al Hamra.jpg",
+    "focus": [
+     0.6,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "حَتَّى إِنَّ فِيلْمَ رُعْبٍ عَنِ الْجِنِّ صُوِّرَ بَيْنَ جُدْرَانِهَا.",
+   "headline": "فيلم رعب",
+   "keywords": [
+    "فيلم رعب"
+   ],
+   "image": {
+    "file": "File:Ras al-Khaimah Ruins.jpg",
+    "focus": [
+     0.45,
+     0.45
+    ],
+    "move": "right"
+   }
+  },
+  {
+   "narration": "الرِّوَايَةُ الثَّانِيَة: بُيُوتٌ قَدِيمَة، وَعَمَلٌ أَفْضَلُ فِي أَبُوظَبِي. وَرَجُلٌ وُلِدَ فِيهَا يَقُول: لَا جِنَّ هُنَا.",
+   "headline": "الرواية الثانية",
+   "keywords": [
+    "أبوظبي"
+   ],
+   "map": {
+    "places": [
+     {
+      "name": "الجزيرة الحمراء",
+      "lat": 25.71,
+      "lon": 55.8
+     },
+     {
+      "name": "أبوظبي",
+      "lat": 24.45,
+      "lon": 54.38
+     }
+    ],
+    "route": true
+   }
+  },
+  {
+   "narration": "وَالْغَرِيب؟ الْبُيُوتُ مَا زَالَتْ مِلْكاً لِأَهْلِهَا... لَكِنْ لَا أَحَدَ يَسْكُنُهَا. فَمَنْ تُصَدِّق؟",
+   "headline": "لا أحد يسكنها",
+   "keywords": [
+    "لا أحد يسكنها"
+   ],
+   "image": {
+    "file": "File:Al Jazirah Al Hamra Fort 2026-01.jpg",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "move": "in"
+   }
+  }
+ ],
+ "post_text": "قرية كاملة على ساحل الإمارات، رحل عنها أهلها وما زالت بيوتها فارغة. يقولون إن فيها جنا، وآخرون يقولون إنهم رحلوا بحثا عن حياة أفضل... من تصدق؟ 👇",
+ "hashtags": [
+  "رعب",
+  "غموض",
+  "قرية_مهجورة",
+  "الإمارات",
+  "رأس_الخيمة"
+ ],
+ "names": [
+  "رأس الخيمة",
+  "أبوظبي"
+ ],
+ "sources": [
+  "https://www.aljazeera.com/news/2014/4/13/preserving-a-uae-village-frozen-in-time",
+  "https://gulftoday.ae/news/2019/03/27/uncovering-ras-al-khaimahs-infamous-ghost-town"
+ ]
+}
