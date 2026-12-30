@@ -106,19 +106,18 @@
   },
   {
    "narration": "إِنَّهُ مَلِكُ شَيَاطِينِ الرِّيح: رِيحٌ تَأْتِي مِنَ الصَّحْرَاء، وَمَعَهَا الْجَفَافُ وَالْجُوعُ وَالْمَرَض.",
-   "headline": "",
+   "headline": "ملك شياطين الريح",
    "keywords": [
-    "شياطين الريح"
+    "ملك شياطين الريح"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "wind",
-      "text": "ملك شياطين الريح",
-      "sub": "الجفاف والجوع والمرض"
-     }
-    ]
+   "image": {
+    "file": "File:A Sand Wind on the Desert.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left",
+    "mode": "frame"
    }
   },
   {
@@ -197,24 +196,18 @@
   },
   {
    "narration": "شَيْطَانٌ... يَحْرُسُ الْأَطْفَالَ مِنْ شَيْطَانَة.",
-   "headline": "",
+   "headline": "يحرس الأطفال",
    "keywords": [
     "يحرس الأطفال"
    ],
-   "anim": {
-    "kind": "compare",
-    "items": [
-     {
-      "icon": "ghost",
-      "text": "بازوزو",
-      "sub": "يحمي"
-     },
-     {
-      "icon": "ghost",
-      "text": "لاماشتو",
-      "sub": "تقتل"
-     }
-    ]
+   "image": {
+    "file": "File:Bronze plate, several Mesopotamian deities or creatures ward off evil spirits. From Iraq. 9th-7th century BCE. Ancient Orient Museum, Istanbul.jpg",
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "move": "out",
+    "mode": "frame"
    }
   },
   {

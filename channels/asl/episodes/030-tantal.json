@@ -32,24 +32,18 @@
   },
   {
    "narration": "لِأَنَّ جَوَابَك... قَدْ يُغْنِيكَ، أَوْ يُفْقِدُكَ عَقْلَك.",
-   "headline": "",
+   "headline": "يغنيك أو يفقدك عقلك",
    "keywords": [
     "يفقدك عقلك"
    ],
-   "anim": {
-    "kind": "compare",
-    "items": [
-     {
-      "icon": "coins",
-      "text": "يغنيك",
-      "sub": "إن أحسنت الجواب"
-     },
-     {
-      "icon": "brain",
-      "text": "يفقدك عقلك",
-      "sub": "إن أخطأت"
-     }
-    ]
+   "image": {
+    "file": "File:Dalmaj marsh090.jpg",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "move": "right",
+    "mode": "fill"
    }
   },
   {
@@ -90,47 +84,34 @@
   },
   {
    "narration": "قَدْ يَأْتِيكَ رَجُلاً، أَوِ امْرَأَةً، أَوْ طِفْلاً، أَوْ قِطّاً... أَوْ حَتَّى شَيْئاً جَامِداً.",
-   "headline": "",
+   "headline": "بأي شكل",
    "keywords": [
-    "شيئاً جامداً"
+    "أو حتى شيئاً جامداً"
    ],
-   "anim": {
-    "kind": "steps",
-    "items": [
-     {
-      "icon": "man",
-      "text": "رجل"
-     },
-     {
-      "icon": "woman",
-      "text": "امرأة"
-     },
-     {
-      "icon": "cat",
-      "text": "قط"
-     },
-     {
-      "icon": "box",
-      "text": "جماد"
-     }
-    ]
+   "image": {
+    "file": "File:Black pussy - panoramio.jpg",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "move": "in",
+    "mode": "fill"
    }
   },
   {
    "narration": "لَكِنَّ شَكْلَهُ الْحَقِيقِيَّ أَسْوَأ: جَسَدُ عِمْلَاق، وَعَيْنَانِ كَعُيُونِ الْقِطَط، وَأَنْيَابٌ طَوِيلَة.",
-   "headline": "",
+   "headline": "شكله الحقيقي",
    "keywords": [
     "جسد عملاق"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "ghost",
-      "text": "جسد عملاق",
-      "sub": "عينا قط وأنياب طويلة"
-     }
-    ]
+   "image": {
+    "file": "File:Chaos Monster and Sun God.png",
+    "focus": [
+     0.3,
+     0.5
+    ],
+    "move": "in",
+    "mode": "frame"
    }
   },
   {
@@ -165,19 +146,18 @@
   },
   {
    "narration": "وَلِلطَّنَاطِلِ أَسْمَاء: أَبُو غْرَيْب، وَأُمُّ الْعُبَيْد، وَأَبُو اسْمَيْج... وَمَلِكُهُمْ حَافِظ.",
-   "headline": "",
+   "headline": "ملكهم حافظ",
    "keywords": [
-    "ملكهم حافظ"
+    "وملكهم حافظ"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "crown",
-      "text": "ملكهم حافظ",
-      "sub": "أبو غريب وأم العبيد وأبو اسميج"
-     }
-    ]
+   "image": {
+    "file": "File:Cylinder seal lions Louvre MNB1167 n2.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in",
+    "mode": "frame"
    }
   },
   {
@@ -227,19 +207,18 @@
   },
   {
    "narration": "فَالطَّنْطَلُ، كَمَا يَقُولُون، يَكْرَهُ الْمِلْح.",
-   "headline": "",
+   "headline": "يكره الملح",
    "keywords": [
     "يكره الملح"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "salt",
-      "text": "يكره الملح",
-      "sub": "كما يقولون"
-     }
-    ]
+   "image": {
+    "file": "File:HALIT X NaCl Natriumchlorid WÜRFEL KUBUS 50P.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in",
+    "mode": "frame"
    }
   },
   {
@@ -296,19 +275,18 @@
   },
   {
    "narration": "لَيْسَ سَيْفاً، وَلَا بُنْدُقِيَّة.",
-   "headline": "",
+   "headline": "ليس سيفا",
    "keywords": [
-    "ليس سيفاً"
+    "ولا بندقية"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "sword-off",
-      "text": "ليس سيفا",
-      "sub": "ولا بندقية"
-     }
-    ]
+   "image": {
+    "file": "File:Abbasid sword.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left",
+    "mode": "frame"
    }
   },
   {

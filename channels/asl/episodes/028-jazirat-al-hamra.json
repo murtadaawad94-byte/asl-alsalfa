@@ -128,19 +128,18 @@
   },
   {
    "narration": "لِمَاذَا؟ أَحَدُ أَبْنَائِهَا قَالَ إِنَّ عَائِلَتَهُ رَحَلَتْ بِسَبَبِ الْجِنّ.",
-   "headline": "",
+   "headline": "بسبب الجن",
    "keywords": [
     "بسبب الجن"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "ghost",
-      "text": "رحلنا بسبب الجن",
-      "sub": "قالها أحد أبنائها"
-     }
-    ]
+   "image": {
+    "file": "File:Oxford, Bodleian Library MS Bodleian Oriental 133 fol. 31r red king-jinn of tuesday.jpg",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "move": "in",
+    "mode": "frame"
    }
   },
   {
@@ -160,19 +159,18 @@
   },
   {
    "narration": "وَزُوَّارٌ سَمِعُوا صَرَخَاتٍ بَعِيدَةً فِي الظَّلَام.",
-   "headline": "",
+   "headline": "صرخات في الظلام",
    "keywords": [
     "صرخات بعيدة"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "volume",
-      "text": "صرخات بعيدة",
-      "sub": "في الظلام"
-     }
-    ]
+   "image": {
+    "file": "File:Sand Filled (Al Madam, UAE).jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in",
+    "mode": "fill"
    }
   },
   {
@@ -207,19 +205,18 @@
   },
   {
    "narration": "تِلْكَ الصَّرَخَات؟ كَانَتْ لِعُمَّالٍ يَلْعَبُونَ الْكْرِيكِتَ قَرِيباً.",
-   "headline": "",
+   "headline": "الكريكت",
    "keywords": [
-    "الكريكت"
+    "يلعبون الكريكت"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "cricket",
-      "text": "عمال يلعبون الكريكت",
-      "sub": "قرب القرية"
-     }
-    ]
+   "image": {
+    "file": "File:Used cricket ball.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in",
+    "mode": "frame"
    }
   },
   {
@@ -276,36 +273,34 @@
   },
   {
    "narration": "وَالْيَوْمَ صَارَتْ مَحْمِيَّة، وَقَدْ تَتَحَوَّلُ إِلَى مَتْحَفٍ مَفْتُوح.",
-   "headline": "",
+   "headline": "متحف مفتوح",
    "keywords": [
     "متحف مفتوح"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "building-castle",
-      "text": "قرية محمية",
-      "sub": "وقد تصبح متحفا مفتوحا"
-     }
-    ]
+   "image": {
+    "file": "File:Al Jazirah Al Hamra 2026-01.jpg",
+    "focus": [
+     0.3,
+     0.5
+    ],
+    "move": "right",
+    "mode": "fill"
    }
   },
   {
    "narration": "لَكِنَّ الْغَرِيبَ أَنَّ الْبُيُوتَ مَا زَالَتْ مِلْكاً لِأَهْلِهَا... وَلَا أَحَدَ يَسْكُنُهَا.",
-   "headline": "",
+   "headline": "ولا أحد يسكنها",
    "keywords": [
-    "لا أحد يسكنها"
+    "ولا أحد يسكنها"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "home-off",
-      "text": "ملك لأهلها",
-      "sub": "ولا أحد يسكنها"
-     }
-    ]
+   "image": {
+    "file": "File:Ruins of an old building in Jazirat Al Hamra.jpg",
+    "focus": [
+     0.4,
+     0.45
+    ],
+    "move": "in",
+    "mode": "fill"
    }
   },
   {
