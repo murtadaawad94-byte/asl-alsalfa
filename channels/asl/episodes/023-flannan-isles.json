@@ -25,8 +25,8 @@
    }
   },
   {
-   "narration": "جَزِيرَةٌ صَخْرِيَّةٌ وَحِيدَة، غَرْبَ سْكُوتْلَنْدَا. شِتَاءُ عَامِ أَلْفٍ وَتِسْعِمِئَة.",
-   "headline": "اسكتلندا 1900",
+   "narration": "جَزِيرَةٌ صَخْرِيَّةٌ صَغِيرَةٌ غَرْبَ سْكُوتْلَنْدَا، لَا يَسْكُنُهَا أَحَدٌ غَيْرُهُم.",
+   "headline": "غرب سكوتلندا",
    "keywords": [
     "غرب سكوتلندا"
    ],
@@ -42,10 +42,55 @@
    }
   },
   {
-   "narration": "سَفِينَةٌ تَمُرُّ لَيْلاً... وَبَحَّارَتُهَا يَرَوْنَ الْمَنَارَةَ مُظْلِمَة.",
-   "headline": "المنارة مظلمة",
+   "narration": "يَقُولُ النَّاسُ إِنَّ الرُّعَاةَ لَمْ يَبِيتُوا فِيهَا لَيْلَةً وَاحِدَة... خَوْفاً مِنَ الْأَرْوَاح.",
+   "headline": "خوفا من الأرواح",
    "keywords": [
-    "المنارة مظلمة"
+    "خوفاً من الأرواح"
+   ],
+   "image": {
+    "file": "File:South from Stornoway-Steòrnabhagh - geograph.org.uk - 3472543.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "دِيسَمْبَرُ عَامِ أَلْفٍ وَتِسْعِمِئَة. فِي لَيْلَةٍ كَانَ الضَّوْءُ يَعْمَل... وَفِي اللَّيْلَةِ التَّالِيَة، ظَلَام.",
+   "headline": "1900",
+   "keywords": [
+    "الليلة التالية"
+   ],
+   "image": {
+    "file": "File:Sgeir Liath - geograph.org.uk - 2060450.jpg",
+    "focus": [
+     0.35,
+     0.45
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "لَكِنَّ الْعَوَاصِفَ مَنَعَتْ قَارِبَ الْإِمْدَادِ مِنَ الْوُصُولِ أَيَّاماً طَوِيلَة.",
+   "headline": "عواصف",
+   "keywords": [
+    "العواصف"
+   ],
+   "image": {
+    "file": "File:Wea00800,1.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "right"
+   }
+  },
+  {
+   "narration": "وَبَعْدَ عِيدِ الْمِيلَاد، اقْتَرَبَ أَخِيراً. أَطْلَقَ الْقُبْطَانُ شُعْلَةً، وَأَطْلَقَ صَفَّارَتَه... وَلَا جَوَاب.",
+   "headline": "ولا جواب",
+   "keywords": [
+    "ولا جواب"
    ],
    "image": {
     "file": "File:Admiralty Chart No 2386 Scotland N. Coast Cape Wrath to the Flannan Isles, Published 1898.jpg",
@@ -53,52 +98,67 @@
    }
   },
   {
-   "narration": "لَكِنَّ أَحَداً لَمْ يَصِلْ إِلَى الْجَزِيرَةِ إِلَّا بَعْدَ أَحَدَ عَشَرَ يَوْماً.",
+   "narration": "لَا عَلَمَ عَلَى السَّارِيَة، وَلَا أَحَدَ يَنْتَظِرُ عِنْدَ الرَّصِيف.",
    "headline": "",
    "keywords": [
-    "أحد عشر يوماً"
-   ],
-   "anim": {
-    "kind": "count",
-    "items": [
-     {
-      "icon": "calendar-x",
-      "count": 11,
-      "text": "يوما بلا أحد"
-     }
-    ]
-   }
-  },
-  {
-   "narration": "تَخَيَّلْ أَنَّكَ أَوَّلُ مَنْ يَصِل: الْبَابُ مُغْلَق، وَالسَّاعَةُ وَاقِفَة.",
-   "headline": "",
-   "keywords": [
-    "الساعة واقفة"
+    "لا علم"
    ],
    "anim": {
     "kind": "focus",
     "items": [
      {
-      "icon": "clock",
-      "text": "الساعة متوقفة",
-      "sub": "والباب مغلق"
+      "icon": "flag-off",
+      "text": "لا علم على السارية",
+      "sub": "ولا أحد عند الرصيف"
      }
     ]
    }
   },
   {
-   "narration": "الْمَصَابِيحُ نَظِيفَة، وَالْمَطْبَخُ مُرَتَّب... وَلَا أَحَدَ يُجِيب.",
-   "headline": "ولا أحد",
+   "narration": "تَخَيَّلْ أَنَّكَ الْحَارِسُ الْبَدِيل. تَصْعَدُ مِئَةً وَسِتِّينَ دَرَجَةً عَلَى الصَّخْر... وَحْدَك.",
+   "headline": "160 درجة",
    "keywords": [
-    "ولا أحد يجيب"
+    "الحارس البديل"
    ],
    "image": {
-    "file": "File:Admiralty Chart No 3331 Flannan Isles, Published 1903.jpg",
-    "mode": "frame"
+    "file": "File:Sula Sgeir Lighthouse - geograph.org.uk - 8214943.jpg",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "move": "in"
    }
   },
   {
-   "narration": "ثُمَّ تَرَى شَيْئاً يُجَمِّدُك: مِعْطَفُ مَطَرٍ مُعَلَّقٌ فِي مَكَانِه.",
+   "narration": "الْبَوَّابَةُ مُغْلَقَة. الْبَابُ مُغْلَق. وَفِي الدَّاخِل: النَّارُ مُطْفَأَةٌ مُنْذُ أَيَّام، وَالسَّاعَةُ وَاقِفَة، وَالْأَسِرَّةُ فَارِغَة.",
+   "headline": "",
+   "keywords": [
+    "الساعة واقفة"
+   ],
+   "anim": {
+    "kind": "steps",
+    "items": [
+     {
+      "icon": "door",
+      "text": "الباب مغلق"
+     },
+     {
+      "icon": "flame-off",
+      "text": "النار مطفأة"
+     },
+     {
+      "icon": "clock",
+      "text": "الساعة واقفة"
+     },
+     {
+      "icon": "bed",
+      "text": "الأسرة فارغة"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "وَتَقُولُ أَغْلَبُ الرِّوَايَات: مِعْطَفُ مَطَرٍ وَاحِدٌ مَا زَالَ مُعَلَّقاً فِي مَكَانِه.",
    "headline": "",
    "keywords": [
     "معطف مطر"
@@ -108,32 +168,17 @@
     "items": [
      {
       "icon": "shirt",
-      "text": "المعطف الثالث",
-      "sub": "ما زال معلقاً"
+      "text": "معطف واحد",
+      "sub": "ما زال معلقا"
      }
     ]
    }
   },
   {
-   "narration": "ثَلَاثَةُ حُرَّاس، وَمِعْطَفَانِ فَقَطْ مَفْقُودَان... فَمَنْ خَرَجَ إِلَى الْعَاصِفَةِ بِلَا مِعْطَف؟",
-   "headline": "بلا معطف",
+   "narration": "فَمَنْ خَرَجَ إِلَى الْبَحْرِ فِي عِزِّ الشِّتَاءِ... بِلَا مِعْطَف؟",
+   "headline": "بلا معطف؟",
    "keywords": [
     "بلا معطف"
-   ],
-   "image": {
-    "file": "File:Wea00800,1.jpg",
-    "focus": [
-     0.5,
-     0.5
-    ],
-    "move": "in"
-   }
-  },
-  {
-   "narration": "عِنْدَ الرَّصِيف: حَدِيدٌ مَلْوِيّ... وَصَخْرَةٌ أَثْقَلُ مِنْ طُنٍّ تَحَرَّكَتْ.",
-   "headline": "أكثر من طن",
-   "keywords": [
-    "حديد ملوي"
    ],
    "image": {
     "file": "File:Waves in pacifica 1.jpg",
@@ -141,14 +186,74 @@
      0.5,
      0.5
     ],
-    "move": "in"
+    "move": "out"
    }
   },
   {
-   "narration": "قَالُوا: مَوْجَةٌ عِمْلَاقَة. لَكِنَّ الْبَحْرَ لَمْ يُعِدْ أَحَداً مِنْهُمْ... فَمَا الَّذِي جَعَلَ الثَّالِثَ يَخْرُجُ بِلَا مِعْطَف؟",
-   "headline": "لماذا خرج؟",
+   "narration": "وَعِنْدَ الرَّصِيفِ الْغَرْبِيّ، وَجَدَ الْمُفَتِّشُونَ مَا لَا يُصَدَّق.",
+   "headline": "الرصيف الغربي",
+   "keywords": [
+    "الرصيف الغربي"
+   ],
+   "image": {
+    "file": "File:Admiralty Chart No 3331 Flannan Isles, Published 1903.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "سِيَاجٌ حَدِيدِيٌّ مَخْلُوعٌ مِنَ الْإِسْمَنْت، وَصَخْرَةٌ بِوَزْنِ طُنٍّ تَحَرَّكَتْ مِنْ مَكَانِهَا.",
+   "headline": "",
+   "keywords": [
+    "صخرة بوزن طن"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "mountain",
+      "text": "صخرة بوزن طن",
+      "sub": "تحركت من مكانها"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "وَفَوْقَ الْجُرْفِ الْعَالِي، الْعُشْبُ مَقْلُوعٌ مِنَ الْأَرْض.",
+   "headline": "العشب مقلوع",
+   "keywords": [
+    "الجرف العالي"
+   ],
+   "image": {
+    "file": "File:North Rona - geograph.org.uk - 5543996.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "قَالَ التَّحْقِيق: نَزَلُوا مَعاً لِيُثَبِّتُوا صُنْدُوقَ الْحِبَال... فَجَرَفَتْهُمْ مَوْجَةٌ عِمْلَاقَة.",
+   "headline": "",
    "keywords": [
     "موجة عملاقة"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "ripple",
+      "text": "موجة عملاقة",
+      "sub": "جرفتهم إلى البحر"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "لَكِنَّ الْقِصَّةَ كَبُرَت: يُقَالُ إِنَّ السِّجِلَّ ذَكَرَ رَجُلاً يَبْكِي، وَعَاصِفَةً لَمْ يَرَهَا أَحَدٌ غَيْرُهُم.",
+   "headline": "سجل غريب",
+   "keywords": [
+    "رجلاً يبكي"
    ],
    "image": {
     "file": "File:Lighthouses near Leverburgh - geograph.org.uk - 1917327.jpg",
@@ -156,11 +261,41 @@
      0.5,
      0.5
     ],
+    "move": "right"
+   }
+  },
+  {
+   "narration": "وَتَتَحَدَّثُ رِوَايَاتٌ عَنْ طَعَامٍ لَمْ يُلْمَسْ وَكُرْسِيٍّ مَقْلُوب... لَكِنَّهُمَا ظَهَرَا فِي قَصِيدَةٍ كُتِبَتْ بَعْدَ سَنَوَات.",
+   "headline": "قصيدة",
+   "keywords": [
+    "قصيدة"
+   ],
+   "image": {
+    "file": "File:Rubha Airinis - geograph.org.uk - 4130794.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "الْجُثَثُ لَمْ تُوجَدْ أَبَداً، وَأَحَدُهُمْ تَرَكَ زَوْجَةً وَأَرْبَعَةَ أَطْفَال... فَلِمَاذَا خَرَجَ الثَّالِثُ بِلَا مِعْطَف؟",
+   "headline": "لماذا خرج؟",
+   "keywords": [
+    "بلا معطف"
+   ],
+   "image": {
+    "file": "File:Flannan isles.jpg",
+    "focus": [
+     0.6,
+     0.55
+    ],
     "move": "out"
    }
   }
  ],
- "post_text": "ثلاثة حراس اختفوا من منارة على جزيرة معزولة، ومعطف أحدهم بقي معلقا... أين ذهبوا؟ 👇",
+ "post_text": "ثلاثة حراس اختفوا من منارة على جزيرة معزولة سنة 1900. الباب مغلق، والساعة واقفة، ومعطف أحدهم ما زال معلقا... لماذا خرج بلا معطف؟ 👇",
  "hashtags": [
   "رعب",
   "غموض",
@@ -173,8 +308,9 @@
   "سكوتلندا"
  ],
  "sources": [
-  "https://nrscotland.gov.uk/learning-and-events/research-guides/lighthouses/the-mystery-of-the-flannan-islands-lighthouse",
-  "https://blog.nrscotland.gov.uk/2023/12/12/flannan-isles-lighthouse-keepers-the-disappearance/",
-  "https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse"
+  "https://www.rmg.co.uk/discover/behind-the-scenes/blog/flannan-isle-mystery",
+  "https://www.historic-uk.com/HistoryUK/HistoryofScotland/The-Eilean-Mor-Lighthouse-Mystery/",
+  "https://pressandjournal.co.uk/fp/nostalgia/2764534/vanishing-men-the-mystery-of-the-flannan-isles-lighthouse-keepers",
+  "https://uslhs.org/sites/default/files/articles_pdf/FlannanIsle_Spring_2012.pdf"
  ]
 }
