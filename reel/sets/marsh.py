@@ -450,7 +450,7 @@ sepz = fn.nodes.new("ShaderNodeSeparateXYZ")
 fall = fn.nodes.new("ShaderNodeMapRange")  # thick on the water, thin higher up
 fall.inputs["From Min"].default_value = 0.0
 fall.inputs["From Max"].default_value = 1.0
-fall.inputs["To Min"].default_value = 0.018
+fall.inputs["To Min"].default_value = 0.006
 fall.inputs["To Max"].default_value = 0.0
 fn.links.new(grad.outputs["Generated"], sepz.inputs["Vector"])
 fn.links.new(sepz.outputs["Z"], fall.inputs["Value"])

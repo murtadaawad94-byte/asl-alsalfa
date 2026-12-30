@@ -22,7 +22,7 @@
   "Few dates and few names: only the ones the story needs. Story first, details second.",
   "Change the shape of every episode so the channel never looks like a template (YouTube stops paying for repeated content): a countdown of clues, starting at the end and going back, one detail nobody noticed, the victim's last day, two versions of what happened, a legend then the truth. Keep the identity: dark look, an energetic and gripping voice, tense music, a quick pace, the channel's name.",
   "Length: about 2 to 2.5 minutes. 16 to 20 scenes and 170 to 210 words of narration in all, one or two short sentences per scene, so the pictures change every 6 to 9 seconds. Never longer than 2 minutes 50 (YouTube Shorts end at 3 minutes, and Instagram stops recommending longer Reels). Check it with P.check(board, 160): a note means it is too long or a picture is missing.",
-  "Pictures: at least 7 scenes in 10 are real photos from Wikimedia Commons or maps ('image' or 'map'); at most 3 in 10 are animations ('anim'). See WRITING.md.",
+  "Pictures: NO icon animations ('anim') any more: the owner finds them silly. Every scene is a real picture from Wikimedia Commons ('image'), a map ('map'), or a 3D scene rendered with Blender ('set', see reel/sets and WRITING.md, always with an 'image' to fall back on). Use a 3D set wherever one fits the scene; never a photo of a living person.",
   "Use ONLY facts from sources that were opened and read, and list the links. Say a legend is a legend (تقول الأسطورة، يروي الناس), never present it as fact. If sources disagree, say so in a few words.",
   "Forbidden: recent murders, blood or gory details, living people, politics, sects and religious disputes, today's wars. Fear comes from the mystery, not from blood.",
   "Simple Modern Standard Arabic (الفصحى), short sentences, no dialect words at all, in the narration, headlines or post.",
@@ -128,7 +128,7 @@
    21,
    22
   ],
-  "after_run": 52663593962,
-  "why": "made again on 30 December 2026, longer (about 2.5 minutes) and told as a story; the old makes stay in Releases and are posted only if a new make is not ready in time"
+  "after_run": 52673323154,
+  "why": "made again on 30 December 2026: long, told as a story, without icon animations; old makes stay in Releases and are posted only if a new make is not ready in time"
  }
 }
