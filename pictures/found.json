@@ -1,0 +1,161 @@
+{
+ "028_jinn": {
+  "query": "en:Jinn",
+  "hits": [
+   {
+    "n": 0,
+    "title": "File:Oxford, Bodleian Library MS Bodleian Oriental 133 fol. 31r red king-jinn of tuesday.jpg",
+    "w": 4426,
+    "h": 7003,
+    "license": "Public domain",
+    "author": "Unknown author Unknown author"
+   },
+   {
+    "n": 1,
+    "title": "File:Berlin Diez-Album, fol. 71, p. 11 Nr 2 The Singer Ibrahim and the Jinn.jpg",
+    "w": 5392,
+    "h": 3252,
+    "license": "Public domain",
+    "author": "Unknown author Unknown author"
+   },
+   {
+    "n": 2,
+    "title": "File:Marble Throne 2.JPG",
+    "w": 4272,
+    "h": 2848,
+    "license": "CC BY-SA 3.0",
+    "author": "Photo:مانفی"
+   },
+   {
+    "n": 3,
+    "title": "File:Shah Namah, the Persian Epic of the Kings Wellcome L0035191.jpg",
+    "w": 2382,
+    "h": 4072,
+    "license": "CC BY 4.0",
+    "author": "https://wellcomeimages.org/indexplus/obf_images/da/b3/b622eaf3a085829…"
+   },
+   {
+    "n": 4,
+    "title": "File:Blessing genie Dur Sharrukin.jpg",
+    "w": 1730,
+    "h": 2550,
+    "license": "Public domain",
+    "author": "Jastrow"
+   },
+   {
+    "n": 5,
+    "title": "File:Tawiz.jpg",
+    "w": 1600,
+    "h": 1200,
+    "license": "Public domain",
+    "author": "ShahabELS"
+   },
+   {
+    "n": 6,
+    "title": "File:Compendium rarissimum totius Artis Magicae. Wellcome L0027769.jpg",
+    "w": 1188,
+    "h": 1560,
+    "license": "CC BY 4.0",
+    "author": "https://wellcomeimages.org/indexplus/obf_images/be/25/633149e0e50c378…"
+   },
+   {
+    "n": 7,
+    "title": "File:Naskh script - Qur'anic verses.jpg",
+    "w": 1024,
+    "h": 1590,
+    "license": "Public domain",
+    "author": "Unknown Calligrapher"
+   },
+   {
+    "n": 8,
+    "title": "File:Majlis al Jinn - Descending into cave.jpg",
+    "w": 960,
+    "h": 1280,
+    "license": "CC BY-SA 3.0",
+    "author": "The original uploader was Michaelmcandrew at English Wikipedia ."
+   },
+   {
+    "n": 9,
+    "title": "File:Royal figure enthroned and surrounded by Jinn of the Earth.png",
+    "w": 857,
+    "h": 748,
+    "license": "CC0",
+    "author": "VenusFeuerFalle"
+   },
+   {
+    "n": 10,
+    "title": "File:Jinn of the Air in Seljuk arts.png",
+    "w": 1063,
+    "h": 725,
+    "license": "CC0",
+    "author": "VenusFeuerFalle"
+   }
+  ]
+ },
+ "028_ar": {
+  "query": "ar:جن",
+  "hits": [
+   {
+    "n": 0,
+    "title": "File:Art maori (musée du Quai Branly) (6218226076) cropped.jpg",
+    "w": 1182,
+    "h": 1184,
+    "license": "CC BY-SA 4.0",
+    "author": "Jean-Pierre Dalbéra from Paris, France"
+   },
+   {
+    "n": 1,
+    "title": "File:Majlis al Jinn - Descending into cave.jpg",
+    "w": 960,
+    "h": 1280,
+    "license": "CC BY-SA 3.0",
+    "author": "The original uploader was Michaelmcandrew at English Wikipedia ."
+   }
+  ]
+ },
+ "028_aband": {
+  "query": "cat:Abandoned buildings in the United Arab Emirates",
+  "hits": [
+   {
+    "n": 0,
+    "title": "File:Sand Filled (Al Madam, UAE).jpg",
+    "w": 8227,
+    "h": 5486,
+    "license": "CC BY 2.0",
+    "author": "James Kerwin Photographic"
+   },
+   {
+    "n": 1,
+    "title": "File:Lost treasure.jpg",
+    "w": 1284,
+    "h": 1603,
+    "license": "CC BY-SA 4.0",
+    "author": "AlexandraAngelina"
+   },
+   {
+    "n": 2,
+    "title": "File:Don’t erase Spain from me or try to bury my Christianity.jpg",
+    "w": 1284,
+    "h": 1596,
+    "license": "CC BY-SA 4.0",
+    "author": "AlexandraAngelina"
+   }
+  ]
+ },
+ "028_ruins": {
+  "query": "cat:Ruins in the United Arab Emirates",
+  "hits": []
+ },
+ "028_wind": {
+  "query": "cat:Wind towers in the United Arab Emirates",
+  "hits": []
+ },
+ "028_jaz_ar": {
+  "query": "ar:الجزيرة الحمراء (رأس الخيمة)",
+  "hits": []
+ },
+ "028_night": {
+  "query": "cat:Abandoned houses at night",
+  "hits": []
+ }
+}
