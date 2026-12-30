@@ -86,6 +86,9 @@ def make(number, quality, silent, fmt="portrait", look=None):
         import numpy as np
         edit.get_voices = lambda folder, board, cfg: (
             [np.full(int(edit.audio.SR * (.5 + len(s["narration"]) * .068)), 1e-5, np.float32) for s in board["scenes"]], False)
+    from reel import sets
+    for i, path in sets.fetch(number, board, os.path.join(folder, "clips")).items():
+        board["scenes"][i]["clip"] = path  # a 3D scene rendered beforehand
     P.save_json(os.path.join(folder, "storyboard.json"), board)
     print("Episode %d: %s" % (number, board["title"]))
     video = edit.make(folder, quality, cfg)

@@ -132,6 +132,10 @@ def make(folder, quality="final", cfg=None):
     print("2/4  Pictures")
     found = []
     for i, s in enumerate(scenes):
+        if s.get("clip") and os.path.exists(s["clip"]):
+            print("  scene %d: 3D scene %s" % (i + 1, (s.get("set") or {}).get("name", "")))
+            found.append({"clip": s["clip"]})
+            continue
         if s.get("map") or s.get("anim") or s.get("end_card") or not s.get("image"):
             found.append(None)
             continue

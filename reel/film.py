@@ -210,6 +210,46 @@ class AnimScene(Scene):
         return self.anim.frame(max(u, 0))
 
 
+class Clip(Scene):
+    """A 3D scene rendered beforehand (see reel/sets): a video clip played under the title, a little faster or
+    slower so that it fills the scene, then held on its last frame."""
+
+    def __init__(self, spec, seconds, index, path):
+        super().__init__(spec, seconds, index)
+        import imageio_ffmpeg
+        self.path = path
+        frames, length = imageio_ffmpeg.count_frames_and_secs(path)
+        self.count = max(frames, 1)
+        self.rate = min(max(length / max(seconds + FADE, 0.5), 0.8), 1.25)  # clip seconds per scene second
+        self.fps = self.count / max(length, 0.01)
+        self.reader, self.at, self.last = None, -1, None
+        first = self._frame(0)
+        self.cover = blurred_cover(Image.fromarray(first))
+
+    def _open(self):
+        import imageio_ffmpeg
+        self.reader = imageio_ffmpeg.read_frames(self.path, pix_fmt="rgb24", output_params=["-vf", "scale=%d:%d" % (W, H)])
+        meta = next(self.reader)  # the first item is information about the video
+        self.at = -1
+        return meta
+
+    def _frame(self, k):
+        k = min(max(int(k), 0), self.count - 1)
+        if self.reader is None or k < self.at:
+            self._open()
+        while self.at < k:
+            try:
+                raw = next(self.reader)
+            except StopIteration:
+                break
+            self.at += 1
+            self.last = np.frombuffer(raw, dtype=np.uint8).reshape(H, W, 3)
+        return self.last
+
+    def picture(self, u):
+        return self._frame((max(u, 0) + FADE / 2) * self.rate * self.fps)
+
+
 class Plain(Scene):
     """When no picture could be found: a dark, quiet background, so the video still goes out."""
 
@@ -449,7 +489,9 @@ def build(board, slots, found, tease, when, next_word="غداً", follow="تاب
                               next_word, follow))
             continue
         try:
-            if s.get("anim"):
+            if got and got.get("clip"):
+                scene = Clip(s, seconds, i, got["clip"])
+            elif s.get("anim"):
                 scene = AnimScene(s, seconds, i)
             elif s.get("map"):
                 scene = MapScene(s, seconds, i)
@@ -478,10 +520,12 @@ def render(scenes, slots, seconds, sound, captions, fonts_dir, out, brand):
     vf = ("[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,vignette=angle=PI/4.6,"
           "ass=%s:fontsdir=%s[out]"
           % (os.path.basename(captions), os.path.relpath(fonts_dir, build_dir).replace("\\", "/")))
+    # a Reel must stay under 95 MB however long it is: the bit rate is capped to fit (85 MB, with the sound)
+    rate = "%.1fM" % (min(6.0, 85 * 8 / max(seconds, 1) - 0.25) if H > W else 8.0)
     cmd = [P.find_ffmpeg(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H),
            "-r", str(FPS), "-i", "-", "-i", os.path.abspath(sound), "-filter_complex", vf, "-map", "[out]", "-map", "1:a",
            "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
-           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "6M" if H > W else "8M", "-bufsize", "16M",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", rate, "-bufsize", "16M",
            "-profile:v", "high",
            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", "%.3f" % seconds, os.path.abspath(out)]
