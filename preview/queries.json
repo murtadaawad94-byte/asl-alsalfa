@@ -1,8 +1,13 @@
 {
- "021_av1": "cat:Avalanches",
- "021_av2": "cat:Avalanche debris",
- "021_av3": "cat:Snow slab avalanches",
- "021_bliz": "cat:Blizzards",
- "021_night": "cat:Snow at night",
- "021_tent2": "cat:Tents in winter"
+ "022_sword": "cat:Swords in the Iraq Museum",
+ "022_sword2": "cat:Arab swords",
+ "022_shadow": "cat:Shadows of people",
+ "022_fire": "cat:Bonfires at night",
+ "022_ghoulart": "cat:Ghouls in art",
+ "023_oil": "cat:Oilskin clothing",
+ "023_lhint": "cat:Lighthouse interiors",
+ "023_rogue": "cat:Rogue waves",
+ "023_storm": "cat:Storm waves at lighthouses",
+ "023_flag": "cat:Flagpoles",
+ "023_clock": "cat:Antique clocks"
 }
