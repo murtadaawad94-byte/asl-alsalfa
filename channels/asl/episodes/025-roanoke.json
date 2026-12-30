@@ -44,19 +44,18 @@
   },
   {
    "narration": "وَالْيَوْم، عِيدُ مِيلَادِ حَفِيدَتِكَ الثَّالِث.",
-   "headline": "",
+   "headline": "عيد ميلادها الثالث",
    "keywords": [
-    "عيد ميلاد حفيدتك"
+    "عيد ميلاد حفيدتك الثالث"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "cake",
-      "text": "عيد ميلادها الثالث",
-      "sub": "18 أغسطس 1590"
-     }
-    ]
+   "image": {
+    "file": "File:Monument to Virginia Dare, Manteo, Roanoke Island, North Carolina (14460526565).jpg",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "move": "in",
+    "mode": "fill"
    }
   },
   {
@@ -91,19 +90,24 @@
   },
   {
    "narration": "قَبْلَ سَفَرِكَ اتَّفَقْتُمْ عَلَى رَمْز: إِذَا رَحَلُوا مُجْبَرِين، يَحْفِرُونَ صَلِيباً.",
-   "headline": "",
+   "headline": "رمز سري",
    "keywords": [
-    "يحفرون صليباً"
+    "اتفقتم على رمز"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
+   "map": {
+    "places": [
      {
-      "icon": "cross",
-      "text": "رمز سري",
-      "sub": "صليب يعني رحلنا مجبرين"
+      "name": "رونوك",
+      "lat": 35.89,
+      "lon": -75.66
+     },
+     {
+      "name": "إنجلترا",
+      "lat": 50.37,
+      "lon": -4.14
      }
-    ]
+    ],
+    "route": true
    }
   },
   {
@@ -149,19 +153,18 @@
   },
   {
    "narration": "وَلَا صَلِيب. فَتَتَنَفَّسُ قَلِيلاً... رُبَّمَا هُمْ أَحْيَاء.",
-   "headline": "",
+   "headline": "ولا صليب",
    "keywords": [
-    "ولا صليب"
+    "ربما هم أحياء"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "cross-off",
-      "text": "ولا صليب",
-      "sub": "ربما هم أحياء"
-     }
-    ]
+   "image": {
+    "file": "File:Virginia Dare 5c 1937 issue.JPG",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in",
+    "mode": "frame"
    }
   },
   {
@@ -240,19 +243,18 @@
   },
   {
    "narration": "لَكِنْ فِي خَرِيطَةٍ رَسَمَهَا جُون وَايْتُ نَفْسُه، وَجَدَ الْعُلَمَاءُ رُقْعَةً صَغِيرَة...",
-   "headline": "",
+   "headline": "رقعة على الخريطة",
    "keywords": [
     "رقعة صغيرة"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "map-search",
-      "text": "رقعة على الخريطة",
-      "sub": "رسمها جون وايت نفسه"
-     }
-    ]
+   "image": {
+    "file": "File:Drawing, print study, map (BM 1906,0509.1.3 1).jpg",
+    "focus": [
+     0.45,
+     0.45
+    ],
+    "move": "in",
+    "mode": "frame"
    }
   },
   {

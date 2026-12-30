@@ -63,19 +63,18 @@
   },
   {
    "narration": "أَكْثَرُ مِنْ سَبْعِمِئَةِ أَلْفِ رَجُلٍ بَنَوْه.",
-   "headline": "",
+   "headline": "700 ألف رجل",
    "keywords": [
     "سبعمئة ألف رجل"
    ],
-   "anim": {
-    "kind": "count",
-    "items": [
-     {
-      "icon": "users",
-      "count": 700,
-      "text": "ألف رجل بنوا القبر"
-     }
-    ]
+   "image": {
+    "file": "File:2015-09-22-081415 - Terrakotta-Armee, Grosse Halle.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left",
+    "mode": "fill"
    }
   },
   {
@@ -95,19 +94,18 @@
   },
   {
    "narration": "وَفِي الْأَعْلَى، نُجُومُ السَّمَاء.",
-   "headline": "",
+   "headline": "نجوم السماء",
    "keywords": [
     "نجوم السماء"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "moon-stars",
-      "text": "نجوم السماء",
-      "sub": "في سقف القبر"
-     }
-    ]
+   "image": {
+    "file": "File:Dunhuang star map.jpg",
+    "focus": [
+     0.45,
+     0.45
+    ],
+    "move": "in",
+    "mode": "frame"
    }
   },
   {
@@ -127,36 +125,34 @@
   },
   {
    "narration": "وَشُمُوعٌ مِنْ شَحْمِ الْحِيتَان، لِتَبْقَى مُشْتَعِلَةً زَمَناً طَوِيلاً.",
-   "headline": "",
+   "headline": "شحم الحيتان",
    "keywords": [
     "شحم الحيتان"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "candle",
-      "text": "شموع من شحم الحيتان",
-      "sub": "لتبقى مشتعلة زمنا طويلا"
-     }
-    ]
+   "image": {
+    "file": "File:Tranoljelampa, Lyse socken, Bohuslän, 1800-tal.JPG",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "move": "in",
+    "mode": "frame"
    }
   },
   {
    "narration": "وَالْعُمَّالُ الَّذِينَ دَفَنُوا الْكُنُوز... أُغْلِقَ عَلَيْهِم، وَلَمْ يَخْرُجْ مِنْهُمْ أَحَد.",
-   "headline": "",
+   "headline": "لم يخرج أحد",
    "keywords": [
-    "لم يخرج منهم أحد"
+    "أغلق عليهم"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "lock",
-      "text": "أغلق عليهم",
-      "sub": "ولم يخرج أحد"
-     }
-    ]
+   "image": {
+    "file": "File:Terracotta Army Pit 1 front rank.JPG",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "move": "in",
+    "mode": "fill"
    }
   },
   {
@@ -247,19 +243,18 @@
   },
   {
    "narration": "وَفِي الْهَوَاءِ فَوْقَهُ أَيْضاً... رُبَّمَا يَتَسَرَّبُ مِنْ شُقُوقٍ فِي الْأَعْمَاق.",
-   "headline": "",
+   "headline": "زئبق في الهواء",
    "keywords": [
     "شقوق في الأعماق"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "wind",
-      "text": "زئبق في الهواء",
-      "sub": "ربما من شقوق في الأعماق"
-     }
-    ]
+   "image": {
+    "file": "File:Qin Shihuang Tomb, Lintong, Shaanxi (9894953236).jpg",
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "move": "out",
+    "mode": "fill"
    }
   },
   {

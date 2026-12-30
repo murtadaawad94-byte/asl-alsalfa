@@ -135,19 +135,18 @@
   },
   {
    "narration": "وَفِي أَوَّلِ صَفْحَةٍ اسْمٌ مَمْسُوح... لَا يَظْهَرُ إِلَّا تَحْتَ الْأَشِعَّةِ فَوْقَ الْبَنَفْسَجِيَّة.",
-   "headline": "",
+   "headline": "اسم ممسوح",
    "keywords": [
     "اسم ممسوح"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "scan-eye",
-      "text": "اسم ممسوح",
-      "sub": "يظهر تحت الأشعة فوق البنفسجية"
-     }
-    ]
+   "image": {
+    "file": "File:Voynich Manuscript (3).jpg",
+    "focus": [
+     0.45,
+     0.75
+    ],
+    "move": "in",
+    "mode": "frame"
    }
   },
   {
@@ -163,53 +162,50 @@
   },
   {
    "narration": "وَقَالَ الزَّوْجُ فِي النِّهَايَة: إِنَّهَا لُغَةٌ مُخْتَرَعَة.",
-   "headline": "",
+   "headline": "لغة مخترعة؟",
    "keywords": [
     "لغة مخترعة"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "writing",
-      "text": "لغة مخترعة؟",
-      "sub": "قالها خبير الشفرات"
-     }
-    ]
+   "image": {
+    "file": "File:Voynich Manuscript (119).jpg",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "move": "left",
+    "mode": "frame"
    }
   },
   {
    "narration": "ثُمَّ عَرَضَهُ تَاجِرٌ لِلْبَيْعِ بِمِئَةٍ وَسِتِّينَ أَلْفَ دُولَار... فَلَمْ يَشْتَرِهِ أَحَد.",
-   "headline": "",
+   "headline": "160 ألف دولار",
    "keywords": [
-    "ستين ألف دولار"
+    "فلم يشتره أحد"
    ],
-   "anim": {
-    "kind": "count",
-    "items": [
-     {
-      "icon": "currency-dollar",
-      "count": 160,
-      "text": "ألف دولار... ولم يشتره أحد"
-     }
-    ]
+   "image": {
+    "file": "File:Voynich Manuscript (2).jpg",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "move": "in",
+    "mode": "frame"
    }
   },
   {
    "narration": "وَصَفَحَاتُهُ مِنْ جِلْدِ عِجْل، أَرْبَعَةَ عَشَرَ جِلْداً أَوْ أَكْثَر.",
-   "headline": "",
+   "headline": "جلد عجل",
    "keywords": [
     "جلد عجل"
    ],
-   "anim": {
-    "kind": "count",
-    "items": [
-     {
-      "icon": "file",
-      "count": 14,
-      "text": "جلد عجل أو أكثر"
-     }
-    ]
+   "image": {
+    "file": "File:Voynich Manuscript (1).jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "out",
+    "mode": "frame"
    }
   },
   {
@@ -229,19 +225,18 @@
   },
   {
    "narration": "وَتَحْلِيلُ الْخَطِّ كَشَفَ مُفَاجَأَة: لَمْ يَكْتُبْهُ شَخْصٌ وَاحِد... بَلْ خَمْسَةُ كُتَّاب.",
-   "headline": "",
+   "headline": "5 كتاب",
    "keywords": [
     "خمسة كتاب"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "users",
-      "text": "خمسة كتاب",
-      "sub": "لا شخص واحد"
-     }
-    ]
+   "image": {
+    "file": "File:Voynich Manuscript (135).jpg",
+    "focus": [
+     0.4,
+     0.3
+    ],
+    "move": "in",
+    "mode": "frame"
    }
   },
   {

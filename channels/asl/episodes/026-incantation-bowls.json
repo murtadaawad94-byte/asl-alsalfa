@@ -48,19 +48,18 @@
   },
   {
    "narration": "تَحْتَ الْعَتَبَات، وَفِي زَوَايَا الْغُرَف، وَتَحْتَ أَرْضِ الْمَطَابِخِ وَالْمَخَازِن.",
-   "headline": "",
+   "headline": "تحت العتبات",
    "keywords": [
     "تحت العتبات"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "home",
-      "text": "تحت العتبات",
-      "sub": "وفي زوايا الغرف"
-     }
-    ]
+   "image": {
+    "file": "File:Nippur, Temple of Bel excavation.jpg",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "move": "left",
+    "mode": "fill"
    }
   },
   {
@@ -135,53 +134,50 @@
   },
   {
    "narration": "وَتَصِفُ أَحَدَ الشَّيَاطِين: عُرْفُ دِيكٍ عَلَى رَأْسِه، وَفَرْوُ ذِئْبٍ عَلَى جَسَدِه.",
-   "headline": "",
+   "headline": "عرف ديك وفرو ذئب",
    "keywords": [
     "عرف ديك"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "ghost",
-      "text": "عرف ديك وفرو ذئب",
-      "sub": "شيطان يصفه أحد الأوعية"
-     }
-    ]
+   "image": {
+    "file": "File:Incantation bowl, from Iraq, Aramaic inscription with a human figure.3rd to 7th century CE. Iraq Museum.jpg",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "move": "in",
+    "mode": "frame"
    }
   },
   {
    "narration": "وَالشَّيَاطِينُ فِيهَا مُقَيَّدَةٌ وَمَخْتُومَة... وَبَعْضُهَا يُطْرَدُ بِوَرَقَةِ طَلَاق، كَأَنَّهَا زَوْجَة.",
-   "headline": "",
+   "headline": "ورقة طلاق",
    "keywords": [
-    "ورقة طلاق"
+    "بورقة طلاق"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "file-certificate",
-      "text": "ورقة طلاق",
-      "sub": "لطرد شيطانة"
-     }
-    ]
+   "image": {
+    "file": "File:Incantation bowl, from Babylon, Iraq. Aramaic inscription with a human figure, 4th to 7th century CE. Pergamon Museum, Berlin.jpg",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "move": "in",
+    "mode": "frame"
    }
   },
   {
    "narration": "وَبَعْضُ الْأَوْعِيَةِ وُضِعَتْ حَافَّةً عَلَى حَافَّة... وَأُغْلِقَتْ بِإِحْكَام.",
-   "headline": "",
+   "headline": "حافة على حافة",
    "keywords": [
     "حافة على حافة"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "lock",
-      "text": "حافة على حافة",
-      "sub": "مغلقة بإحكام"
-     }
-    ]
+   "image": {
+    "file": "File:Incantation bowl from Southern Iraq. 4th-7th century CE. Sulaymaniyah Museum, Iraq.jpg",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "move": "right",
+    "mode": "frame"
    }
   },
   {
