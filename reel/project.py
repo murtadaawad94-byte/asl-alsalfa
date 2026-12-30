@@ -186,6 +186,8 @@ def check(board, limit=None):
                 notes.append(where + "there is no 3D set called '%s' (there are: %s)" % ((s["set"] or {}).get("name"), ", ".join(sets.SETS)))
             if not (img or m or s.get("anim")):
                 notes.append(where + "a 3D scene also needs an image, map or anim, used until its clip is rendered")
+        if s.get("anim") and limit:
+            notes.append(where + "icon animations ('anim') are no longer used: give the scene a photo, a map or a 3D set")
         if s.get("anim"):
             from . import anim
             if not anim.check(s["anim"], where, notes):

@@ -25,7 +25,8 @@ teaching style: they stay saved, but are never made or posted by themselves, and
 - **Never the same shape twice in a row** (YouTube does not pay for repeated content). Shapes to rotate: start at the
   end and go back; the last day; one detail nobody noticed; you are the one who finds it; a countdown of clues; the
   legend, then the truth. Mix Iraq and the Arab world with the rest of the world.
-- **Pictures: at least 7 scenes in 10 are real** (`image` from Wikimedia Commons, or `map`); at most 3 are `anim`.
+- **No icon animations (`anim`) any more** (the owner finds them silly). Every scene is a real picture (`image`), a map
+  (`map`), or a 3D scene (`set`, rendered with Blender, with an `image` to fall back on). Use a 3D set wherever one fits.
 - **True and safe:** facts only from sources that were opened and read, linked in `sources`. A legend is called a
   legend. No recent murders, no blood or gory details, no living people, no politics, sects or religious disputes.
 - Every episode file carries the channel's `voice_style` (from `channel.json` "style").
@@ -75,15 +76,19 @@ if it does not exist, and never merge its `preview` folder into `main`):
 3. Put the chosen file names into the episode. To see the finished look without spending voice, write the episode
    numbers into `preview/episodes.txt` and push again: silent test videos appear on the same output branch.
 
-## Animations (at most 3 scenes in 10)
+## 3D scenes (sets)
 
-An `anim` scene draws clean line icons in the colours of the look (Tabler outline icons, `assets/icons`). Kinds:
-`focus` (one icon, a text and a sub-text), `count` (one icon and a number that counts up), `compare` (two items),
-`steps` and `timeline` (2 to 5 items), `mix` (ingredients, the last one is the result). Examples are in `reel/anim.py`.
+A scene can be a 3D scene built and rendered with Blender instead of a photo. Write it next to the scene's `image`
+(the image is shown until the clip is rendered, or if rendering fails):
 
 ```json
-  "anim": {"kind": "focus", "items": [{"icon": "skull", "text": "ضربة واحدة", "sub": "في مؤخرة الرأس"}]}
+  "set": {"name": "marsh", "options": {"eyes": true}},
+  "image": {"file": "File:....jpg"}
 ```
+
+The sets are the scripts in `reel/sets/` (their first lines list their options). The workflow "6. Render 3D scenes"
+renders them on GitHub as soon as the episode is pushed and keeps the clips in the draft release `scenes`. To see a set
+before using it, render a small test on the `claude-preview` branch, or locally with `python tools/scenes.py quick N S OUT`.
 
 ## Checking
 
