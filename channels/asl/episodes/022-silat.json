@@ -16,12 +16,12 @@
     "لا تقترب"
    ],
    "image": {
-    "file": "File:Traces in The Empty Quarter.jpg",
+    "file": "File:Rub al-Chali.jpg",
     "focus": [
-     0.5,
+     0.45,
      0.5
     ],
-    "move": "in"
+    "move": "right"
    }
   },
   {
@@ -129,17 +129,19 @@
   },
   {
    "narration": "وَفِي حِكَايَةٍ بَدَوِيَّة، تَقُولُ لِابْنِهَا: لَمْ آكُلْ إِنْسَاناً مُنْذُ عَام.",
-   "headline": "منذ عام",
+   "headline": "",
    "keywords": [
     "منذ عام"
    ],
-   "image": {
-    "file": "File:Empty Quarter (5182693794).jpg",
-    "focus": [
-     0.5,
-     0.5
-    ],
-    "move": "in"
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "old",
+      "text": "لم آكل إنسانا منذ عام",
+      "sub": "حكاية بدوية"
+     }
+    ]
    }
   },
   {

@@ -10,10 +10,10 @@
  "music": "tense",
  "scenes": [
   {
-   "narration": "كَلِمَةٌ مَحْفُورَةٌ عَلَى عَمُود... وَمُسْتَعْمَرَةٌ كَامِلَةٌ اخْتَفَتْ.",
-   "headline": "مستعمرة اختفت",
+   "narration": "مُسْتَعْمَرَةٌ كَامِلَةٌ اخْتَفَتْ... وَتَرَكَتْ كَلِمَةً وَاحِدَة.",
+   "headline": "كلمة واحدة",
    "keywords": [
-    "مستعمرة كاملة"
+    "كلمة واحدة"
    ],
    "image": {
     "file": "File:William Ludwell Sheppard & William James Linton - CROATOAN, The Lost Colony (John White).jpg",
@@ -21,42 +21,21 @@
    }
   },
   {
-   "narration": "حُرُوفٌ كَبِيرَة: كْرُوَاتُوَان. وَعَلَى شَجَرَةٍ قَرِيبَة، ثَلَاثَةُ أَحْرُفٍ فَقَطْ.",
-   "headline": "كرواتوان",
+   "narration": "تَخَيَّلْ أَنَّكَ جُون وَايْت، تَعُودُ إِلَى جَزِيرَتِكَ بَعْدَ ثَلَاثِ سَنَوَاتٍ مِنَ الْغِيَاب.",
+   "headline": "بعد 3 سنوات",
    "keywords": [
-    "كرواتوان"
+    "جون وايت"
    ],
    "image": {
-    "file": "File:Lost Colony Tree - Fort Raleigh National Historic Site - Stierch.jpg",
-    "focus": [
-     0.5,
-     0.4
-    ],
-    "move": "in"
+    "file": "File:Fort Raleigh (artist's reconstruction).jpg",
+    "mode": "frame"
    }
   },
   {
-   "narration": "قَبْلَهَا بِثَلَاثِ سَنَوَات: مِئَةٌ وَخَمْسَةَ عَشَرَ مُسْتَوْطِناً عَلَى جَزِيرَةِ رُونُوك.",
-   "headline": "115 مستوطنا",
+   "narration": "هُنَاكَ تَرَكْتَ أَكْثَرَ مِنْ مِئَةِ رَجُلٍ وَامْرَأَةٍ وَطِفْل... بَيْنَهُمُ ابْنَتُكَ، وَحَفِيدَتُكَ الرَّضِيعَة.",
+   "headline": "أكثر من 100",
    "keywords": [
-    "جزيرة رونوك"
-   ],
-   "map": {
-    "places": [
-     {
-      "name": "جزيرة رونوك",
-      "lat": 35.89,
-      "lon": -75.66
-     }
-    ],
-    "route": false
-   }
-  },
-  {
-   "narration": "وُلِدَتْ هُنَاكَ فِرْجِينْيَا، حَفِيدَةُ الْحَاكِمِ جُون وَايْت.",
-   "headline": "حفيدة الحاكم",
-   "keywords": [
-    "فرجينيا"
+    "حفيدتك الرضيعة"
    ],
    "image": {
     "file": "File:Baptism of Virginia Dare.jpeg",
@@ -64,74 +43,27 @@
    }
   },
   {
-   "narration": "قَلَّتِ الْمُؤَن، فَأَبْحَرَ الْجَدُّ إِلَى إِنْجِلْتِرَا لِيَطْلُبَ الْمُسَاعَدَة.",
+   "narration": "وَالْيَوْم، عِيدُ مِيلَادِ حَفِيدَتِكَ الثَّالِث.",
    "headline": "",
    "keywords": [
-    "إنجلترا"
+    "عيد ميلاد حفيدتك"
    ],
    "anim": {
     "kind": "focus",
     "items": [
      {
-      "icon": "sailboat",
-      "text": "رحلة إلى إنجلترا",
-      "sub": "لطلب المساعدة"
+      "icon": "cake",
+      "text": "عيد ميلادها الثالث",
+      "sub": "18 أغسطس 1590"
      }
     ]
    }
   },
   {
-   "narration": "اتَّفَقُوا قَبْلَ سَفَرِهِ عَلَى رَمْز: صَلِيبٌ مَحْفُورٌ يَعْنِي الْخَطَر.",
-   "headline": "",
+   "narration": "لَكِنَّ الْبَحْرَ لَا يُرِيدُكَ هُنَا: يَغْرَقُ سَبْعَةٌ مِنْ بَحَّارَتِكَ قَبْلَ أَنْ تَصِلَ إِلَى الشَّاطِئ.",
+   "headline": "7 بحارة",
    "keywords": [
-    "صليب محفور"
-   ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "cross",
-      "text": "رمز سري",
-      "sub": "صليب يعني الخطر"
-     }
-    ]
-   }
-  },
-  {
-   "narration": "لَكِنَّ حَرْباً مَعَ إِسْبَانْيَا أَخَّرَتْ عَوْدَتَهُ ثَلَاثَ سَنَوَات.",
-   "headline": "3 سنوات",
-   "keywords": [
-    "إسبانيا"
-   ],
-   "image": {
-    "file": "File:Loutherbourg-Spanish Armada.jpg",
-    "focus": [
-     0.45,
-     0.5
-    ],
-    "move": "left"
-   }
-  },
-  {
-   "narration": "عَادَ فِي عِيدِ مِيلَادِ حَفِيدَتِهِ الثَّالِث: الْبُيُوتُ مُفَكَّكَة، لَا قُبُور... وَلَا صَلِيب.",
-   "headline": "ولا صليب",
-   "keywords": [
-    "ولا صليب"
-   ],
-   "image": {
-    "file": "File:Fort Raleigh National Historic Site earthworks 2 - Sarah Stierch.jpg",
-    "focus": [
-     0.5,
-     0.55
-    ],
-    "move": "left"
-   }
-  },
-  {
-   "narration": "كْرُوَاتُوَانُ جَزِيرَةٌ قَرِيبَة، لَكِنَّ الطَّقْسَ السَّيِّئَ أَعَادَهُ إِلَى إِنْجِلْتِرَا... وَلَمْ يَرْجِعْ أَبَداً.",
-   "headline": "لم يرجع أبدا",
-   "keywords": [
-    "الطقس السيئ"
+    "سبعة من بحارتك"
    ],
    "image": {
     "file": "File:Beach at Waves NC.jpg",
@@ -143,18 +75,225 @@
    }
   },
   {
-   "narration": "هَلْ عَاشُوا مَعَ أَهْلِ الْجَزِيرَة؟ أَمْ رَحَلُوا بَعِيداً؟ الْعُلَمَاءُ يَخْتَلِفُونَ حَتَّى الْيَوْم.",
-   "headline": "أين ذهبوا؟",
+   "narration": "عَلَى الرَّمْل، آثَارُ أَقْدَامٍ جَدِيدَة... وَلَا أَحَد.",
+   "headline": "ولا أحد",
    "keywords": [
-    "أهل الجزيرة"
+    "آثار أقدام"
+   ],
+   "image": {
+    "file": "File:Fort Raleigh National Historic Site, Manteo, Roanoke Island, North Carolina (14273939867).jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "قَبْلَ سَفَرِكَ اتَّفَقْتُمْ عَلَى رَمْز: إِذَا رَحَلُوا مُجْبَرِين، يَحْفِرُونَ صَلِيباً.",
+   "headline": "",
+   "keywords": [
+    "يحفرون صليباً"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "cross",
+      "text": "رمز سري",
+      "sub": "صليب يعني رحلنا مجبرين"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "عَلَى شَجَرَة، ثَلَاثَةُ أَحْرُفٍ مَحْفُورَة: كْرُو.",
+   "headline": "كرو",
+   "keywords": [
+    "ثلاثة أحرف"
+   ],
+   "image": {
+    "file": "File:Lost Colony Tree - Fort Raleigh National Historic Site - Stierch.jpg",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "ثُمَّ تَجِدُ سِيَاجاً خَشَبِيّاً لَمْ يَكُنْ مَوْجُوداً حِينَ رَحَلْت.",
+   "headline": "سياج جديد",
+   "keywords": [
+    "سياجاً خشبياً"
+   ],
+   "image": {
+    "file": "File:PERSPECTIVE VIEW THROUGH ENTRANCE GATE - Fort Raleigh, Entrance Gate, U.S. 64-264, Manteo, Dare County, NC HABS NC,28-MANT.V,1-A-1.tif",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَعَلَى أَحَدِ أَعْمِدَتِهِ، كَلِمَةٌ كَامِلَة: كْرُوَاتُوَان.",
+   "headline": "كرواتوان",
+   "keywords": [
+    "كرواتوان"
+   ],
+   "image": {
+    "file": "File:William Ludwell Sheppard & William James Linton - CROATOAN, The Lost Colony (John White).jpg",
+    "focus": [
+     0.2,
+     0.25
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "وَلَا صَلِيب. فَتَتَنَفَّسُ قَلِيلاً... رُبَّمَا هُمْ أَحْيَاء.",
+   "headline": "",
+   "keywords": [
+    "ولا صليب"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "cross-off",
+      "text": "ولا صليب",
+      "sub": "ربما هم أحياء"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "الْبُيُوتُ مُفَكَّكَة، وَلَا قُبُور، وَلَا أَثَرَ لِمَعْرَكَة.",
+   "headline": "لا قبور",
+   "keywords": [
+    "ولا قبور"
+   ],
+   "image": {
+    "file": "File:Fort Raleigh National Historic Site earthworks 2 - Sarah Stierch.jpg",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "وَكْرُوَاتُوَانُ جَزِيرَةٌ عَلَى بُعْدِ نَحْوِ ثَمَانِينَ كِيلُومِتْراً جَنُوباً.",
+   "headline": "80 كم جنوبا",
+   "keywords": [
+    "ثمانين كيلومتراً"
+   ],
+   "map": {
+    "places": [
+     {
+      "name": "رونوك",
+      "lat": 35.89,
+      "lon": -75.66
+     },
+     {
+      "name": "كرواتوان",
+      "lat": 35.25,
+      "lon": -75.53
+     }
+    ],
+    "route": true
+   }
+  },
+  {
+   "narration": "لَكِنَّ الطَّقْسَ وَالْمَصَاعِبَ تُجْبِرُكَ عَلَى الْعَوْدَةِ إِلَى إِنْجِلْتِرَا... وَلَنْ تَرْجِعَ أَبَداً.",
+   "headline": "لن ترجع أبدا",
+   "keywords": [
+    "لن ترجع أبداً"
+   ],
+   "image": {
+    "file": "File:English Ships and the Spanish Armada, August 1588 RMG BHC0262.jpg",
+    "focus": [
+     0.45,
+     0.5
+    ],
+    "move": "left"
+   }
+  },
+  {
+   "narration": "فَأَيْنَ ذَهَبُوا؟ يَقُولُ كَثِيرُونَ: عَاشُوا مَعَ أَهْلِ تِلْكَ الْجَزِيرَة.",
+   "headline": "عاشوا معهم؟",
+   "keywords": [
+    "أهل تلك الجزيرة"
    ],
    "image": {
     "file": "File:North carolina algonkin-dorf.jpg",
     "mode": "frame"
    }
+  },
+  {
+   "narration": "وَبَعْدَ أَكْثَرَ مِنْ مِئَةِ عَام، كَتَبَ رَحَّالَةٌ أَنَّ بَعْضَ أَهْلِهَا عُيُونُهُمْ رَمَادِيَّة.",
+   "headline": "عيون رمادية",
+   "keywords": [
+    "عيونهم رمادية"
+   ],
+   "image": {
+    "file": "File:An old man in his winter clothes (1590).jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "لَكِنْ فِي خَرِيطَةٍ رَسَمَهَا جُون وَايْتُ نَفْسُه، وَجَدَ الْعُلَمَاءُ رُقْعَةً صَغِيرَة...",
+   "headline": "",
+   "keywords": [
+    "رقعة صغيرة"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "map-search",
+      "text": "رقعة على الخريطة",
+      "sub": "رسمها جون وايت نفسه"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "تُخْفِي تَحْتَهَا رَمْزَ حِصْن، عَلَى بُعْدِ نَحْوِ ثَمَانِينَ كِيلُومِتْراً فِي الدَّاخِل.",
+   "headline": "حصن في الداخل",
+   "keywords": [
+    "رمز حصن"
+   ],
+   "map": {
+    "places": [
+     {
+      "name": "رونوك",
+      "lat": 35.89,
+      "lon": -75.66
+     },
+     {
+      "name": "الحصن المخفي",
+      "lat": 36.05,
+      "lon": -76.62
+     }
+    ],
+    "route": true
+   }
+  },
+  {
+   "narration": "وَحَتَّى الْيَوْم، لَمْ يُثْبِتْ أَحَدٌ مَا حَدَث... فَلِمَاذَا حَفَرُوا تِلْكَ الْكَلِمَة، وَلَمْ يَتْرُكُوا غَيْرَهَا؟",
+   "headline": "لماذا؟",
+   "keywords": [
+    "تلك الكلمة"
+   ],
+   "image": {
+    "file": "File:Fort Raleigh National Historic Site, Manteo, Roanoke Island, North Carolina (14459029412).jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "out"
+   }
   }
  ],
- "post_text": "مستعمرة كاملة اختفت، ولم تترك إلا كلمة واحدة محفورة على عمود... أين ذهبوا؟ 👇",
+ "post_text": "عاد جون وايت إلى مستعمرته بعد 3 سنوات، فوجدها فارغة... وكلمة واحدة محفورة على عمود: كرواتوان. أين ذهب أكثر من 100 رجل وامرأة وطفل؟ 👇",
  "hashtags": [
   "رعب",
   "غموض",
@@ -165,10 +304,9 @@
  "names": [
   "رونوك",
   "كرواتوان",
-  "فرجينيا",
   "جون وايت",
   "إنجلترا",
-  "إسبانيا"
+  "كرو"
  ],
  "sources": [
   "https://www.dncr.nc.gov/blog/2016/08/18/origins-lost-colony-mystery",

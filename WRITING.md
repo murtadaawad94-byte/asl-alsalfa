@@ -1,7 +1,11 @@
 # Writing an episode (for Claude)
 
+**Since 30 December 2026 the owner asked for longer episodes told as stories.** Older instructions that say 9 or 10
+scenes, 80 to 97 words or `P.check(board, 85)` are out of date: write 16 to 20 scenes and 170 to 210 words, and check
+with `P.check(board, 160)`. Copy the long episodes (021 to 023 and later long ones), not the short ones.
+
 Each episode is one file, `channels/asl/episodes/NNN-slug.json`. Follow the rules in `channels/asl/channel.json`
-and copy the shape of the newest episodes (017 and later). Episodes before `first_episode` in channel.json are the old
+and copy the shape of the newest long episodes (021 to 023, and later ones). Episodes before `first_episode` in channel.json are the old
 teaching style: they stay saved, but are never made or posted by themselves, and are not examples to copy.
 
 ## The style (since 30 December 2026): told like a story at night, so people watch to the end
