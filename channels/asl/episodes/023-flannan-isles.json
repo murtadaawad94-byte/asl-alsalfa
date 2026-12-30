@@ -1,7 +1,7 @@
 {
  "number": 23,
  "language": "msa",
- "voice_style": "an energetic, young and gripping storyteller, fast-paced and urgent like a thriller trailer, suspense in every sentence, never slow, never like an old documentary narrator, every word clearly pronounced",
+ "voice_style": "a gripping storyteller telling a true dark story at night, close to the microphone: starts low and intimate, builds the suspense steadily, speaks directly to the listener, makes a short dramatic pause at every '...' and just before every reveal, then hits the reveal with force; never flat, never like a news reader or a teacher, every word clearly pronounced",
  "slug": "flannan-isles",
  "topic": "The three lighthouse keepers who vanished from the Flannan Isles",
  "title": "حراس المنارة الثلاثة",
@@ -10,10 +10,10 @@
  "music": "tense",
  "scenes": [
   {
-   "narration": "ثَلَاثَةُ رِجَالٍ عَلَى جَزِيرَةٍ صَغِيرَة... وَفِي لَيْلَةٍ، انْطَفَأَ الضَّوْء.",
-   "headline": "انطفأ الضوء",
+   "narration": "مَنَارَةٌ مُطْفَأَة... وَثَلَاثَةُ حُرَّاسٍ اخْتَفَوْا.",
+   "headline": "اختفوا",
    "keywords": [
-    "انطفأ الضوء"
+    "ثلاثة حراس"
    ],
    "image": {
     "file": "File:Flannan isles.jpg",
@@ -25,10 +25,10 @@
    }
   },
   {
-   "narration": "كَانُوا حُرَّاسَ مَنَارَةٍ مَعْزُولَةٍ قُبَالَةَ سَاحِلِ سْكُوتْلَنْدَا، فِي شِتَاءِ عَامِ أَلْفٍ وَتِسْعِمِئَة.",
+   "narration": "جَزِيرَةٌ صَخْرِيَّةٌ وَحِيدَة، غَرْبَ سْكُوتْلَنْدَا. شِتَاءُ عَامِ أَلْفٍ وَتِسْعِمِئَة.",
    "headline": "اسكتلندا 1900",
    "keywords": [
-    "حراس منارة"
+    "غرب سكوتلندا"
    ],
    "map": {
     "places": [
@@ -42,10 +42,10 @@
    }
   },
   {
-   "narration": "لَاحَظَتْ سَفِينَةٌ عَابِرَةٌ أَنَّ الْمَنَارَةَ مُظْلِمَة... لَكِنَّ أَحَداً لَمْ يَأْتِ قَبْلَ أَحَدَ عَشَرَ يَوْماً.",
-   "headline": "11 يوما",
+   "narration": "سَفِينَةٌ تَمُرُّ لَيْلاً... وَبَحَّارَتُهَا يَرَوْنَ الْمَنَارَةَ مُظْلِمَة.",
+   "headline": "المنارة مظلمة",
    "keywords": [
-    "سفينة عابرة"
+    "المنارة مظلمة"
    ],
    "image": {
     "file": "File:Admiralty Chart No 2386 Scotland N. Coast Cape Wrath to the Flannan Isles, Published 1898.jpg",
@@ -53,10 +53,27 @@
    }
   },
   {
-   "narration": "وَحِينَ وَصَلَ الْحَارِسُ الْبَدِيل، وَجَدَ الْبَابَ مُغْلَقاً، وَالسَّاعَةَ مُتَوَقِّفَة.",
+   "narration": "لَكِنَّ أَحَداً لَمْ يَصِلْ إِلَى الْجَزِيرَةِ إِلَّا بَعْدَ أَحَدَ عَشَرَ يَوْماً.",
    "headline": "",
    "keywords": [
-    "الساعة متوقفة"
+    "أحد عشر يوماً"
+   ],
+   "anim": {
+    "kind": "count",
+    "items": [
+     {
+      "icon": "calendar-x",
+      "count": 11,
+      "text": "يوما بلا أحد"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "تَخَيَّلْ أَنَّكَ أَوَّلُ مَنْ يَصِل: الْبَابُ مُغْلَق، وَالسَّاعَةُ وَاقِفَة.",
+   "headline": "",
+   "keywords": [
+    "الساعة واقفة"
    ],
    "anim": {
     "kind": "focus",
@@ -70,10 +87,10 @@
    }
   },
   {
-   "narration": "الْمَصَابِيحُ نَظِيفَةٌ وَجَاهِزَة، وَالْمَطْبَخُ مُرَتَّب... وَلَا أَحَد.",
+   "narration": "الْمَصَابِيحُ نَظِيفَة، وَالْمَطْبَخُ مُرَتَّب... وَلَا أَحَدَ يُجِيب.",
    "headline": "ولا أحد",
    "keywords": [
-    "ولا أحد"
+    "ولا أحد يجيب"
    ],
    "image": {
     "file": "File:Admiralty Chart No 3331 Flannan Isles, Published 1903.jpg",
@@ -81,10 +98,10 @@
    }
   },
   {
-   "narration": "وَالتَّفْصِيلُ الْأَغْرَب: مِعْطَفُ الْمَطَرِ الثَّالِثُ مُعَلَّقٌ فِي مَكَانِه.",
+   "narration": "ثُمَّ تَرَى شَيْئاً يُجَمِّدُك: مِعْطَفُ مَطَرٍ مُعَلَّقٌ فِي مَكَانِه.",
    "headline": "",
    "keywords": [
-    "معطف المطر"
+    "معطف مطر"
    ],
    "anim": {
     "kind": "focus",
@@ -98,8 +115,8 @@
    }
   },
   {
-   "narration": "أَحَدُهُمْ خَرَجَ بِلَا مِعْطَف، فِي عَاصِفَة... لِمَاذَا؟",
-   "headline": "لماذا؟",
+   "narration": "ثَلَاثَةُ حُرَّاس، وَمِعْطَفَانِ فَقَطْ مَفْقُودَان... فَمَنْ خَرَجَ إِلَى الْعَاصِفَةِ بِلَا مِعْطَف؟",
+   "headline": "بلا معطف",
    "keywords": [
     "بلا معطف"
    ],
@@ -113,27 +130,10 @@
    }
   },
   {
-   "narration": "عِنْدَ الرَّصِيف: حَدِيدٌ مَلْوِيّ، وَصَخْرَةٌ تَزِنُ أَكْثَرَ مِنْ طُنٍّ تَحَرَّكَتْ مِنْ مَكَانِهَا.",
-   "headline": "",
+   "narration": "عِنْدَ الرَّصِيف: حَدِيدٌ مَلْوِيّ... وَصَخْرَةٌ أَثْقَلُ مِنْ طُنٍّ تَحَرَّكَتْ.",
+   "headline": "أكثر من طن",
    "keywords": [
-    "صخرة"
-   ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "mountain",
-      "text": "صخرة أكثر من طن",
-      "sub": "تحركت من مكانها"
-     }
-    ]
-   }
-  },
-  {
-   "narration": "قَالَ التَّحْقِيق: مَوْجَةٌ عِمْلَاقَةٌ جَرَفَتْهُمْ إِلَى الْبَحْر.",
-   "headline": "موجة عملاقة",
-   "keywords": [
-    "موجة عملاقة"
+    "حديد ملوي"
    ],
    "image": {
     "file": "File:Waves in pacifica 1.jpg",
@@ -145,10 +145,10 @@
    }
   },
   {
-   "narration": "لَكِنَّ الْجُثَثَ لَمْ تُوجَدْ أَبَداً... وَالْعَائِلَاتُ لَا تَعْرِفُ حَتَّى الْيَوْمِ مَا حَدَث.",
-   "headline": "لم توجد الجثث",
+   "narration": "قَالُوا: مَوْجَةٌ عِمْلَاقَة. لَكِنَّ الْبَحْرَ لَمْ يُعِدْ أَحَداً مِنْهُمْ... فَمَا الَّذِي جَعَلَ الثَّالِثَ يَخْرُجُ بِلَا مِعْطَف؟",
+   "headline": "لماذا خرج؟",
    "keywords": [
-    "لم توجد"
+    "موجة عملاقة"
    ],
    "image": {
     "file": "File:Lighthouses near Leverburgh - geograph.org.uk - 1917327.jpg",
@@ -170,7 +170,7 @@
  ],
  "names": [
   "فلانان",
-  "اسكتلندا"
+  "سكوتلندا"
  ],
  "sources": [
   "https://nrscotland.gov.uk/learning-and-events/research-guides/lighthouses/the-mystery-of-the-flannan-islands-lighthouse",
