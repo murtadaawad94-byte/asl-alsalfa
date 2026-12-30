@@ -1,15 +1,8 @@
 {
- "021_otorten": "cat:Otorten",
- "021_sib": "cat:Pinus sibirica",
- "021_taiga": "cat:Taiga in winter",
- "021_uralw": "cat:Ural Mountains in winter",
- "021_nural": "cat:Northern Urals",
- "021_tent": "cat:Tents in snow",
- "021_slab": "cat:Slab avalanches",
- "021_frozen": "en:Frozen (2013 film)",
- "023_storm": "cat:Storms at sea",
- "023_waves": "cat:Waves breaking on rocks",
- "023_lh": "cat:Lighthouses in the Outer Hebrides",
- "023_steps": "cat:Lighthouse keepers",
- "023_hebs": "cat:Outer Hebrides in winter"
+ "022_jahiz": "en:Al-Jahiz",
+ "022_euphr": "en:Euphrates",
+ "022_mosul2": "en:Mosul",
+ "022_roof": "cat:Shanasheel",
+ "022_fire": "cat:Night fires",
+ "022_old": "cat:Rooftops in Iraq"
 }
