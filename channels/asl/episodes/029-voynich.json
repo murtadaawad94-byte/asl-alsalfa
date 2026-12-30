@@ -18,6 +18,15 @@
    "image": {
     "file": "File:Voynich Manuscript (32).jpg",
     "mode": "frame"
+   },
+   "set": {
+    "name": "desk",
+    "options": {
+     "pages": [
+      "File:Voynich Manuscript (33).jpg",
+      "File:Voynich Manuscript (32).jpg"
+     ]
+    }
    }
   },
   {
