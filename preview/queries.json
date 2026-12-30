@@ -1,9 +1,9 @@
 {
- "024_hatra": "cat:Hatra",
- "024_paz": "cat:Pazuzu",
- "024_lam": "cat:Lamashtu",
- "024_nim": "en:Nimrud",
- "024_queens": "cat:Nimrud treasure",
- "024_louvre": "cat:Pazuzu in the Louvre",
- "024_ex": "en:Pazuzu"
+ "025_en": "en:Roanoke Colony",
+ "025_cat": "cat:Roanoke Colony",
+ "025_white": "en:John White (colonist and artist)",
+ "025_map": "en:La Virginea Pars",
+ "025_fort": "cat:Fort Raleigh National Historic Site",
+ "025_hatt": "en:Hatteras Island",
+ "025_watercol": "cat:Watercolors by John White"
 }
