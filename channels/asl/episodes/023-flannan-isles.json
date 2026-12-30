@@ -95,19 +95,17 @@
   },
   {
    "narration": "لَا عَلَمَ عَلَى السَّارِيَة، وَلَا أَحَدَ يَنْتَظِرُ عِنْدَ الرَّصِيف.",
-   "headline": "",
+   "headline": "لا علم",
    "keywords": [
     "لا علم"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "flag-off",
-      "text": "لا علم على السارية",
-      "sub": "ولا أحد عند الرصيف"
-     }
-    ]
+   "image": {
+    "file": "File:Winter-Nordatlantik - Sturm, Wasser über Deck und Luken.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
    }
   },
   {
@@ -127,47 +125,28 @@
   },
   {
    "narration": "الْبَوَّابَةُ مُغْلَقَة. الْبَابُ مُغْلَق. وَفِي الدَّاخِل: النَّارُ مُطْفَأَةٌ مُنْذُ أَيَّام، وَالسَّاعَةُ وَاقِفَة، وَالْأَسِرَّةُ فَارِغَة.",
-   "headline": "",
+   "headline": "الساعة واقفة",
    "keywords": [
     "الساعة واقفة"
    ],
-   "anim": {
-    "kind": "steps",
-    "items": [
-     {
-      "icon": "door",
-      "text": "الباب مغلق"
-     },
-     {
-      "icon": "flame-off",
-      "text": "النار مطفأة"
-     },
-     {
-      "icon": "clock",
-      "text": "الساعة واقفة"
-     },
-     {
-      "icon": "bed",
-      "text": "الأسرة فارغة"
-     }
-    ]
+   "image": {
+    "file": "File:Naturaliste lighthouse gnangarra 02.JPG",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "move": "in"
    }
   },
   {
    "narration": "وَتَقُولُ أَغْلَبُ الرِّوَايَات: مِعْطَفُ مَطَرٍ وَاحِدٌ مَا زَالَ مُعَلَّقاً فِي مَكَانِه.",
-   "headline": "",
+   "headline": "معطف واحد",
    "keywords": [
     "معطف مطر"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "shirt",
-      "text": "معطف واحد",
-      "sub": "ما زال معلقا"
-     }
-    ]
+   "image": {
+    "file": "File:Lifejacket, oil skin - Akaroa Museum - Akaroa, NZ - DSC02654.jpg",
+    "mode": "frame"
    }
   },
   {
@@ -198,19 +177,17 @@
   },
   {
    "narration": "سِيَاجٌ حَدِيدِيٌّ مَخْلُوعٌ مِنَ الْإِسْمَنْت، وَصَخْرَةٌ بِوَزْنِ طُنٍّ تَحَرَّكَتْ مِنْ مَكَانِهَا.",
-   "headline": "",
+   "headline": "صخرة بوزن طن",
    "keywords": [
     "صخرة بوزن طن"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "mountain",
-      "text": "صخرة بوزن طن",
-      "sub": "تحركت من مكانها"
-     }
-    ]
+   "image": {
+    "file": "File:Wea03621 - Flickr - NOAA Photo Library.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "right"
    }
   },
   {
@@ -230,19 +207,17 @@
   },
   {
    "narration": "قَالَ التَّحْقِيق: نَزَلُوا مَعاً لِيُثَبِّتُوا صُنْدُوقَ الْحِبَال... فَجَرَفَتْهُمْ مَوْجَةٌ عِمْلَاقَة.",
-   "headline": "",
+   "headline": "موجة عملاقة",
    "keywords": [
     "موجة عملاقة"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "ripple",
-      "text": "موجة عملاقة",
-      "sub": "جرفتهم إلى البحر"
-     }
-    ]
+   "image": {
+    "file": "File:Rogue wave (03).jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
    }
   },
   {

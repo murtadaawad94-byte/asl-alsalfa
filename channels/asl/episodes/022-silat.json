@@ -67,19 +67,17 @@
   },
   {
    "narration": "وَفِي حِكَايَاتِ الْمَوْصِل: عَيْنٌ حَمْرَاءُ وَأُخْرَى صَفْرَاء، وَرِجْلٌ كَرِجْلِ الْحِمَار.",
-   "headline": "",
+   "headline": "حكايات الموصل",
    "keywords": [
     "حكايات الموصل"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "eye",
-      "text": "عين حمراء وأخرى صفراء",
-      "sub": "ورجل كرجل الحمار"
-     }
-    ]
+   "image": {
+    "file": "File:Hadba-16200v.jpg",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "move": "in"
    }
   },
   {
@@ -110,6 +108,12 @@
      0.55
     ],
     "move": "in"
+   },
+   "set": {
+    "name": "marsh",
+    "options": {
+     "eyes": true
+    }
    }
   },
   {
@@ -129,19 +133,13 @@
   },
   {
    "narration": "وَفِي حِكَايَةٍ بَدَوِيَّة، تَقُولُ لِابْنِهَا: لَمْ آكُلْ إِنْسَاناً مُنْذُ عَام.",
-   "headline": "",
+   "headline": "منذ عام",
    "keywords": [
     "منذ عام"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "old",
-      "text": "لم آكل إنسانا منذ عام",
-      "sub": "حكاية بدوية"
-     }
-    ]
+   "image": {
+    "file": "File:Weird Tales v10n04 - Pickman's Model.png",
+    "mode": "frame"
    }
   },
   {
@@ -157,19 +155,13 @@
   },
   {
    "narration": "فَإِنْ ضَرَبْتَهَا ثَانِيَةً... عَاشَت.",
-   "headline": "",
+   "headline": "ضربة واحدة",
    "keywords": [
     "عاشت"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "sword",
-      "text": "ضربة واحدة فقط",
-      "sub": "فإن ضربتها ثانية عاشت"
-     }
-    ]
+   "image": {
+    "file": "File:Abbasid sword.jpg",
+    "mode": "frame"
    }
   },
   {
@@ -189,19 +181,13 @@
   },
   {
    "narration": "وَتَقُولُ حِكَايَاتٌ أُخْرَى: اطْعَنْ ظِلَّهَا، لَا جَسَدَهَا.",
-   "headline": "",
+   "headline": "اطعن ظلها",
    "keywords": [
     "اطعن ظلها"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "ghost-2",
-      "text": "اطعن ظلها",
-      "sub": "لا جسدها"
-     }
-    ]
+   "image": {
+    "file": "File:Arabiskt svärd - Livrustkammaren - 1196.tif",
+    "mode": "frame"
    }
   },
   {
@@ -236,19 +222,17 @@
   },
   {
    "narration": "تَغَيَّرَ لَوْنُهَا، وَقَالَتْ: أَلَمْ تَرَ نِيرَانَ السَّعَالِي؟",
-   "headline": "",
+   "headline": "ألم تر نيران السعالي؟",
    "keywords": [
     "نيران السعالي"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "flame",
-      "text": "ألم تر نيران السعالي؟",
-      "sub": "قالتها وتغير لونها"
-     }
-    ]
+   "image": {
+    "file": "File:Royal Graveyard in Amedi, Kurdistan 07.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "left"
    }
   },
   {
