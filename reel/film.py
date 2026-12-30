@@ -1,4 +1,4 @@
-"""The documentary look: real photos with slow camera moves, animated maps, clean titles, photo credits,
+"""The documentary look: real photos with slow camera moves, animated maps, clean titles (photo credits go in the post text),
 a progress line and an end card. Frames are drawn here and sent straight to ffmpeg."""
 import os
 import re
@@ -105,7 +105,7 @@ def fit_view(img_w, img_h, f, cx, cy):
 
 
 class Scene:
-    """One scene: its picture, its title and its photo credit. u is seconds since the scene's slot began."""
+    """One scene: its picture and its title (photo credits go in the post text, not on screen). u is seconds since the scene's slot began."""
 
     def __init__(self, spec, seconds, index):
         self.spec, self.seconds, self.index = spec, seconds, index
@@ -113,7 +113,6 @@ class Scene:
         self.chapter = Chapter(spec["chapter"], spec.get("chapter_number", 1)) if spec.get("chapter") and W > H else None
         head = spec.get("headline") if not self.chapter else ""
         self.headline = Headline(head, seconds) if head else None
-        self.credit_img = None
         self.flash = 0  # a sound cue for big numbers
 
     def picture(self, u):
@@ -126,8 +125,6 @@ class Scene:
             self.chapter.draw(img, u)
         if self.headline:
             self.headline.draw(img, u)
-        if self.credit_img is not None:
-            paste(img, self.credit_img, 34, H - 34 - self.credit_img.shape[0], 0.75 * ease((u + 0.2) / 0.4))
         return img
 
 
@@ -158,8 +155,6 @@ class Photo(Scene):
             g.thumbnail(L["card_box"], Image.LANCZOS)
             self.card = card(g)
         self.cover = blurred_cover(img) if mode == "fill" else self.bg  # for the end card
-        if credit:
-            self.credit_img = np.asarray(T.render(credit, "Medium", 25, shadow=(0, 0, 0, 200), blur=4, offset=(0, 2)))
 
     def picture(self, u):
         cv2 = _cv2()
@@ -197,7 +192,6 @@ class MapScene(Scene):
     def __init__(self, spec, seconds, index):
         super().__init__(spec, seconds, index)
         self.map = maps.Map(spec["map"], (W, H), seconds)
-        self.credit_img = np.asarray(T.render("Map data: Natural Earth", "Medium", 25, shadow=(0, 0, 0, 200), blur=4, offset=(0, 2)))
         self.cover = blurred_cover(Image.fromarray(self.map.base))
 
     def picture(self, u):
