@@ -1,0 +1,75 @@
+name: 6. Render 3D scenes
+
+# Renders the 3D scenes ("set" in a scene of an episode) of the episodes waiting to be made, several at the same
+# time, with Blender, and keeps them in the draft release "scenes" (only the owner sees drafts). Posts nothing.
+# Runs when episodes or sets change, once a day as a backup, or by hand. A scene already rendered is not rendered
+# again unless it changed. If a clip is missing when the episode is made, the scene shows its picture instead.
+on:
+  push:
+    branches: [main]
+    paths: ["channels/asl/episodes/**", "reel/sets/**", "tools/scenes.py"]
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write # to keep the clips in the draft release "scenes"
+
+concurrency: render-scenes
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    outputs:
+      todo: ${{ steps.plan.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r requirements.txt
+      - name: Which scenes still need rendering?
+        id: plan
+        run: |
+          gh release view scenes >/dev/null 2>&1 || gh release create scenes --draft \
+            --title "3D scenes (a draft, never posted)" --notes "Clips rendered by 6. Render 3D scenes. Do not publish."
+          TODO=$(python tools/scenes.py plan)
+          echo "To render: $TODO"
+          echo "todo=$TODO" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.todo != '[]' && needs.plan.outputs.todo != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.todo) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r requirements.txt
+      - name: Blender
+        run: |
+          sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 libxrender1 libxxf86vm1 libxfixes3 libegl1 >/dev/null 2>&1 || true
+          V=$(curl -s https://download.blender.org/release/Blender4.5/ | grep -o 'blender-4\.5\.[0-9]*-linux-x64\.tar\.xz' | sort -V | tail -1)
+          echo "Blender: $V"
+          curl -sL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender4.5/$V"
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "BLENDER=/tmp/${V%.tar.xz}/blender" >> "$GITHUB_ENV"
+      - name: Render scene ${{ matrix.job.scene }} of episode ${{ matrix.job.number }}
+        run: |
+          set -o pipefail
+          python tools/scenes.py render ${{ matrix.job.number }} ${{ matrix.job.scene }} out 2>&1 \
+            | grep -vE "Sample [0-9]+/|^Fra:.*(Synchroniz|Updating|Loading|Initializ|Waiting)" || test ${PIPESTATUS[0]} -eq 0
+      - name: Keep it
+        run: gh release upload scenes out/*.mp4 --clobber

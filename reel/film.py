@@ -210,6 +210,46 @@ class AnimScene(Scene):
         return self.anim.frame(max(u, 0))
 
 
+class Clip(Scene):
+    """A 3D scene rendered beforehand (see reel/sets): a video clip played under the title, a little faster or
+    slower so that it fills the scene, then held on its last frame."""
+
+    def __init__(self, spec, seconds, index, path):
+        super().__init__(spec, seconds, index)
+        import imageio_ffmpeg
+        self.path = path
+        frames, length = imageio_ffmpeg.count_frames_and_secs(path)
+        self.count = max(frames, 1)
+        self.rate = min(max(length / max(seconds + FADE, 0.5), 0.8), 1.25)  # clip seconds per scene second
+        self.fps = self.count / max(length, 0.01)
+        self.reader, self.at, self.last = None, -1, None
+        first = self._frame(0)
+        self.cover = blurred_cover(Image.fromarray(first))
+
+    def _open(self):
+        import imageio_ffmpeg
+        self.reader = imageio_ffmpeg.read_frames(self.path, pix_fmt="rgb24", output_params=["-vf", "scale=%d:%d" % (W, H)])
+        meta = next(self.reader)  # the first item is information about the video
+        self.at = -1
+        return meta
+
+    def _frame(self, k):
+        k = min(max(int(k), 0), self.count - 1)
+        if self.reader is None or k < self.at:
+            self._open()
+        while self.at < k:
+            try:
+                raw = next(self.reader)
+            except StopIteration:
+                break
+            self.at += 1
+            self.last = np.frombuffer(raw, dtype=np.uint8).reshape(H, W, 3)
+        return self.last
+
+    def picture(self, u):
+        return self._frame((max(u, 0) + FADE / 2) * self.rate * self.fps)
+
+
 class Plain(Scene):
     """When no picture could be found: a dark, quiet background, so the video still goes out."""
 
@@ -449,7 +489,9 @@ def build(board, slots, found, tease, when, next_word="غداً", follow="تاب
                               next_word, follow))
             continue
         try:
-            if s.get("anim"):
+            if got and got.get("clip"):
+                scene = Clip(s, seconds, i, got["clip"])
+            elif s.get("anim"):
                 scene = AnimScene(s, seconds, i)
             elif s.get("map"):
                 scene = MapScene(s, seconds, i)

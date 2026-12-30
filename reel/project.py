@@ -180,6 +180,12 @@ def check(board, limit=None):
         if s.get("end_card"):
             continue
         img, m = s.get("image"), s.get("map")
+        if s.get("set"):
+            from . import sets
+            if (s["set"] or {}).get("name") not in sets.SETS:
+                notes.append(where + "there is no 3D set called '%s' (there are: %s)" % ((s["set"] or {}).get("name"), ", ".join(sets.SETS)))
+            if not (img or m or s.get("anim")):
+                notes.append(where + "a 3D scene also needs an image, map or anim, used until its clip is rendered")
         if s.get("anim"):
             from . import anim
             if not anim.check(s["anim"], where, notes):
