@@ -47,8 +47,8 @@ or, for a place or a journey:
 
 ## Finding pictures
 
-Pictures come only from Wikimedia Commons, which allows reuse; the author and licence of each one are shown on
-screen and added to the post text automatically. Choose a picture that shows exactly what the narration says.
+Pictures come only from Wikimedia Commons, which allows reuse; the author and licence of each one are added to
+the end of the post text automatically (not shown on screen). Choose a picture that shows exactly what the narration says.
 Never a photo of a living person.
 
 Your own computer cannot reach Wikimedia, but GitHub can. On the branch `claude-preview` (create it from `main`
