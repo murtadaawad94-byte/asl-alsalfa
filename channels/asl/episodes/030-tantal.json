@@ -217,7 +217,7 @@
     "رعاة الجواميس"
    ],
    "image": {
-    "file": "File:Chibaish Marches, Iraq - An Nasiriyah.jpg",
+    "file": "File:Kerkini lake - Kerkini village.jpg",
     "focus": [
      0.5,
      0.5
@@ -311,19 +311,17 @@
   },
   {
    "narration": "إِبْرَة. فَالْأُسْطُورَةُ تَقُولُ إِنَّهُ يَهْرُبُ مِنَ الْحَدِيد.",
-   "headline": "",
+   "headline": "إبرة",
    "keywords": [
     "إبرة"
    ],
-   "anim": {
-    "kind": "focus",
-    "items": [
-     {
-      "icon": "needle",
-      "text": "إبرة",
-      "sub": "يهرب من الحديد"
-     }
-    ]
+   "image": {
+    "file": "File:Ancient Greece Sewing Needles (28123155983).jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
    }
   },
   {
