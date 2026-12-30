@@ -16,10 +16,10 @@
     "ثلاثة حراس"
    ],
    "image": {
-    "file": "File:Flannan isles.jpg",
+    "file": "File:Sgeir Liath - geograph.org.uk - 2060450.jpg",
     "focus": [
-     0.5,
-     0.5
+     0.35,
+     0.45
     ],
     "move": "in"
    }
@@ -48,12 +48,8 @@
     "خوفاً من الأرواح"
    ],
    "image": {
-    "file": "File:South from Stornoway-Steòrnabhagh - geograph.org.uk - 3472543.jpg",
-    "focus": [
-     0.5,
-     0.5
-    ],
-    "move": "left"
+    "file": "File:Flannan isles.jpg",
+    "mode": "frame"
    }
   },
   {
@@ -63,12 +59,12 @@
     "الليلة التالية"
    ],
    "image": {
-    "file": "File:Sgeir Liath - geograph.org.uk - 2060450.jpg",
+    "file": "File:South from Stornoway-Steòrnabhagh - geograph.org.uk - 3472543.jpg",
     "focus": [
-     0.35,
-     0.45
+     0.5,
+     0.5
     ],
-    "move": "in"
+    "move": "left"
    }
   },
   {
@@ -286,10 +282,10 @@
     "بلا معطف"
    ],
    "image": {
-    "file": "File:Flannan isles.jpg",
+    "file": "File:Sgeir Liath - geograph.org.uk - 2060450.jpg",
     "focus": [
      0.6,
-     0.55
+     0.5
     ],
     "move": "out"
    }
