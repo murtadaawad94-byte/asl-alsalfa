@@ -10,32 +10,32 @@
  "music": "tense",
  "scenes": [
   {
-   "narration": "تَحْتَ كُلِّ بَيْتٍ تَقْرِيباً... وِعَاءٌ مَدْفُونٌ مَقْلُوباً.",
+   "narration": "تَحْتَ أَرْضِ بَيْتِك... وِعَاءٌ مَدْفُونٌ مَقْلُوباً.",
    "headline": "مدفون مقلوبا",
    "keywords": [
-    "وعاء مدفون"
+    "مدفون مقلوباً"
    ],
    "image": {
-    "file": "File:Incantation bowl from southern Iraq, Aramaic inscription. 4th to 7th century CE. Sulaymaniyah Museum, Iraqi Kurdistan.jpg",
+    "file": "File:Incantation bowl from Iraq, Aramaic inscription. 4th to 7th century CE, Sulaymaniyah Museum, Iraqi Kurdistan.jpg",
     "focus": [
      0.5,
-     0.45
+     0.5
     ],
     "move": "in"
    }
   },
   {
-   "narration": "فِي نِيبُّورَ جَنُوبَ الْعِرَاق، فِي بُيُوتٍ عُمْرُهَا نَحْوُ أَلْفٍ وَخَمْسِمِئَةِ عَام.",
-   "headline": "1500 عام",
+   "narration": "هَكَذَا وَجَدَهَا عُلَمَاءُ الْآثَارِ فِي الْعِرَاق: فِي كُلِّ بَيْتٍ تَقْرِيباً، وِعَاءٌ أَوْ أَكْثَر.",
+   "headline": "العراق",
    "keywords": [
-    "نيبور"
+    "علماء الآثار"
    ],
    "map": {
     "places": [
      {
-      "name": "بغداد",
-      "lat": 33.31,
-      "lon": 44.36
+      "name": "آشور",
+      "lat": 35.46,
+      "lon": 43.26
      },
      {
       "name": "نيبور",
@@ -47,10 +47,10 @@
    }
   },
   {
-   "narration": "الدَّلِيلُ الْأَوَّل: دُفِنَتْ تَحْتَ الْعَتَبَات، وَفِي زَوَايَا الْغُرَف.",
+   "narration": "تَحْتَ الْعَتَبَات، وَفِي زَوَايَا الْغُرَف، وَتَحْتَ أَرْضِ الْمَطَابِخِ وَالْمَخَازِن.",
    "headline": "",
    "keywords": [
-    "الدليل الأول"
+    "تحت العتبات"
    ],
    "anim": {
     "kind": "focus",
@@ -64,47 +64,114 @@
    }
   },
   {
-   "narration": "الدَّلِيلُ الثَّانِي: كِتَابَةٌ تَلْتَفُّ كَالدَّوَّامَة... نَحْوَ الْمَرْكَز.",
-   "headline": "الدليل 2",
+   "narration": "عُمْرُهَا نَحْوُ أَلْفٍ وَخَمْسِمِئَةِ عَام، مِنْ آشُورَ فِي الشَّمَالِ إِلَى مُلْتَقَى دِجْلَةَ وَالْفُرَات.",
+   "headline": "1500 عام",
+   "keywords": [
+    "ألف وخمسمئة عام"
+   ],
+   "image": {
+    "file": "File:Incantation bowl in Aramaic language, Nippur, Sasanian period, 240-641 AD - Oriental Institute Museum, University of Chicago - DSC07285.JPG",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "أَوْعِيَةٌ عَادِيَّةٌ لِلْأَكْلِ وَالشُّرْب... إِلَّا شَيْئاً وَاحِداً.",
+   "headline": "إلا شيئا واحدا",
+   "keywords": [
+    "إلا شيئاً واحداً"
+   ],
+   "image": {
+    "file": "File:Zauberschale aus Mesopotamien.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "فِي دَاخِلِهَا كِتَابَةٌ بِالْحِبْر، تَدُورُ كَالدَّوَّامَةِ مِنَ الْقَاعِ حَتَّى الْحَافَّة.",
+   "headline": "كتابة تدور",
    "keywords": [
     "كالدوامة"
    ],
    "image": {
-    "file": "File:Incantation bowl, Aramaic inscription, from southern Iraq, 4th-7th century CE. Erbil Civilization Museum.jpg",
-    "mode": "frame"
-   }
-  },
-  {
-   "narration": "الدَّلِيلُ الثَّالِث: فِي قَلْبِ بَعْضِهَا، رَسْمٌ لِكَائِنٍ غَرِيب.",
-   "headline": "الدليل 3",
-   "keywords": [
-    "كائن غريب"
-   ],
-   "image": {
-    "file": "File:Incantation bowl, from Iraq, Aramaic inscription with a human figure and snakes. 3rd to 7th century CE. Iraq Museum.jpg",
-    "mode": "frame"
-   }
-  },
-  {
-   "narration": "وَالْكِتَابَةُ تَذْكُرُ اسْمَ صَاحِبِ الْبَيْت، وَتَطْلُبُ حِمَايَتَهُ مِنَ الْعَيْنِ وَالْمَرَضِ وَسُوءِ الْحَظّ.",
-   "headline": "اسم صاحب البيت",
-   "keywords": [
-    "صاحب البيت"
-   ],
-   "image": {
-    "file": "File:Incantation bowl from Iraq, Aramaic inscription. 4th to 7th century CE, Sulaymaniyah Museum, Iraqi Kurdistan.jpg",
+    "file": "File:Incantation bowl with Mandaic inscription MET DP-14245-015.jpg",
     "focus": [
      0.5,
-     0.4
+     0.5
     ],
-    "move": "left"
+    "move": "in"
    }
   },
   {
-   "narration": "وَبَعْضُهَا وُضِعَ حَافَّةً عَلَى حَافَّة... وَأُغْلِقَ بِإِحْكَام.",
+   "narration": "وَفِي قَلْبِ بَعْضِهَا رَسْمٌ لِشَيْطَان: عَيْنَانِ سَوْدَاوَان، وَذِرَاعَانِ مُلْتَوِيَتَان.",
+   "headline": "رسم لشيطان",
+   "keywords": [
+    "رسم لشيطان"
+   ],
+   "image": {
+    "file": "File:Incantation bowl, from Babylon, Iraq. Aramaic inscription with a human figure. 4th to 7th century CE. Pergamon Museum.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "مَاذَا تَقُولُ الْكِتَابَة؟ تَذْكُرُ اسْمَ صَاحِبِ الْبَيْت، وَأُسْرَتَه... وَمُشْكِلَتَه.",
+   "headline": "اسم صاحب البيت",
+   "keywords": [
+    "اسم صاحب البيت"
+   ],
+   "image": {
+    "file": "File:Bowl with incantation to protect Anush Busai and his family against bad luck, Mandean in Mandaic language and script, southern Mesopotamia, c. 200-600 AD - Royal Ontario Museum - DSC09712.JPG",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَتَطْلُبُ الْحِمَايَةَ مِنَ اللَّعَنَاتِ وَالشَّيَاطِين، وَأَحْيَاناً... الْحُبّ.",
+   "headline": "وأحيانا الحب",
+   "keywords": [
+    "الحب"
+   ],
+   "image": {
+    "file": "File:Bowl with incantation for Kuktan Pruk during her pregnancy, Mandean in Mandaic language and script, Southern Mesopotamia, c. 200-600 AD - Royal Ontario Museum - DSC09713.JPG",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَتَصِفُ أَحَدَ الشَّيَاطِين: عُرْفُ دِيكٍ عَلَى رَأْسِه، وَفَرْوُ ذِئْبٍ عَلَى جَسَدِه.",
    "headline": "",
    "keywords": [
-    "بإحكام"
+    "عرف ديك"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "ghost",
+      "text": "عرف ديك وفرو ذئب",
+      "sub": "شيطان يصفه أحد الأوعية"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "وَالشَّيَاطِينُ فِيهَا مُقَيَّدَةٌ وَمَخْتُومَة... وَبَعْضُهَا يُطْرَدُ بِوَرَقَةِ طَلَاق، كَأَنَّهَا زَوْجَة.",
+   "headline": "",
+   "keywords": [
+    "ورقة طلاق"
+   ],
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "file-certificate",
+      "text": "ورقة طلاق",
+      "sub": "لطرد شيطانة"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "وَبَعْضُ الْأَوْعِيَةِ وُضِعَتْ حَافَّةً عَلَى حَافَّة... وَأُغْلِقَتْ بِإِحْكَام.",
+   "headline": "",
+   "keywords": [
+    "حافة على حافة"
    ],
    "anim": {
     "kind": "focus",
@@ -118,33 +185,10 @@
    }
   },
   {
-   "narration": "كَانُوا يُؤْمِنُونَ أَنَّهَا فِخَاخ: يَتْبَعُ الشَّيْطَانُ الْكَلِمَات... فَيُحْبَسُ فِي الْمَرْكَز.",
-   "headline": "فخ للشياطين",
+   "narration": "بَلْ وُجِدَتْ فِي الْمَقَابِرِ أَيْضاً، لِتُهَدِّئَ أَرْوَاحَ الْمَوْتَى.",
+   "headline": "في المقابر",
    "keywords": [
-    "فخاخ"
-   ],
-   "image": {
-    "file": "File:Incantation bowl, from Babylon, Iraq. Aramaic inscription with a human figure. 4th to 7th century CE. Pergamon Museum.jpg",
-    "mode": "frame",
-    "move": "in"
-   }
-  },
-  {
-   "narration": "وَالْأَغْرَب؟ نَحْوُ وَاحِدٍ مِنْ كُلِّ عَشَرَة، كُتِبَ بِحُرُوفٍ لَا تَعْنِي شَيْئاً.",
-   "headline": "1 من كل 10",
-   "keywords": [
-    "لا تعني شيئاً"
-   ],
-   "image": {
-    "file": "File:Incantation bowl, from Iraq, Aramaic inscription with a human figure.3rd to 7th century CE. Iraq Museum.jpg",
-    "mode": "frame"
-   }
-  },
-  {
-   "narration": "يَرَاهُ بَعْضُ الْعُلَمَاءِ خِدَاعاً، وَيَرْفُضُ آخَرُون... فَهَلْ كَانَتْ فَخّاً لِلشَّيَاطِين، أَمْ لِلزَّبَائِن؟",
-   "headline": "فخ لمن؟",
-   "keywords": [
-    "للزبائن"
+    "أرواح الموتى"
    ],
    "image": {
     "file": "File:Incantation bowl from Southern Iraq. 4th-7th century CE. Sulaymaniyah Museum.jpg",
@@ -154,9 +198,87 @@
     ],
     "move": "out"
    }
+  },
+  {
+   "narration": "وَهُنَاكَ وِعَاءٌ كُتِبَ بِالْمَقْلُوب... لَا يُقْرَأُ إِلَّا فِي الْمِرْآة.",
+   "headline": "بالمقلوب",
+   "keywords": [
+    "في المرآة"
+   ],
+   "image": {
+    "file": "File:Mandaic Incantation Bowl.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "الْيَوْمَ يُعْرَفُ مِنْهَا نَحْوُ أَلْفَيْنِ وَخَمْسِمِئَةِ وِعَاءٍ فِي الْعَالَم.",
+   "headline": "2500 وعاء",
+   "keywords": [
+    "ألفين وخمسمئة وعاء"
+   ],
+   "image": {
+    "file": "File:Incantation bowl, from Iraq, Aramaic inscription with a human figure and snakes. 3rd to 7th century CE. Iraq Museum.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "لَكِنَّ أَغْرَبَ مَا وَجَدَهُ الْبَاحِثُون: أَرْبَعَةُ أَوْعِيَةٍ كَتَبَهَا كَاتِبٌ وَاحِد... مُتَشَابِهَةٌ تَمَاماً، إِلَّا اسْمَ الزَّبُون.",
+   "headline": "إلا اسم الزبون",
+   "keywords": [
+    "اسم الزبون"
+   ],
+   "image": {
+    "file": "File:Bowl with incantation for Buktuya and household, Mandean in Mandaic language and script, Southern Mesopotamia, c. 200-600 AD - Royal Ontario Museum - DSC09714.JPG",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "وَأَوْعِيَةٌ أُخْرَى، كِتَابَتُهَا لَيْسَتْ لُغَةً أَصْلاً.",
+   "headline": "ليست لغة",
+   "keywords": [
+    "ليست لغة"
+   ],
+   "image": {
+    "file": "File:Fragment, incantation bowl, Aramaic inscription, from southern Iraq, 4th-7th century CE. Erbil Civilization Museum.jpg",
+    "mode": "frame"
+   }
+  },
+  {
+   "narration": "فَهَلْ خَدَعَ بَعْضُ الْكُتَّابِ زَبَائِنَهُمْ؟ الْعُلَمَاءُ مَا زَالُوا يَخْتَلِفُون.",
+   "headline": "خداع؟",
+   "keywords": [
+    "يختلفون"
+   ],
+   "image": {
+    "file": "File:Magical bowl with inscriptions in Mandaic, Mesopotamia. Wellcome M0003378.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "in"
+   }
+  },
+  {
+   "narration": "فَمَاذَا تَظُنُّ... هَلْ كَانَتْ تَحْمِي الْبُيُوت، أَمْ جُيُوبَ الْكُتَّاب؟",
+   "headline": "لمن الحماية؟",
+   "keywords": [
+    "جيوب الكتاب"
+   ],
+   "image": {
+    "file": "File:Incantation bowl from southern Iraq, Aramaic inscription. 4th to 7th century CE. Sulaymaniyah Museum, Iraqi Kurdistan.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "move": "out"
+   }
   }
  ],
- "post_text": "تحت كل بيت تقريبا في مدينة عراقية قديمة، وعاء مدفون مقلوبا... لماذا؟ 👇",
+ "post_text": "تحت بيوت العراق القديمة، أوعية مدفونة مقلوبة، فيها كتابة تدور ورسم لشيطان... وبعضها كتابته ليست لغة أصلا. هل كانت تحمي البيوت أم جيوب الكتاب؟ 👇",
  "hashtags": [
   "رعب",
   "أساطير",
@@ -165,12 +287,14 @@
   "غموض"
  ],
  "names": [
-  "نيبور"
+  "نيبور",
+  "آشور",
+  "دجلة",
+  "الفرات"
  ],
  "sources": [
-  "https://en.wikipedia.org/wiki/Incantation_bowl",
-  "https://www.myjewishlearning.com/article/magic-bowls/",
   "https://www.csmc.uni-hamburg.de/publications/aom/026-en.html",
-  "https://omnia.sas.upenn.edu/node/5724"
+  "https://omnia.sas.upenn.edu/node/5724",
+  "https://www.myjewishlearning.com/article/magic-bowls/"
  ]
 }
