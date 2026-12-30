@@ -61,10 +61,16 @@ jobs:
       - name: Blender
         run: |
           sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 libxrender1 libxxf86vm1 libxfixes3 libegl1 >/dev/null 2>&1 || true
-          V=$(curl -s https://download.blender.org/release/Blender4.5/ | grep -o 'blender-4\.5\.[0-9]*-linux-x64\.tar\.xz' | sort -V | tail -1)
+          for i in 1 2 3 4 5; do
+            V=$(curl -fsS --retry 3 https://download.blender.org/release/Blender4.5/ | grep -o 'blender-4\.5\.[0-9]*-linux-x64\.tar\.xz' | sort -V | tail -1)
+            [ -n "$V" ] && break; sleep 10
+          done
           echo "Blender: $V"
-          curl -sL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender4.5/$V"
-          tar -xf /tmp/blender.tar.xz -C /tmp
+          # the download sometimes breaks off: try again, from a mirror too
+          for url in "https://download.blender.org/release/Blender4.5/$V" "https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/$V" "https://download.blender.org/release/Blender4.5/$V"; do
+            curl -fsSL --retry 5 --retry-delay 10 -o /tmp/blender.tar.xz "$url" && tar -xf /tmp/blender.tar.xz -C /tmp && break
+            echo "download failed from $url, trying again"; sleep 15
+          done
           echo "BLENDER=/tmp/${V%.tar.xz}/blender" >> "$GITHUB_ENV"
       - name: Render scene ${{ matrix.job.scene }} of episode ${{ matrix.job.number }}
         run: |

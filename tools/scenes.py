@@ -6,6 +6,7 @@
     python tools/scenes.py quick N S OUT     a small, fast test render (360x640)
 
 The release "scenes" is a draft (only the owner sees it); the workflow "6. Render 3D scenes" runs plan and render.
+A scene that failed to render is simply planned again on the next run.
 """
 import glob
 import json
