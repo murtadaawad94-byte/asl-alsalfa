@@ -12,5 +12,13 @@
  "021_mt": "cat:Kholat Syakhl",
  "021_ural": "cat:Northern Ural",
  "021_cedar": "cat:Pinus sibirica in winter",
- "021_aval": "cat:Snow avalanches"
+ "021_aval": "cat:Snow avalanches",
+ "022_hay": "en:Kitab al-Hayawan",
+ "022_haycat": "cat:Kitab al-Hayawan",
+ "022_ghoul": "en:Ghoul",
+ "022_euph": "cat:Euphrates River in Iraq",
+ "022_wolf": "cat:Canis lupus arabs",
+ "022_rub": "cat:Rub' al Khali",
+ "022_mosul": "cat:Old City of Mosul",
+ "022_cem": "cat:Cemeteries in Iraq"
 }
