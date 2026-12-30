@@ -16,6 +16,7 @@ teaching style: they stay saved, but are never made or posted by themselves, and
   «لَكِنَّ هَذَا لَمْ يَكُنْ أَغْرَبَ شَيْء...». `...` is a dramatic pause just before a reveal (once per scene at most).
 - **The strangest fact comes last**, in the last two scenes. The last line comes back to the hook or asks the viewer one
   direct question that makes them comment.
+- **About 2 to 2.5 minutes:** 16 to 20 scenes, 170 to 210 words, never past 2:50 (Shorts end at 3 minutes).
 - **Few dates and names.** Story first. The voice (`Fenrir`) starts low and close and builds; tense music; theme `night`.
 - **Never the same shape twice in a row** (YouTube does not pay for repeated content). Shapes to rotate: start at the
   end and go back; the last day; one detail nobody noticed; you are the one who finds it; a countdown of clues; the
@@ -83,7 +84,7 @@ An `anim` scene draws clean line icons in the colours of the look (Tabler outlin
 ## Checking
 
 ```
-python -c "import json; from reel import project as P; P.check(json.load(open('PATH', encoding='utf-8')), 85)"
+python -c "import json; from reel import project as P; P.check(json.load(open('PATH', encoding='utf-8')), 160)"
 ```
 
 Any line starting with `note:` must be fixed: too long, a missing picture or map, a wrong map place, a wrong

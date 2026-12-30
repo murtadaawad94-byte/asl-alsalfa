@@ -92,16 +92,45 @@ def upload(url, token, video):
                                            "file_size": str(os.path.getsize(video))})
 
 
+REEL_MAX = 90  # seconds: the Reels API takes no longer video; a longer one is posted as a normal Page video
+
+
+def seconds(video):
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.count_frames_and_secs(video)[1]
+    except Exception:  # if it cannot be measured, try it as a Reel
+        return 0
+
+
 def facebook(video, text, generated_voice=False):
     page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
     auth = {"Authorization": "Bearer " + token}
-    start = call("POST", "%s/%s/video_reels" % (API, page), json={"upload_phase": "start"}, headers=auth)
-    upload(start["upload_url"], token, video)
     if generated_voice:  # Meta asks for this; the Reels API has no documented switch for it on Pages
         text += "\n\n🎙️ التعليق الصوتي مولّد رقمياً."
+    if seconds(video) > REEL_MAX:
+        return facebook_video(video, text, page, token)
+    start = call("POST", "%s/%s/video_reels" % (API, page), json={"upload_phase": "start"}, headers=auth)
+    upload(start["upload_url"], token, video)
     call("POST", "%s/%s/video_reels" % (API, page), headers=auth, json={
         "upload_phase": "finish", "video_id": start["video_id"], "video_state": "PUBLISHED", "description": text})
     return start["video_id"]
+
+
+def facebook_video(video, text, page, token):
+    """A video longer than a Reel, posted as a normal Page video (Facebook shows new videos in Reels as well).
+    With VIDEO_URL Facebook fetches the file itself; otherwise the bytes are sent in one request."""
+    link = os.environ.get("VIDEO_URL", "").strip()
+    if link:
+        done = call("POST", "%s/%s/videos" % (API, page), data={"file_url": link, "description": text},
+                    headers={"Authorization": "Bearer " + token})
+    else:
+        with open(video, "rb") as f:
+            done = call("POST", "https://graph-video.facebook.com/%s/%s/videos" % (API.rsplit("/", 1)[1], page),
+                        data={"description": text}, files={"source": (os.path.basename(video), f, "video/mp4")},
+                        headers={"Authorization": "Bearer " + token})
+    print("  Facebook: longer than %d seconds, posted as a Page video" % REEL_MAX)
+    return done.get("id")
 
 
 def instagram(video, text, generated_voice=False, wait=10):

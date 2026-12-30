@@ -3,7 +3,7 @@
  "brand": "ما وراء السالفة",
  "language": "msa",
  "theme": "night",
- "seconds": 86,
+ "seconds": 140,
  "voice": "Fenrir",
  "audience": "Arabic-speaking adults aged 18 to 45 who love true dark stories, unsolved mysteries, curses and legends from Iraq, the Arab world and everywhere else",
  "calls": [
@@ -21,8 +21,8 @@
   "Every scene raises a question or the danger, and every 2 or 3 scenes comes a cliffhanger line that makes stopping impossible (لكن هذا لم يكن أغرب شيء... / ثم رأوا شيئاً جعلهم يتجمدون). Keep the answer, or the strangest fact, for the last two scenes. The last line comes back to the hook or asks the viewer one direct question that makes them comment. Use '...' for a dramatic pause just before a reveal, at most once per scene.",
   "Few dates and few names: only the ones the story needs. Story first, details second.",
   "Change the shape of every episode so the channel never looks like a template (YouTube stops paying for repeated content): a countdown of clues, starting at the end and going back, one detail nobody noticed, the victim's last day, two versions of what happened, a legend then the truth. Keep the identity: dark look, an energetic and gripping voice, tense music, a quick pace, the channel's name.",
-  "Length: 9 or 10 scenes and 80 to 97 words of narration in all, one or two short sentences per scene. Check it with P.check(board, 85): a note means it is too long or a picture is missing.",
-  "Pictures: at least 7 scenes in 10 are real photos from Wikimedia Commons or maps ('image' or 'map'); at most 3 are animations ('anim'). See WRITING.md.",
+  "Length: about 2 to 2.5 minutes. 16 to 20 scenes and 170 to 210 words of narration in all, one or two short sentences per scene, so the pictures change every 6 to 9 seconds. Never longer than 2 minutes 50 (YouTube Shorts end at 3 minutes, and Instagram stops recommending longer Reels). Check it with P.check(board, 160): a note means it is too long or a picture is missing.",
+  "Pictures: at least 7 scenes in 10 are real photos from Wikimedia Commons or maps ('image' or 'map'); at most 3 in 10 are animations ('anim'). See WRITING.md.",
   "Use ONLY facts from sources that were opened and read, and list the links. Say a legend is a legend (تقول الأسطورة، يروي الناس), never present it as fact. If sources disagree, say so in a few words.",
   "Forbidden: recent murders, blood or gory details, living people, politics, sects and religious disputes, today's wars. Fear comes from the mystery, not from blood.",
   "Simple Modern Standard Arabic (الفصحى), short sentences, no dialect words at all, in the narration, headlines or post.",
@@ -114,7 +114,7 @@
    "tease": "أُسْطُورَةُ الطَّنْطَل"
   }
  ],
- "max_seconds": 89,
+ "max_seconds": 170,
  "first_episode": 17,
  "style": {
   "voice_style": "a gripping storyteller telling a true dark story at night, close to the microphone: starts low and intimate, builds the suspense steadily, speaks directly to the listener, makes a short dramatic pause at every '...' and just before every reveal, then hits the reveal with force; never flat, never like a news reader or a teacher, every word clearly pronounced",
