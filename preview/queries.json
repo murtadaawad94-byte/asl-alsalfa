@@ -1,14 +1,9 @@
 {
- "025_lvp": "cat:La Virginea Pars",
- "025_maps": "cat:Maps by John White (colonist and artist)",
- "025_debry": "cat:Americae pars nunc Virginia dicta",
- "025_lost": "en:Lost Colony",
- "027_lamp": "cat:Changxin Palace Lamp",
- "027_lamp2": "en:Changxin Palace lamp",
- "027_whale": "en:Whale oil",
- "027_maus": "cat:Mausoleum of the First Qin Emperor",
- "027_maus2": "cat:Mausoleum of Qin Shi Huang",
- "028_en": "en:Jazirat al-Hamra",
- "028_cat": "cat:Al Jazirah Al Hamra",
- "028_cat2": "cat:Jazirat al-Hamra"
+ "028_jinn": "en:Jinn",
+ "028_ar": "ar:جن",
+ "028_aband": "cat:Abandoned buildings in the United Arab Emirates",
+ "028_ruins": "cat:Ruins in the United Arab Emirates",
+ "028_wind": "cat:Wind towers in the United Arab Emirates",
+ "028_jaz_ar": "ar:الجزيرة الحمراء (رأس الخيمة)",
+ "028_night": "cat:Abandoned houses at night"
 }
