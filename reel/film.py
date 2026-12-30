@@ -478,10 +478,12 @@ def render(scenes, slots, seconds, sound, captions, fonts_dir, out, brand):
     vf = ("[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,vignette=angle=PI/4.6,"
           "ass=%s:fontsdir=%s[out]"
           % (os.path.basename(captions), os.path.relpath(fonts_dir, build_dir).replace("\\", "/")))
+    # a Reel must stay under 95 MB however long it is: the bit rate is capped to fit (85 MB, with the sound)
+    rate = "%.1fM" % (min(6.0, 85 * 8 / max(seconds, 1) - 0.25) if H > W else 8.0)
     cmd = [P.find_ffmpeg(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H),
            "-r", str(FPS), "-i", "-", "-i", os.path.abspath(sound), "-filter_complex", vf, "-map", "[out]", "-map", "1:a",
            "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
-           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "6M" if H > W else "8M", "-bufsize", "16M",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", rate, "-bufsize", "16M",
            "-profile:v", "high",
            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", "%.3f" % seconds, os.path.abspath(out)]
