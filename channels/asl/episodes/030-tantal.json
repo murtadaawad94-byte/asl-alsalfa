@@ -286,7 +286,7 @@
     "سلاح واحد"
    ],
    "image": {
-    "file": "File:Mashoof 12.19.08 (3).jpg",
+    "file": "File:Chibaish Marches, Iraq - An Nasiriyah.jpg",
     "focus": [
      0.5,
      0.5
@@ -296,17 +296,19 @@
   },
   {
    "narration": "لَيْسَ سَيْفاً، وَلَا بُنْدُقِيَّة.",
-   "headline": "ليس سيفا",
+   "headline": "",
    "keywords": [
     "ليس سيفاً"
    ],
-   "image": {
-    "file": "File:2019-03-27 Marshes Iraq Suq al-shuyukh belem.jpg",
-    "focus": [
-     0.5,
-     0.5
-    ],
-    "move": "right"
+   "anim": {
+    "kind": "focus",
+    "items": [
+     {
+      "icon": "sword-off",
+      "text": "ليس سيفا",
+      "sub": "ولا بندقية"
+     }
+    ]
    }
   },
   {
