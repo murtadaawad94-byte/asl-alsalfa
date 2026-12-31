@@ -50,6 +50,17 @@ jobs:
         run: |
           sudo apt-get install -y -qq libraqm0 libfribidi0 libcairo2 >/dev/null # Arabic titles; icons for animations
           pip install -q -r requirements.txt
+      # The voice of every scene that was already read and checked is kept between runs, so a make that fails
+      # half way (Gemini not answering, a quota reached) goes on from the next scene instead of from scene 1.
+      # A voice file's name holds a hash of its text, style and voice, so a changed line is always read again.
+      - name: Get the voices read in earlier runs
+        if: steps.queue.outputs.full != 'yes'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: projects/*/build/voice/scene_*.wav
+          key: voice-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: voice-
       - name: Voice, pictures, sound and film
         if: steps.queue.outputs.full != 'yes'
         # Shorter than the job's limit, so a stuck make counts as failed and the owner gets an issue
@@ -64,6 +75,26 @@ jobs:
             *[!0-9]*) echo "The episode number must be a number"; exit 1 ;;
             *) python auto.py make --number "$NUMBER" 2>&1 | tee make.log ;;
           esac
+      - name: Keep the voices for the next run
+        # only when the make failed or was stopped: a finished episode does not need its voices again
+        if: (failure() || cancelled()) && steps.queue.outputs.full != 'yes'
+        continue-on-error: true
+        run: |
+          # only the checked voice of each scene, not the takes that were tried
+          find projects -path '*/build/voice/*.take*.wav' -delete 2>/dev/null || true
+          # and not the voices of episodes that are made already, so the kept voices do not pile up
+          for d in projects/*/; do
+            n=$(basename "$d" | sed 's/^0*//')
+            case " $MADE " in *" $n "*) rm -rf "$d/build/voice" ;; esac
+          done
+          echo "Voices kept: $(find projects -path '*/build/voice/scene_*.wav' 2>/dev/null | wc -l)"
+      - name: Save the voices
+        if: (failure() || cancelled()) && steps.queue.outputs.full != 'yes'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: projects/*/build/voice/scene_*.wav
+          key: voice-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Put it in the queue
         if: steps.queue.outputs.full != 'yes'
         run: |
