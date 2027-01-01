@@ -106,6 +106,16 @@ def different_words(script, heard, names=()):
     return out
 
 
+def only_names(words, names):
+    """True if every word in which the listener heard a dialect or an accent is one of the episode's foreign names
+    (written the same way or nearly), so only a foreign name sounded foreign. An Arabic word among them keeps it a fault."""
+    heard, known = bare(" ".join(words)), bare(" ".join(names))
+    if not heard or not known:
+        return False
+    return all(any(w == n or (len(w) > 3 and difflib.SequenceMatcher(None, w, n, autojunk=False).ratio() >= 0.75)
+                   for n in known) for w in heard)
+
+
 def no_answer(e):
     """True for a timeout or a lost connection, which usually works on the next try."""
     while e is not None:
@@ -256,21 +266,31 @@ class Gemini:
                 raise P.Problem("the listener wrote nothing")
             return text
 
+        # which words are foreign or ancient names (from the episode's "names"), so their sound is not taken for an accent
+        present = [n for n in names if set(bare(n)) & set(bare(script))]
+        foreign = ("These words are foreign or ancient names: %s. They may sound foreign: that is not a dialect or an accent.\n"
+                   % "، ".join(present)) if present else "Foreign names may sound foreign. "
+
         def judge(model):
             r = self.client.models.generate_content(model=model, contents=[
-                sound, "This should be the following text, read in Modern Standard Arabic (فصحى):\n%s\n\nListen strictly. "
+                sound, "This should be the following text, read in Modern Standard Arabic (فصحى):\n%s\n\nListen strictly. %s"
                 "dialect_or_accent: true only if you clearly hear a regional dialect or a regional accent (for example Egyptian g "
-                "for ج, or q spoken as a glottal stop). wrong_words: the words that are read wrongly, with a wrong letter or a wrong "
-                "vowel compared with the marks. Foreign names may sound foreign. Dropping the last vowel at a pause is correct. "
-                "Do not guess: list only what you clearly hear." % script],
+                "for ج, or q spoken as a glottal stop). dialect_words: the words of the text in which you hear it (empty if none). "
+                "wrong_words: the words that are read wrongly, with a wrong letter or a wrong "
+                "vowel compared with the marks. Dropping the last vowel at a pause is correct. "
+                "Do not guess: list only what you clearly hear." % (script, foreign)],
                 config=types.GenerateContentConfig(response_mime_type="application/json", response_json_schema={
                     "type": "object", "properties": {"dialect_or_accent": {"type": "boolean"},
+                                                     "dialect_words": {"type": "array", "items": {"type": "string"}},
                                                      "wrong_words": {"type": "array", "items": {"type": "string"}}},
-                    "required": ["dialect_or_accent", "wrong_words"]}))
+                    "required": ["dialect_or_accent", "dialect_words", "wrong_words"]}))
             return json.loads(r.text)
         wrong = different_words(script, self._try(self.cfg["transcribe_models"], write), names)
         opinion = self._try(self.cfg["check_models"], judge)
-        return {"different": wrong, "dialect": bool(opinion["dialect_or_accent"]), "doubtful": opinion["wrong_words"]}
+        dialect, where = bool(opinion["dialect_or_accent"]), [w for w in opinion.get("dialect_words") or [] if w.strip()]
+        name_only = dialect and only_names(where, present)
+        return {"different": wrong, "dialect": dialect and not name_only, "dialect_words": where,
+                "name_accent": name_only, "doubtful": opinion["wrong_words"]}
 
     # -- research, so that new episodes are based on sources and not on memory ----
     def research(self, topic):

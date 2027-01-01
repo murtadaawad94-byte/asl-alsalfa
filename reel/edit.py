@@ -24,8 +24,11 @@ def read_aloud(api, text, lang, style, path, cfg, names=()):
         take = "%s.take%d.wav" % (path[:-4], n)
         api.speak(text, lang, style, take)
         r = api.listen(take, text, names)
-        bad = r["different"] + (["dialect or accent"] if r["dialect"] else [])
+        where = r.get("dialect_words") or []
+        bad = r["different"] + (["dialect or accent" + (" in: " + "، ".join(where) if where else "")] if r["dialect"] else [])
         print("    reading %d: %s" % (n, "; ".join(bad) or ("words correct" + (", doubtful: " + "، ".join(r["doubtful"]) if r["doubtful"] else ", nothing to correct"))))
+        if r.get("name_accent"):
+            print("      (only the foreign name %s sounded foreign: that is allowed)" % "، ".join(where))
         if not bad and (best is None or len(r["doubtful"]) < best[0]):
             best = (len(r["doubtful"]), take)
         if best and best[0] == 0:
